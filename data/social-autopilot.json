@@ -12364,16 +12364,99 @@
    "p": "FAV-009",
    "ok": true,
    "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:27:11.335Z",
+   "net": "x",
+   "k": "card:FAV-033",
+   "p": "FAV-033",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:27:53.417Z",
+   "net": "x",
+   "k": "card:FAV-009",
+   "p": "FAV-009",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:28:32.090Z",
+   "net": "x",
+   "k": "card:FAV-010",
+   "p": "FAV-010",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:29:11.588Z",
+   "net": "x",
+   "k": "presence:fav-024",
+   "p": "FAV-024",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:29:50.159Z",
+   "net": "x",
+   "k": "box:FAV-021",
+   "p": "FAV-021",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:30:29.328Z",
+   "net": "x",
+   "k": "tile:fav-014",
+   "p": "FAV-014",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:31:06.848Z",
+   "net": "x",
+   "k": "card:FAV-039",
+   "p": "FAV-039",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:31:45.293Z",
+   "net": "x",
+   "k": "card:FAV-018",
+   "p": "FAV-018",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:32:27.333Z",
+   "net": "x",
+   "k": "card:FAV-015",
+   "p": "FAV-015",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:33:04.820Z",
+   "net": "x",
+   "k": "box:FAV-040",
+   "p": "FAV-040",
+   "ok": false,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-31",
-   "t": "2026-10-31T10:05:13.654Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-10-31",
    "t": "2026-10-31T10:06:01.634Z",
@@ -13776,6 +13859,13 @@
    "kind": "tiktok",
    "tried": 10,
    "ok": 10
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:33:29.121Z",
+   "kind": "x",
+   "tried": 10,
+   "ok": 0
   }
  ]
 }
