@@ -46,23 +46,16 @@
    "mode": "check"
   },
   "x": {
-   "d": "2026-11-28",
+   "d": "2026-11-29",
    "link": null,
    "pinned": null,
    "linkOk": false,
    "pinOk": false,
-   "why": "X showed \"payment / subscription: “Home Explore 1 Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NB”\". Stopped.",
+   "why": "",
    "mode": "check"
   }
  },
  "runs": [
-  {
-   "d": "2026-10-21",
-   "net": "x",
-   "mode": "fix",
-   "linkOk": true,
-   "pinOk": false
-  },
   {
    "d": "2026-10-21",
    "net": "tiktok",
@@ -753,6 +746,13 @@
   {
    "d": "2026-11-29",
    "net": "ig",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-11-29",
+   "net": "x",
    "mode": "check",
    "linkOk": false,
    "pinOk": false
