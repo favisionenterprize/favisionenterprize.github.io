@@ -12459,13 +12459,6 @@
  "runs": [
   {
    "d": "2026-10-31",
-   "t": "2026-10-31T10:06:01.634Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
-  {
-   "d": "2026-10-31",
    "t": "2026-10-31T10:06:24.665Z",
    "kind": "tiktok",
    "tried": 1,
@@ -13866,6 +13859,14 @@
    "kind": "x",
    "tried": 10,
    "ok": 0
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T18:19:09.577Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NBA ”\". Nothing more was posted."
   }
  ]
 }
