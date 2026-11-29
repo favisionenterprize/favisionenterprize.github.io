@@ -6478,6 +6478,21 @@
    "followers": null,
    "stopped": "No posts found on your X profile.",
    "commenting": false
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T17:37:46.882Z",
+   "net": "x",
+   "mode": "likers",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": null,
+   "stopped": "No posts found on your X profile.",
+   "commenting": false
   }
  ],
  "liked": {}
