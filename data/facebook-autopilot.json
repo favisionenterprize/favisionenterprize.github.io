@@ -1140,7 +1140,7 @@
   },
   {
    "id": "963693663767065",
-   "name": "NAKURU furniture limited",
+   "name": "NAKURU  furniture limited",
    "url": "https://www.facebook.com/groups/963693663767065/",
    "active": false,
    "added": "2026-10-26"
@@ -1175,7 +1175,7 @@
   },
   {
    "id": "bssinaccra",
-   "name": "Buy & Sell New or used in ACCRA (Ghana)",
+   "name": "Buy  & Sell New or used in ACCRA (Ghana)",
    "url": "https://www.facebook.com/groups/bssinaccra/",
    "active": false,
    "added": "2026-10-29"
@@ -12582,6 +12582,27 @@
    "url": "https://www.facebook.com/groups/2210925239203556/",
    "active": true,
    "added": "2026-11-28"
+  },
+  {
+   "id": "3320871028026183",
+   "name": "Walt Disney Classics",
+   "url": "https://www.facebook.com/groups/3320871028026183/",
+   "active": true,
+   "added": "2026-11-29"
+  },
+  {
+   "id": "1854403268116927",
+   "name": "I Heart Tinker Bell",
+   "url": "https://www.facebook.com/groups/1854403268116927/",
+   "active": true,
+   "added": "2026-11-29"
+  },
+  {
+   "id": "disneyfrozen3",
+   "name": "Disney Frozen ll",
+   "url": "https://www.facebook.com/groups/disneyfrozen3/",
+   "active": true,
+   "added": "2026-11-29"
   }
  ],
  "posts": [
@@ -20307,7 +20328,7 @@
  ],
  "checks": {
   "grow": "2026-10-26",
-  "sync": "2026-11-28",
+  "sync": "2026-11-29",
   "declines": "2026-10-26"
  },
  "rounds": {
