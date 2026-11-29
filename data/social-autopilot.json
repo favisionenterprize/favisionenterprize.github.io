@@ -12458,13 +12458,6 @@
  ],
  "runs": [
   {
-   "d": "2026-10-31",
-   "t": "2026-10-31T10:07:22.060Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
-  {
    "d": "2026-11-01",
    "t": "2026-11-01T08:09:00.833Z",
    "kind": "x",
@@ -13868,6 +13861,14 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-11-29",
+   "t": "2026-11-29T23:08:43.958Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline julesW1r @JulesW1r 51m I sen you $250 11 8 35 1.3K Starlink @Starlin”\". Nothing more was posted."
   }
  ]
 }
