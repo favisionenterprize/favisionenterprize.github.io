@@ -12539,16 +12539,99 @@
    "p": "FAV-003",
    "ok": true,
    "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:33:50.255Z",
+   "net": "x",
+   "k": "box:FAV-005",
+   "p": "FAV-005",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:34:28.612Z",
+   "net": "x",
+   "k": "box:FAV-017",
+   "p": "FAV-017",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:35:07.984Z",
+   "net": "x",
+   "k": "presence:fav-002",
+   "p": "FAV-002",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:35:44.884Z",
+   "net": "x",
+   "k": "ad:fav-009",
+   "p": "FAV-009",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:36:20.874Z",
+   "net": "x",
+   "k": "ad:fav-025",
+   "p": "FAV-025",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:36:58.298Z",
+   "net": "x",
+   "k": "card:FAV-042",
+   "p": "FAV-042",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:37:36.141Z",
+   "net": "x",
+   "k": "box:FAV-021",
+   "p": "FAV-021",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:38:12.451Z",
+   "net": "x",
+   "k": "card:FAV-035",
+   "p": "FAV-035",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:38:49.727Z",
+   "net": "x",
+   "k": "presence:fav-008",
+   "p": "FAV-008",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:39:27.170Z",
+   "net": "x",
+   "k": "box:FAV-032",
+   "p": "FAV-032",
+   "ok": false,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-01",
-   "t": "2026-11-01T10:05:31.727Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-01",
    "t": "2026-11-01T10:06:46.167Z",
@@ -13956,6 +14039,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Follow Chat Calls Grok History Premium Profile More Post FA Vision Furniture @favisionfurnitu”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:40:02.787Z",
+   "kind": "x",
+   "tried": 10,
+   "ok": 0
   }
  ]
 }
