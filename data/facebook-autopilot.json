@@ -21770,110 +21770,16 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:28:48.792Z",
+   "kind": "renew",
+   "tried": 15,
+   "ok": 0
   }
  ],
  "renewLog": [
-  {
-   "d": "2026-11-06",
-   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-   "listed": "2026-11-03",
-   "ok": false,
-   "why": "Next renewal in 4 days"
-  },
-  {
-   "d": "2026-11-06",
-   "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-06",
-   "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-06",
-   "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-06",
-   "t": "White Foldable Chair — Black Frame, Handle Slot",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-06",
-   "t": "White Foldable Table — 4-Seater (4ft, Black Frame)",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Black Glass Dining Set — 6 High-Back Chairs",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Executive Director Chair — Leather, High Back",
-   "listed": "2026-11-07",
-   "ok": false,
-   "why": "Next renewal in 5 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-   "listed": "2026-11-07",
-   "ok": false,
-   "why": "Next renewal in 5 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-   "listed": "2026-11-03",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Red Glass Dining Set — 6 Chairs",
-   "listed": "2026-11-03",
-   "ok": false,
-   "why": "Next renewal in 1 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-   "listed": "2026-10-31",
-   "ok": true
-  },
-  {
-   "d": "2026-11-10",
-   "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-   "listed": "2026-10-31",
-   "ok": true
-  },
-  {
-   "d": "2026-11-10",
-   "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-   "listed": "2026-10-31",
-   "ok": true
-  },
-  {
-   "d": "2026-11-10",
-   "t": "White Foldable Chair — Black Frame, Handle Slot",
-   "listed": "2026-10-31",
-   "ok": true
-  },
   {
    "d": "2026-11-10",
    "t": "White Foldable Table — 4-Seater (4ft, Black Frame)",
@@ -23162,6 +23068,111 @@
    "listed": "2026-11-12",
    "ok": false,
    "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "L-Shaped Sectional Sofa — Grey Fabric",
+   "listed": "2026-11-28",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Wardrobe — 4-Door with Top Cabinets",
+   "listed": "2026-11-28",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "White Dressing Table with Mirror & Stool",
+   "listed": "2026-11-28",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Executive Director Chair — Leather, High Back",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Black Glass Dining Set — 6 High-Back Chairs",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Red Glass Dining Set — 6 Chairs",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Dining Set Collection — 5 Designs, 6 Chairs",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-11-27",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "1.2 m Office Desk with Drawer Unit",
+   "listed": "2026-11-16",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Student Desk Chair Set — Senior High to Tertiary Level",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
+   "listed": "2026-10-31",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
+   "listed": "2026-10-31",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
+   "listed": "2026-10-31",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "White Foldable Chair — Black Frame, Handle Slot",
+   "listed": "2026-10-31",
+   "ok": false,
+   "why": "Next renewal in 4 days"
   }
  ],
  "relay": {
@@ -23495,34 +23506,34 @@
   }
  },
  "selling": {
-  "d": "2026-11-28",
+  "d": "2026-12-01",
   "cards": [
+   {
+    "t": "L-Shaped Sectional Sofa — Grey Fabric",
+    "listed": "2026-11-28",
+    "status": "Active",
+    "next": "2026-12-05"
+   },
+   {
+    "t": "Wardrobe — 4-Door with Top Cabinets",
+    "listed": "2026-11-28",
+    "status": "Active",
+    "next": "2026-12-05"
+   },
+   {
+    "t": "White Dressing Table with Mirror & Stool",
+    "listed": "2026-11-28",
+    "status": "Active",
+    "none": "2026-12-01"
+   },
    {
     "t": "Executive Director Chair — Leather, High Back",
     "listed": "2026-11-27",
     "status": "Active",
-    "next": "2026-12-05"
+    "none": "2026-12-01"
    },
    {
     "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "listed": "2026-11-27",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "listed": "2026-11-27",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Red Glass Dining Set — 6 Chairs",
-    "listed": "2026-11-27",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
     "listed": "2026-11-27",
     "status": "Active",
     "next": "2026-12-05"
@@ -23535,25 +23546,25 @@
    },
    {
     "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "listed": "2026-11-12",
+    "listed": "2026-10-31",
     "status": "Active",
     "next": "2026-12-05"
    },
    {
     "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-    "listed": "2026-11-12",
+    "listed": "2026-10-31",
     "status": "Active",
     "next": "2026-12-05"
    },
    {
     "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-    "listed": "2026-11-12",
+    "listed": "2026-10-31",
     "status": "Active",
     "next": "2026-12-05"
    },
    {
     "t": "White Foldable Chair — Black Frame, Handle Slot",
-    "listed": "2026-11-12",
+    "listed": "2026-10-31",
     "status": "Active",
     "next": "2026-12-05"
    }
