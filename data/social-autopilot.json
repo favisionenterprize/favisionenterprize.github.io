@@ -12544,13 +12544,6 @@
  "runs": [
   {
    "d": "2026-11-01",
-   "t": "2026-11-01T08:10:07.732Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
-  {
-   "d": "2026-11-01",
    "t": "2026-11-01T10:04:36.027Z",
    "kind": "x",
    "tried": 2,
@@ -13954,6 +13947,14 @@
    "kind": "tiktok",
    "tried": 10,
    "ok": 10
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T17:27:17.677Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Follow Chat Calls Grok History Premium Profile More Post FA Vision Furniture @favisionfurnitu”\". Nothing more was posted."
   }
  ]
 }
