@@ -12454,16 +12454,94 @@
    "p": "FAV-040",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:51:52.258Z",
+   "net": "tiktok",
+   "k": "card:FAV-005",
+   "p": "FAV-005",
+   "ok": true
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:53:02.524Z",
+   "net": "tiktok",
+   "k": "box:FAV-025",
+   "p": "FAV-025",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:53:53.192Z",
+   "net": "tiktok",
+   "k": "presence:fav-006",
+   "p": "FAV-006",
+   "ok": true
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:54:42.788Z",
+   "net": "tiktok",
+   "k": "box:FAV-007",
+   "p": "FAV-007",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:56:08.903Z",
+   "net": "tiktok",
+   "k": "box:FAV-020",
+   "p": "FAV-020",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:57:05.155Z",
+   "net": "tiktok",
+   "k": "card:FAV-001",
+   "p": "FAV-001",
+   "ok": true
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:58:00.377Z",
+   "net": "tiktok",
+   "k": "card:FAV-011",
+   "p": "FAV-011",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:58:47.169Z",
+   "net": "tiktok",
+   "k": "card:FAV-027",
+   "p": "FAV-027",
+   "ok": true
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T02:59:44.459Z",
+   "net": "tiktok",
+   "k": "presence:fav-010",
+   "p": "FAV-010",
+   "ok": true
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T03:00:44.971Z",
+   "net": "tiktok",
+   "k": "tile:fav-003",
+   "p": "FAV-003",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-01",
-   "t": "2026-11-01T08:09:00.833Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-01",
    "t": "2026-11-01T08:10:07.732Z",
@@ -13869,6 +13947,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline julesW1r @JulesW1r 51m I sen you $250 11 8 35 1.3K Starlink @Starlin”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-01",
+   "t": "2026-12-01T03:01:06.242Z",
+   "kind": "tiktok",
+   "tried": 10,
+   "ok": 10
   }
  ]
 }
