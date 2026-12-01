@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:28:29Z",
+ "generated": "2026-12-01T19:07:15Z",
  "mode": "full",
  "score": 80,
  "prev_score": 80,
@@ -1308,7 +1308,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.3,
+      "secs": 0.2,
       "keywords": []
      }
     ],
@@ -1342,7 +1342,7 @@
       "kb": 4,
       "requests": 4,
       "img_no_alt": 0,
-      "secs": 0.4,
+      "secs": 0.2,
       "keywords": [
        "furniture shop Accra"
       ]
@@ -1427,9 +1427,9 @@
       "blog": false,
       "faq": true,
       "kb": 366,
-      "requests": 129,
-      "img_no_alt": 26,
-      "secs": 0.3,
+      "requests": 130,
+      "img_no_alt": 27,
+      "secs": 0.5,
       "keywords": []
      }
     ],
@@ -1469,7 +1469,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 1.8,
+      "secs": 2.2,
       "keywords": []
      },
      {
@@ -1500,7 +1500,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.6,
+      "secs": 2.3,
       "keywords": []
      },
      {
@@ -1530,7 +1530,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.7,
+      "secs": 2.4,
       "keywords": []
      },
      {
@@ -1560,7 +1560,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.7,
+      "secs": 2.1,
       "keywords": []
      }
     ],
@@ -1627,8 +1627,8 @@
      "weak": [
       "no meta description",
       "no LocalBusiness schema (address/phone for Google Maps & AI)",
-      "heavy home page (366 KB HTML, 129 files)",
-      "26 images without alt text",
+      "heavy home page (366 KB HTML, 130 files)",
+      "27 images without alt text",
       "no phone number on the home page",
       "targets none of our keywords in title/H1"
      ]
@@ -1914,6 +1914,11 @@
   },
   {
    "d": "2026-11-30",
+   "score": 80,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-01",
    "score": 80,
    "ai": 0
   }
