@@ -1,146 +1,8 @@
 {
- "updated": "2026-11-30T17:06:32.862Z",
+ "updated": "2026-12-01T02:47:37.223Z",
  "note": "🤖 Open items / AI Fix log. done{} = project items Alexander marked done; history.price = his price choices; learned = what AI Fix based its last run on.",
  "done": {},
  "log": [
-  {
-   "t": "2026-11-20T01:31:31.773Z",
-   "id": "m-metaverified",
-   "src": "Meta Verified",
-   "action": "needs you: Payments and subscriptions are yours",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T01:31:31.773Z",
-   "id": "m-2fa",
-   "src": "Security",
-   "action": "needs you: Account security settings are yours",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T01:31:31.773Z",
-   "id": "m-apikeys",
-   "src": "Backend",
-   "action": "needs you: API keys are yours to enter",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "fx-ig",
-   "src": "Fix all · Instagram",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running",
-   "learned": "the classy caption style you kept; rule M1 (approved)"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "fx-x",
-   "src": "Fix all · X",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running",
-   "learned": "the classy caption style you kept; rule M1 (approved)"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "ttcaps",
-   "src": "TikTok",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running",
-   "learned": "classy captions (your TikTok setting)"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "mk-scan",
-   "src": "Marketplace",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "pro-fb",
-   "src": "Profile · Facebook Page",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "pro-ig",
-   "src": "Profile · Instagram",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "pro-x",
-   "src": "Profile · X",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "m-missing8",
-   "src": "Marketplace",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.665Z",
-   "id": "m-bios",
-   "src": "Profiles",
-   "action": "left to the ⚡ Prime lanes",
-   "result": "running"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "fx-web",
-   "src": "Website",
-   "action": "needs you: Web copy goes live only after you approve it (your Seek rule)",
-   "result": "waiting",
-   "learned": "no Seek approvals yet"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "pro-tiktok",
-   "src": "Profile · TikTok",
-   "action": "needs you: TikTok only allows this in its phone app",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "box",
-   "src": "What's in the box",
-   "action": "needs you: Only you know what's really in the carton",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "viral",
-   "src": "Go-viral settings",
-   "action": "needs you: Account settings are yours",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "brands",
-   "src": "Brands",
-   "action": "needs you: You create accounts yourself",
-   "result": "waiting",
-   "learned": "brands already live: F.A Vision, Oteng Furniture, Agoodmann Ventures, Manye Oye Rehoboth"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "m-julius",
-   "src": "Customers",
-   "action": "needs you: Sending messages to customers is yours",
-   "result": "waiting"
-  },
-  {
-   "t": "2026-11-20T02:10:43.666Z",
-   "id": "m-prices",
-   "src": "Prices",
-   "action": "needs you: Rule S4: only you change prices",
-   "result": "waiting"
-  },
   {
    "t": "2026-11-20T02:10:43.666Z",
    "id": "m-metaverified",
@@ -2902,6 +2764,144 @@
   },
   {
    "t": "2026-11-30T17:06:28.415Z",
+   "id": "m-apikeys",
+   "src": "Backend",
+   "action": "needs you: API keys are yours to enter",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "fx-ig",
+   "src": "Fix all · Instagram",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running",
+   "learned": "the classy caption style you kept; rule M1 (approved)"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "fx-x",
+   "src": "Fix all · X",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running",
+   "learned": "the classy caption style you kept; rule M1 (approved)"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "ttcaps",
+   "src": "TikTok",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running",
+   "learned": "classy captions (your TikTok setting)"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "mk-scan",
+   "src": "Marketplace",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "pro-tiktok",
+   "src": "Profile · TikTok",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "pro-fb",
+   "src": "Profile · Facebook Page",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "pro-ig",
+   "src": "Profile · Instagram",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "pro-x",
+   "src": "Profile · X",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-missing8",
+   "src": "Marketplace",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-bios",
+   "src": "Profiles",
+   "action": "left to the ⚡ Prime lanes",
+   "result": "running"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "fx-web",
+   "src": "Website",
+   "action": "needs you: Web copy goes live only after you approve it (your Seek rule)",
+   "result": "waiting",
+   "learned": "no Seek approvals yet"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "box",
+   "src": "What's in the box",
+   "action": "needs you: Only you know what's really in the carton",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "viral",
+   "src": "Go-viral settings",
+   "action": "needs you: Account settings are yours",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "brands",
+   "src": "Brands",
+   "action": "needs you: You create accounts yourself",
+   "result": "waiting",
+   "learned": "brands already live: F.A Vision, Oteng Furniture, Agoodmann Ventures, Manye Oye Rehoboth"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-julius",
+   "src": "Customers",
+   "action": "needs you: Sending messages to customers is yours",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-prices",
+   "src": "Prices",
+   "action": "needs you: Rule S4: only you change prices",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-metaverified",
+   "src": "Meta Verified",
+   "action": "needs you: Payments and subscriptions are yours",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.658Z",
+   "id": "m-2fa",
+   "src": "Security",
+   "action": "needs you: Account security settings are yours",
+   "result": "waiting"
+  },
+  {
+   "t": "2026-12-01T02:47:19.659Z",
    "id": "m-apikeys",
    "src": "Backend",
    "action": "needs you: API keys are yours to enter",
