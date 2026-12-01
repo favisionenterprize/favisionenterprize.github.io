@@ -12603,6 +12603,27 @@
    "url": "https://www.facebook.com/groups/disneyfrozen3/",
    "active": true,
    "added": "2026-11-29"
+  },
+  {
+   "id": "326398026483309",
+   "name": "Ghana News File",
+   "url": "https://www.facebook.com/groups/326398026483309/",
+   "active": true,
+   "added": "2026-12-01"
+  },
+  {
+   "id": "223223339934260",
+   "name": "JOB.VACANCIES.GHANA(NGO)",
+   "url": "https://www.facebook.com/groups/223223339934260/",
+   "active": true,
+   "added": "2026-12-01"
+  },
+  {
+   "id": "335430863166358",
+   "name": "Ghana Media",
+   "url": "https://www.facebook.com/groups/335430863166358/",
+   "active": true,
+   "added": "2026-12-01"
   }
  ],
  "posts": [
@@ -20328,7 +20349,7 @@
  ],
  "checks": {
   "grow": "2026-10-26",
-  "sync": "2026-11-29",
+  "sync": "2026-12-01",
   "declines": "2026-10-26"
  },
  "rounds": {
