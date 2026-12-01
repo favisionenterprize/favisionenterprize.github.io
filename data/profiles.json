@@ -28,10 +28,10 @@
    "mode": "check"
   },
   "fb": {
-   "d": "2026-11-29",
-   "link": "favisionenterprize.github.io",
+   "d": "2026-12-01",
+   "link": null,
    "pinned": null,
-   "linkOk": true,
+   "linkOk": false,
    "pinOk": false,
    "why": "",
    "mode": "check"
@@ -56,13 +56,6 @@
   }
  },
  "runs": [
-  {
-   "d": "2026-10-21",
-   "net": "tiktok",
-   "mode": "fix",
-   "linkOk": false,
-   "pinOk": false
-  },
   {
    "d": "2026-10-22",
    "net": "fb",
@@ -753,6 +746,13 @@
   {
    "d": "2026-11-29",
    "net": "x",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-01",
+   "net": "fb",
    "mode": "check",
    "linkOk": false,
    "pinOk": false
