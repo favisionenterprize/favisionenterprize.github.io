@@ -12720,13 +12720,6 @@
  "runs": [
   {
    "d": "2026-11-01",
-   "t": "2026-11-01T13:05:34.932Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
-  {
-   "d": "2026-11-01",
    "t": "2026-11-01T13:08:52.806Z",
    "kind": "tiktok",
    "tried": 1,
@@ -14135,6 +14128,14 @@
    "kind": "tiktok",
    "tried": 10,
    "ok": 10
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T08:05:40.923Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline 🇦🇪 Sheikh Mansour الشيخ منصور @alMansourQasimi 51m Translated from”\". Nothing more was posted."
   }
  ]
 }
