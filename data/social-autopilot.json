@@ -12629,16 +12629,95 @@
    "p": "FAV-032",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:55:03.726Z",
+   "net": "tiktok",
+   "k": "presence:fav-003",
+   "p": "FAV-003",
+   "ok": true
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:56:04.709Z",
+   "net": "tiktok",
+   "k": "ad:fav-026",
+   "p": "FAV-026",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:57:02.811Z",
+   "net": "tiktok",
+   "k": "card:FAV-018",
+   "p": "FAV-018",
+   "ok": true
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:58:06.715Z",
+   "net": "tiktok",
+   "k": "box:FAV-004",
+   "p": "FAV-004",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:59:12.337Z",
+   "net": "tiktok",
+   "k": "box:FAV-005",
+   "p": "FAV-005",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:00:08.250Z",
+   "net": "tiktok",
+   "k": "tile:fav-025",
+   "p": "FAV-025",
+   "ok": true
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:01:06.705Z",
+   "net": "tiktok",
+   "k": "presence:fav-011",
+   "p": "FAV-011",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:02:05.223Z",
+   "net": "tiktok",
+   "k": "card:FAV-042",
+   "p": "FAV-042",
+   "ok": true
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:03:21.950Z",
+   "net": "tiktok",
+   "k": "card:FAV-006",
+   "p": "FAV-006",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:05:25.432Z",
+   "net": "tiktok",
+   "k": "card:FAV-008",
+   "p": "FAV-008",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-01",
-   "t": "2026-11-01T11:06:32.695Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-01",
    "t": "2026-11-01T13:05:34.932Z",
@@ -14049,6 +14128,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Follow Chat Calls Grok History Premium Profile More Post FA Vision Furniture @favisionfurnitu”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:08.919Z",
+   "kind": "tiktok",
+   "tried": 10,
+   "ok": 10
   }
  ]
 }
