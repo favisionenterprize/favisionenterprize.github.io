@@ -21785,15 +21785,17 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook showed \"confirm your identity\". Renewing stopped."
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:07:27.672Z",
+   "kind": "renew",
+   "tried": 1,
+   "ok": 0,
+   "stopped": "Facebook showed \"confirm your identity\". Renewing stopped."
   }
  ],
  "renewLog": [
-  {
-   "d": "2026-11-10",
-   "t": "White Foldable Table — 4-Seater (4ft, Black Frame)",
-   "listed": "2026-10-31",
-   "ok": true
-  },
   {
    "d": "2026-11-10",
    "t": "Black Glass Dining Set — 6 High-Back Chairs",
@@ -23181,6 +23183,13 @@
    "listed": "2026-10-31",
    "ok": false,
    "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "Student Desk Chair Set — Senior High to Tertiary Level",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "No Renew option"
   }
  ],
  "relay": {
@@ -23519,7 +23528,8 @@
    {
     "t": "Student Desk Chair Set — Senior High to Tertiary Level",
     "listed": "2026-11-12",
-    "status": "Active"
+    "status": "Active",
+    "none": "2026-12-02"
    },
    {
     "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
