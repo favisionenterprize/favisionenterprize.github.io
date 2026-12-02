@@ -2359,13 +2359,83 @@
    "platform": "tiktok",
    "d": "2026-11-28",
    "t": "2026-11-28T18:21:35.762Z"
+  },
+  {
+   "name": "Jumbo",
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z",
+   "fav": "jumbo",
+   "found": true
+  },
+  {
+   "name": "Hillsong Worship",
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z",
+   "fav": "Hillsong Worship",
+   "found": true
+  },
+  {
+   "name": "Jumbo",
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z",
+   "fav": "jumbo",
+   "found": true
+  },
+  {
+   "name": "Hillsong Worship",
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z",
+   "fav": "Hillsong Worship",
+   "found": true
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:06:32.040Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-11-20",
-   "text": "no Instagram audio seen on Reels"
-  },
   {
    "d": "2026-11-20",
    "platform": "tiktok",
@@ -2573,6 +2643,11 @@
   {
    "d": "2026-12-02",
    "text": "no Instagram audio seen on Reels"
+  },
+  {
+   "d": "2026-12-02",
+   "platform": "tiktok",
+   "text": "6 posts went out without a sound"
   }
  ]
 }
