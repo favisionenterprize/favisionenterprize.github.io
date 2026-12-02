@@ -1175,7 +1175,7 @@
   },
   {
    "id": "bssinaccra",
-   "name": "Buy  & Sell New or used in ACCRA (Ghana)",
+   "name": "Buy & Sell New or used in ACCRA (Ghana)",
    "url": "https://www.facebook.com/groups/bssinaccra/",
    "active": false,
    "added": "2026-10-29"
@@ -1371,7 +1371,7 @@
   },
   {
    "id": "881782805675703",
-   "name": "YOGA GROUP - Teja",
+   "name": "Not working",
    "url": "https://www.facebook.com/groups/881782805675703/",
    "active": true,
    "added": "2026-10-31"
@@ -2778,7 +2778,7 @@
   },
   {
    "id": "128000729380895",
-   "name": "PiNetwork 🪙",
+   "name": "Pi Network Miners 🪙⛏️",
    "url": "https://www.facebook.com/groups/128000729380895/",
    "active": true,
    "added": "2026-10-31"
@@ -12624,6 +12624,20 @@
    "url": "https://www.facebook.com/groups/335430863166358/",
    "active": true,
    "added": "2026-12-01"
+  },
+  {
+   "id": "575247596015869",
+   "name": "Aim global international",
+   "url": "https://www.facebook.com/groups/575247596015869/",
+   "active": true,
+   "added": "2026-12-02"
+  },
+  {
+   "id": "486435385132207",
+   "name": "Slayers_hubs Couture",
+   "url": "https://www.facebook.com/groups/486435385132207/",
+   "active": true,
+   "added": "2026-12-02"
   }
  ],
  "posts": [
@@ -20349,7 +20363,7 @@
  ],
  "checks": {
   "grow": "2026-10-26",
-  "sync": "2026-12-01",
+  "sync": "2026-12-02",
   "declines": "2026-10-26"
  },
  "rounds": {
