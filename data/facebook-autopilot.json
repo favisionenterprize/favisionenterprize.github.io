@@ -21777,6 +21777,14 @@
    "kind": "renew",
    "tried": 15,
    "ok": 0
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T02:54:20.282Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook showed \"confirm your identity\". Renewing stopped."
   }
  ],
  "renewLog": [
@@ -23506,67 +23514,32 @@
   }
  },
  "selling": {
-  "d": "2026-12-01",
+  "d": "2026-12-02",
   "cards": [
-   {
-    "t": "L-Shaped Sectional Sofa — Grey Fabric",
-    "listed": "2026-11-28",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Wardrobe — 4-Door with Top Cabinets",
-    "listed": "2026-11-28",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Dressing Table with Mirror & Stool",
-    "listed": "2026-11-28",
-    "status": "Active",
-    "none": "2026-12-01"
-   },
-   {
-    "t": "Executive Director Chair — Leather, High Back",
-    "listed": "2026-11-27",
-    "status": "Active",
-    "none": "2026-12-01"
-   },
-   {
-    "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "listed": "2026-11-27",
-    "status": "Active",
-    "next": "2026-12-05"
-   },
    {
     "t": "Student Desk Chair Set — Senior High to Tertiary Level",
     "listed": "2026-11-12",
-    "status": "Active",
-    "next": "2026-12-05"
+    "status": "Active"
    },
    {
     "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
     "listed": "2026-10-31",
-    "status": "Active",
-    "next": "2026-12-05"
+    "status": "Active"
    },
    {
     "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
     "listed": "2026-10-31",
-    "status": "Active",
-    "next": "2026-12-05"
+    "status": "Active"
    },
    {
     "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
     "listed": "2026-10-31",
-    "status": "Active",
-    "next": "2026-12-05"
+    "status": "Active"
    },
    {
     "t": "White Foldable Chair — Black Frame, Handle Slot",
     "listed": "2026-10-31",
-    "status": "Active",
-    "next": "2026-12-05"
+    "status": "Active"
    }
   ]
  },
