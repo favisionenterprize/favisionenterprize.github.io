@@ -10,123 +10,16 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-11-28",
-  "t": "2026-11-28T00:03:51.976Z",
-  "n": 10,
+  "d": "2026-12-02",
+  "t": "2026-12-02T02:52:52.469Z",
+  "n": 1,
   "listings": [
-   {
-    "t": "Executive Director Chair — Leather, High Back",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-11-27",
-    "id": "2370148787139577",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-11-27",
-    "id": "2679396599162264",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-11-27",
-    "id": "1147984590934324",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Red Glass Dining Set — 6 Chairs",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-11-27",
-    "id": "3039981769701705",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-11-27",
-    "id": "1845703883125402",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
    {
     "t": "Student Desk Chair Set — Senior High to Tertiary Level",
     "price": 650,
     "status": "Active",
     "listed": "2026-11-12",
-    "id": "1179824968317655",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "price": 650,
-    "status": "Active",
-    "listed": "2026-11-12",
-    "id": "1754440730022094",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-    "price": 650,
-    "status": "Active",
-    "listed": "2026-11-12",
-    "id": "1497192478922661",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-    "price": 650,
-    "status": "Active",
-    "listed": "2026-11-12",
-    "id": "1129518979434975",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Foldable Chair — Black Frame, Handle Slot",
-    "price": 650,
-    "status": "Active",
-    "listed": "2026-11-12",
-    "id": "1846863210099572",
-    "renew": "wait",
-    "next": "2026-12-05"
-   },
-   {
-    "t": "White Dressing Table with Mirror & Stool",
-    "price": 7450,
-    "status": "Active",
-    "listed": "2026-11-28",
-    "id": "1431449675686600",
-    "renew": "wait"
-   },
-   {
-    "t": "Wardrobe — 4-Door with Top Cabinets",
-    "price": 9800,
-    "status": "Active",
-    "listed": "2026-11-28",
-    "id": "1161439143482278",
-    "renew": "wait"
-   },
-   {
-    "t": "L-Shaped Sectional Sofa — Grey Fabric",
-    "price": 15500,
-    "status": "Active",
-    "listed": "2026-11-28",
-    "id": "1671470981045343",
-    "renew": "wait"
+    "renew": "none"
    }
   ]
  },
@@ -1965,6 +1858,12 @@
    "kind": "list",
    "tried": 3,
    "ok": 3
+  },
+  {
+   "d": "2026-12-02",
+   "kind": "scan",
+   "n": 1,
+   "stopped": "Facebook showed \"confirm your identity\". Stopped."
   }
  ],
  "skip": []
