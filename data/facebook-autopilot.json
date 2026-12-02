@@ -21807,6 +21807,14 @@
    "tried": 1,
    "ok": 0,
    "stopped": "Facebook showed \"confirm your identity\". Renewing stopped."
+  },
+  {
+   "d": "2026-12-02",
+   "t": "2026-12-02T03:09:14.147Z",
+   "kind": "post",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook showed \"confirm your identity\". Nothing more was posted."
   }
  ],
  "renewLog": [
