@@ -46,23 +46,16 @@
    "mode": "check"
   },
   "x": {
-   "d": "2026-12-01",
+   "d": "2026-12-03",
    "link": null,
    "pinned": null,
    "linkOk": false,
    "pinOk": false,
-   "why": "X showed \"payment / subscription: “Home Explore Notifications Follow Chat Calls Grok History Premium Profile More Post FA Vision Furniture @favisionfurnitu”\". Stopped.",
+   "why": "",
    "mode": "check"
   }
  },
  "runs": [
-  {
-   "d": "2026-10-23",
-   "net": "fb",
-   "mode": "pinswap",
-   "linkOk": true,
-   "pinOk": false
-  },
   {
    "d": "2026-10-23",
    "net": "tiktok",
@@ -757,6 +750,13 @@
    "linkOk": false,
    "pinOk": false,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Follow Chat Calls Grok History Premium Profile More Post FA Vision Furniture @favisionfurnitu”\". Stopped."
+  },
+  {
+   "d": "2026-12-03",
+   "net": "x",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
   }
  ]
 }
