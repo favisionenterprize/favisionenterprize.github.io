@@ -21815,44 +21815,16 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook showed \"confirm your identity\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-03",
+   "t": "2026-12-03T18:39:10.285Z",
+   "kind": "renew",
+   "tried": 5,
+   "ok": 0
   }
  ],
  "renewLog": [
-  {
-   "d": "2026-11-10",
-   "t": "Black Glass Dining Set — 6 High-Back Chairs",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Executive Director Chair — Leather, High Back",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Red Glass Dining Set — 6 Chairs",
-   "listed": "2026-11-08",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
   {
    "d": "2026-11-10",
    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
@@ -23212,6 +23184,41 @@
    "listed": "2026-11-12",
    "ok": false,
    "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "Student Desk Chair Set — Senior High to Tertiary Level",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 2 days"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 2 days"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 2 days"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "White Foldable Chair — Black Frame, Handle Slot",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 2 days"
   }
  ],
  "relay": {
@@ -23545,33 +23552,37 @@
   }
  },
  "selling": {
-  "d": "2026-12-02",
+  "d": "2026-12-03",
   "cards": [
    {
     "t": "Student Desk Chair Set — Senior High to Tertiary Level",
     "listed": "2026-11-12",
     "status": "Active",
-    "none": "2026-12-02"
+    "next": "2026-12-05"
    },
    {
     "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "listed": "2026-10-31",
-    "status": "Active"
+    "listed": "2026-11-12",
+    "status": "Active",
+    "none": "2026-12-03"
    },
    {
     "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-    "listed": "2026-10-31",
-    "status": "Active"
+    "listed": "2026-11-12",
+    "status": "Active",
+    "next": "2026-12-05"
    },
    {
     "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-    "listed": "2026-10-31",
-    "status": "Active"
+    "listed": "2026-11-12",
+    "status": "Active",
+    "next": "2026-12-05"
    },
    {
     "t": "White Foldable Chair — Black Frame, Handle Slot",
-    "listed": "2026-10-31",
-    "status": "Active"
+    "listed": "2026-11-12",
+    "status": "Active",
+    "next": "2026-12-05"
    }
   ]
  },
