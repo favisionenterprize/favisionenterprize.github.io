@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T19:07:15Z",
+ "generated": "2026-12-03T00:20:00Z",
  "mode": "full",
  "score": 80,
  "prev_score": 80,
@@ -1245,7 +1245,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.1,
       "keywords": []
      },
      {
@@ -1266,7 +1266,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "keywords": []
      },
      {
@@ -1429,7 +1429,7 @@
       "kb": 366,
       "requests": 130,
       "img_no_alt": 27,
-      "secs": 0.5,
+      "secs": 0.4,
       "keywords": []
      }
     ],
@@ -1469,7 +1469,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 2.2,
+      "secs": 2.3,
       "keywords": []
      },
      {
@@ -1500,7 +1500,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 2.3,
+      "secs": 1.9,
       "keywords": []
      },
      {
@@ -1530,7 +1530,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 2.4,
+      "secs": 2.3,
       "keywords": []
      },
      {
@@ -1919,6 +1919,11 @@
   },
   {
    "d": "2026-12-01",
+   "score": 80,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-03",
    "score": 80,
    "ai": 0
   }
