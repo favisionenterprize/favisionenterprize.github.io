@@ -10,10 +10,19 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-12-03",
-  "t": "2026-12-03T18:41:19.383Z",
+  "d": "2026-12-04",
+  "t": "2026-12-04T09:16:01.004Z",
   "n": 5,
   "listings": [
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-03",
+    "id": "1192718253087764",
+    "renew": "wait",
+    "next": "2026-12-11"
+   },
    {
     "t": "Student Desk Chair Set — Senior High to Tertiary Level",
     "price": 650,
@@ -25,33 +34,28 @@
    },
    {
     "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "price": 650,
+    "price": 2425,
     "status": "Active",
-    "listed": "2026-11-12",
-    "renew": "none"
+    "listed": "2026-10-31",
+    "id": "1754440730022094",
+    "renew": "wait",
+    "next": "2026-12-05"
    },
    {
     "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-    "price": 650,
+    "price": 3160,
     "status": "Active",
-    "listed": "2026-11-12",
+    "listed": "2026-10-31",
     "id": "1497192478922661",
     "renew": "wait",
     "next": "2026-12-05"
    },
    {
     "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-    "price": 650,
+    "price": 1650,
     "status": "Active",
-    "listed": "2026-11-12",
-    "renew": "none"
-   },
-   {
-    "t": "White Foldable Chair — Black Frame, Handle Slot",
-    "price": 650,
-    "status": "Active",
-    "listed": "2026-11-12",
-    "id": "1846863210099572",
+    "listed": "2026-10-31",
+    "id": "1129518979434975",
     "renew": "wait",
     "next": "2026-12-05"
    }
@@ -1907,6 +1911,11 @@
   },
   {
    "d": "2026-12-03",
+   "kind": "scan",
+   "n": 5
+  },
+  {
+   "d": "2026-12-04",
    "kind": "scan",
    "n": 5
   }
