@@ -976,6 +976,13 @@ window.FAV_DATA = {
           "price": 4900,
           "checked": "2026-11-27",
           "synced": "2026-11-27"
+        },
+        {
+          "id": "1531310588860652",
+          "title": "Black Glass Dining Set — 6 High-Back Chairs",
+          "price": 4900,
+          "checked": "2026-12-04",
+          "synced": "2026-12-04"
         }
       ],
       "tiktok": 9,
@@ -1088,6 +1095,13 @@ window.FAV_DATA = {
           "price": 12600,
           "checked": "2026-11-27",
           "synced": "2026-11-27"
+        },
+        {
+          "id": "1127614990083421",
+          "title": "Dining Set Collection — 5 Designs, 6 Chairs",
+          "price": 12600,
+          "checked": "2026-12-04",
+          "synced": "2026-12-04"
         }
       ],
       "tiktok": 10,
