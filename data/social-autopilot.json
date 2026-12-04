@@ -12895,16 +12895,19 @@
    "p": "FAV-015",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-04",
+   "t": "2026-12-04T09:23:55.725Z",
+   "net": "x",
+   "k": "box:FAV-037",
+   "p": "FAV-037",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-01",
-   "t": "2026-11-01T14:04:51.932Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-02",
    "t": "2026-11-02T10:11:11.619Z",
@@ -14316,6 +14319,14 @@
    "kind": "x",
    "tried": 10,
    "ok": 0
+  },
+  {
+   "d": "2026-12-04",
+   "t": "2026-12-04T09:24:20.623Z",
+   "kind": "x",
+   "tried": 1,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NBA ”\". Nothing more was posted."
   }
  ]
 }
