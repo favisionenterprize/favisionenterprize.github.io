@@ -1196,6 +1196,13 @@ window.FAV_DATA = {
           "price": 12600,
           "checked": "2026-11-27",
           "synced": "2026-11-27"
+        },
+        {
+          "id": "1201635462551227",
+          "title": "Red Glass Dining Set — 6 Chairs",
+          "price": 12600,
+          "checked": "2026-12-05",
+          "synced": "2026-12-05"
         }
       ],
       "tiktok": 11,
@@ -1301,6 +1308,13 @@ window.FAV_DATA = {
           "price": 11900,
           "checked": "2026-11-27",
           "synced": "2026-11-27"
+        },
+        {
+          "id": "1749043610081401",
+          "title": "Foldable Wood-Grain Dining Set — 6 Chairs",
+          "price": 11900,
+          "checked": "2026-12-05",
+          "synced": "2026-12-05"
         }
       ],
       "tiktok": 12,
@@ -1399,6 +1413,13 @@ window.FAV_DATA = {
           "price": 9500,
           "checked": "2026-11-27",
           "synced": "2026-11-27"
+        },
+        {
+          "id": "29308768912121681",
+          "title": "Executive Director Chair — Leather, High Back",
+          "price": 9500,
+          "checked": "2026-12-05",
+          "synced": "2026-12-05"
         }
       ],
       "tiktok": 5,
