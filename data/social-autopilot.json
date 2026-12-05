@@ -12984,16 +12984,48 @@
    "ok": false,
    "now": true,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:21:32.687Z",
+   "net": "tiktok",
+   "k": "ad:fav-002",
+   "p": "FAV-002",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't load the photo"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:22:18.574Z",
+   "net": "tiktok",
+   "k": "box:FAV-024",
+   "p": "FAV-024",
+   "ok": true,
+   "now": true
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:26:20.949Z",
+   "net": "tiktok",
+   "k": "box:FAV-016",
+   "p": "FAV-016",
+   "ok": true,
+   "now": true,
+   "why": "Hillsong Worship: only tracks used lately · no sound"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:29:11.085Z",
+   "net": "tiktok",
+   "k": "card:FAV-040",
+   "p": "FAV-040",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: don meon · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-02",
-   "t": "2026-11-02T11:05:03.565Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-02",
    "t": "2026-11-02T12:18:12.115Z",
@@ -14407,6 +14439,13 @@
    "kind": "x",
    "tried": 4,
    "ok": 0
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:29:34.237Z",
+   "kind": "tiktok",
+   "tried": 4,
+   "ok": 3
   }
  ]
 }
