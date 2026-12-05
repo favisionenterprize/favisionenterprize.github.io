@@ -4,8 +4,8 @@
 //                      songs approved for business use in Ghana (Commercial Music Library) and Instagram
 //                      Reels' audio. Names only → data/sounds.json (+ a manual list). No music file is ever
 //                      downloaded or put in our own videos (they keep our own Afrobeats beats).
-//   Auto-sound       – TikTok posts (socauto) and Instagram Reels pick a sound from that list inside the
-//                      platform's own picker; the same sound isn't reused within `rotate_days`.
+//   Auto-sound       – TikTok posts/video uploads and Instagram Reels pick a sound from that list inside the
+//                      platform's own picker; the auto-post queue rotates away from recent sounds.
 //   Favourite artists – with "Try favourite artists first" on, each TikTok post / Reel searches the picker for
 //                      the next artist in turn (Davido, Kojo Blak, Hillsong Worship by default) before the
 //                      trending list. Only what the platform's own picker offers this account is used (a
@@ -401,7 +401,7 @@
       <section class="fa-card">
         <header><h2>View boosters</h2></header>
         <form class="fa-settings" id="boost-settings">
-          <label class="fa-check"><input type="checkbox" name="auto_sound" ${st.auto_sound ? "checked" : ""}> Auto-sound: TikTok posts and Instagram Reels get a trending sound (not the same one within <input type="number" name="rotate_days" min="1" max="14" value="${st.rotate_days}" class="now-num" aria-label="days"> days)</label>
+          <label class="fa-check"><input type="checkbox" name="auto_sound" ${st.auto_sound ? "checked" : ""}> Auto-sound: TikTok posts/video uploads and Instagram Reels use a library sound when available; auto-posts rotate within <input type="number" name="rotate_days" min="1" max="14" value="${st.rotate_days}" class="now-num" aria-label="days"> days</label>
           <label class="fa-check"><input type="checkbox" name="best_time" ${st.best_time ? "checked" : ""}> Best-time posting: the daily posts wait for Ghana peak times (12:00–13:00 and 19:00–22:00 GMT). The admin must be open in Edge then.</label>
           <label class="fa-check"><input type="checkbox" name="stories" ${st.stories ? "checked" : ""}> Daily story: pinned product one day, newest post the next (Facebook automatically; Instagram/TikTok with the kit below)</label>
           <label class="fa-check"><input type="checkbox" name="first_hour" ${st.first_hour ? "checked" : ""}> First-hour replies: answer comments on new posts at +15, +30 and +60 minutes</label>

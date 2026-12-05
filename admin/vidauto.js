@@ -4,7 +4,7 @@
 //   - Website: shows it on favisionenterprize.github.io/videos/ (or takes it off again);
 //   - YouTube: the FA Vision add-on uploads it in YouTube Studio (extension/youtube.js), or
 //     mark it posted if you uploaded it yourself;
-//   - TikTok: copies a fresh description, downloads the video and opens TikTok Studio.
+//   - TikTok: copies a fresh description, downloads the video, then picks a licensed sound in TikTok Studio.
 // Each posting gets a new description with a call to action (admin/captions.js), so no two
 // posts read the same. Library: data/videos.json { videos: [...], removed: [ids] }.
 (function () {
@@ -217,13 +217,29 @@
   }
   async function toTikTok(v) {
     if (postingHold(v)) return A.toast(`Replace this video before posting: ${postingHold(v)}`, true);
-    await copy(textFor(v, "tiktok"));
+    let sound = null, soundError = "";
+    const boost = window.FAV_BOOST, fb = F();
+    if (boost && fb && fb.liveAddon()) {
+      try {
+        await boost.load();
+        sound = boost.soundFor("tiktok");
+      } catch (err) { soundError = A.friendly(err); }
+    }
+    const description = textFor(v, "tiktok");
+    const copied = await copy(description);
     const a = document.createElement("a");
     a.href = "../" + v.file; a.download = v.file.split("/").pop();
     document.body.appendChild(a); a.click(); a.remove();
-    window.open("https://www.tiktok.com/tiktokstudio/upload?from=webapp", "_blank", "noopener");
     reroll(v); rerender();
-    A.toast("Description copied ✓ and the video is downloading. In TikTok Studio: Select video → pick it → paste the description → Post. Then tap “Mark posted on TikTok” (under More). Tip: it already has an Afrobeat + voice-over; to ride a trend, tap Sounds in TikTok and add a hit at low volume.");
+    if (sound && fb && fb.liveAddon()) {
+      fb.launch("https://www.tiktok.com/tiktokstudio/upload?from=webapp", {
+        kind: "tiktok", mode: "selectSound", sound, q: [{ k: v.id, text: description }]
+      });
+      A.toast(`${copied ? "Description copied" : "Copy the description from the video card"} ✓ and the video is downloading. Select it in TikTok Studio; FA Vision will select a library sound when the details screen opens. Review it and click Post yourself.`);
+      return;
+    }
+    window.open("https://www.tiktok.com/tiktokstudio/upload?from=webapp", "_blank", "noopener");
+    A.toast(`${copied ? "Description copied" : "Copy the description from the video card"} ✓ and the video is downloading. Choose the video and select music manually before posting.${soundError ? " Auto-sound could not load: " + soundError : ""}`);
   }
 
   // ------------------------------------------------------------------ screen
@@ -255,7 +271,7 @@
         <div class="vid-actions">
           ${v.website.status === "posted" ? `<button class="btn btn-ghost btn-sm" data-vid="web-off" data-id="${esc(v.id)}">Remove from website</button>` : `<button class="btn btn-sell btn-sm" data-vid="web-on" data-id="${esc(v.id)}" ${hold ? `disabled title="${esc(hold)}"` : ""}>Post to website</button>`}
           ${v.embed ? "" : `<button class="btn btn-sell btn-sm" data-vid="yt" data-id="${esc(v.id)}" ${hold ? `disabled title="${esc(hold)}"` : ""}>${v.youtube.status === "posted" ? "Post to YouTube again" : "Post to YouTube"}</button>
-          <button class="btn btn-ghost btn-sm" data-vid="tt" data-id="${esc(v.id)}" ${hold ? `disabled title="${esc(hold)}"` : ""}>TikTok (copy + download)</button>`}
+          <button class="btn btn-ghost btn-sm" data-vid="tt" data-id="${esc(v.id)}" ${hold ? `disabled title="${esc(hold)}"` : ""}>TikTok + select music</button>`}
         </div>
         <details class="vid-more"><summary>More</summary>
           <div class="vid-actions">

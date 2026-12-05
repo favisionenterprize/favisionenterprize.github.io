@@ -2,6 +2,7 @@
 // tab the FA Vision admin opened with a job (kept per tab by background.js). Job kinds:
 //   x      – x.com/compose/post: caption → photo → Post, one post per queued item
 //   tiktok – TikTok Studio photo post: photo → title + description → Post
+//            mode "selectSound" – video upload: select a licensed sound, then leave Post to the user
 // Pauses between posts; stops at once on any warning; returns to the admin with the results.
 // Checked live on TikTok Studio (Oct 2026): Photos tab = ?tab=photo, image input accepts jpg/png/webp,
 // the description is a Draft.js box, button "Post". Oct 15 2026: posts had been going out with an EMPTY
@@ -64,6 +65,10 @@
     }
     d.style.background = bad ? "#c62828" : (job.kind === "x" ? "#111" : "#fe2c55");
     document.getElementById("favautomsg").textContent = `FA Vision · ${NET} · ${msg}`;
+  }
+  function dismissBox() {
+    const d = document.getElementById("favautobox"), b = d && d.querySelector("button");
+    if (b) { b.textContent = "Dismiss"; b.onclick = () => d.remove(); }
   }
   async function finish(stopped) {
     const out = { kind: job.kind, id: job.id, res: job.res, stopped: stopped || null, then: job.then || null, dry: !!job.dry, mode: job.mode || null };
@@ -212,8 +217,9 @@
     row.scrollIntoView({ block: "center" }); row.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); await sleep(600);
     const use = findBtn(/^(use|add|use sound|use this sound|\+)$/i, row) || row.querySelector("button");
     (use || row).click(); await sleep(2000);
-    const d2 = soundDialog(); const c = d2 && findBtn(/^(close|done|save|confirm)$/i, d2); if (c) { c.click(); await sleep(1000); }
-    return true;
+    const d2 = soundDialog(), confirm = d2 && findBtn(/^(done|save|confirm|apply)$/i, d2);
+    if (confirm) { confirm.click(); await sleep(1000); }
+    return !!(await waitFor(() => !soundDialog(), 4000));
   }
   async function closePicker() {
     const d = soundDialog(); if (!d) return;
@@ -274,6 +280,28 @@
   }
 
   await sleep(2500);
+  if (job.kind === "tiktok" && job.mode === "selectSound") {
+    if (/\/login/.test(location.pathname)) return finish("TikTok isn't logged in. Log in to FA Vision Enterprise's TikTok in this browser, then run again.");
+    box("Select the downloaded video in TikTok Studio; music selection starts when its details open.");
+    const editor = await waitFor(() => ttEditor(), 180000);
+    if (!editor) {
+      await bg({ type: "clearJob" });
+      box("Upload details did not open. Select a sound manually in TikTok before posting.", true);
+      dismissBox();
+      return;
+    }
+    await sleep(1200);
+    const selection = { sound: job.sound };
+    await addSound(selection);
+    await bg({ type: "clearJob" });
+    if (selection.soundUsed) {
+      box(`TikTok music selected: ${selection.soundUsed}. Review the sound and description, then click Post manually.`);
+    } else {
+      box(`${selection.soundNote || "No sound was selected."} Choose a sound manually before posting.`, true);
+    }
+    dismissBox();
+    return;
+  }
   if (job.i >= job.q.length) return finish();
   const it = job.q[job.i];
   if (job.kind === "tiktok" && job.posted === job.i) {    // the tab reloaded after we pressed Post

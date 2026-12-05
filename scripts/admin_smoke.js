@@ -364,6 +364,38 @@ async function autopilot(browser, day) {
         count: campaign.querySelectorAll(".vid-card").length
       };
     }
+    const videoStore = window.FAV_VIDAUTO, oldVideos = window.FAV_VIDAUTO.state();
+    videoStore._set({ videos: [{ id: "tt-music-test", file: "assets/videos/test.mp4", title: "Test video", source: "upload", created: "2026-12-05", website: { status: "waiting" }, youtube: { status: "waiting" }, tiktok: { status: "waiting" } }], removed: [] });
+    window.__jobs = [];
+    window.FAV_FBAUTO._test.setTab("videos"); await wait(100);
+    document.querySelector('[data-vid-src="all"]').click(); await wait(100);
+    document.documentElement.dataset.favautoExt = "5";
+    document.documentElement.dataset.favautoMode = "live";
+    window.__files["data/sounds.json"] = {
+      d: "2026-01-01", settings: { artists_first: false, artists: [] },
+      sounds: [{ name: "Highlife Groove", artist: "CML", platform: "tiktok", rank: 1 }],
+      manual: [], used: [], notes: []
+    };
+    window.__files["data/boost.json"] = { settings: { auto_sound: true, rotate_days: 3 }, pinned: [], stories: [], reels: [], runs: [] };
+    await window.FAV_BOOST.load(true);
+    window.addEventListener("message", e => {
+      if (e.source === window && e.data && e.data.type === "favauto-start") window.__jobs.push(e.data);
+    });
+    const ttButton = document.querySelector('[data-vid-card="tt-music-test"] [data-vid="tt"]');
+    out.ttMusicDebug = {
+      button: !!ttButton, disabled: !!(ttButton && ttButton.disabled),
+      live: window.FAV_FBAUTO.liveAddon(), paused: !!(window.FAV_AIPLAN && window.FAV_AIPLAN.paused()),
+      boostLoaded: !!(window.FAV_BOOST.state() && window.FAV_BOOST.sounds()),
+      autoSound: window.FAV_BOOST.state() && window.FAV_BOOST.state().settings.auto_sound,
+      candidate: window.FAV_BOOST.soundFor("tiktok")
+    };
+    if (ttButton) ttButton.click();
+    await wait(300);
+    const musicJob = window.__jobs.find(j => j.job && j.job.kind === "tiktok");
+    out.ttMusicJob = musicJob && musicJob.job;
+    out.ttMusicToast = (window.__toasts || []).slice(-1)[0] || "";
+    videoStore._set(oldVideos);
+    window.FAV_FBAUTO._test.setTab("videos"); await wait(100);
     const form = document.querySelector("#weekly-plan-add");
     out.weeklyForm = !!form;
     if (form) {
@@ -402,6 +434,8 @@ async function autopilot(browser, day) {
     if (!tv.opts || tv.opts.kind !== "trend" || tv.opts.source !== "upload" || !tv.opts.trend) problems.push("Add video didn't go into the videos library as a trend video: " + JSON.stringify(tv.opts));
     if (!tv.made || !tv.made.video) problems.push("Add video wasn't logged in data/trend-videos.json made[]");
     if (!tv.deskButton || !tv.deskCampaign || !tv.deskCampaign.note || !tv.deskCampaign.product || !tv.deskCampaign.reel || !tv.deskCampaign.oldAudioHeld || !tv.deskCampaign.count) problems.push("FAV-014 campaign filter does not show the existing reel/product or honour a configured audio hold: " + JSON.stringify(tv.deskCampaign));
+    const musicJob = tv.ttMusicJob || {};
+    if (musicJob.mode !== "selectSound" || (musicJob.sound || {}).name !== "Highlife Groove" || !((musicJob.q || [])[0] || {}).k || musicJob.q[0].k !== "tt-music-test" || !/FA Vision will select a library sound/.test(tv.ttMusicToast)) problems.push("TikTok video workflow didn't launch automatic library-music selection: " + JSON.stringify([tv.ttMusicJob, tv.ttMusicToast, tv.ttMusicDebug]));
     if (!tv.weeklyForm || !tv.weeklyProductLink || !tv.searchConsole || !tv.weeklyCaption || !tv.weeklyPlan || tv.weeklyPlan.stage !== "approved" || tv.weeklyPlan.product !== "FAV-014" || !tv.weeklyPlan.storyboard) problems.push("Weekly content workflow did not save a reviewed product-linked plan and caption: " + JSON.stringify([tv.weeklyForm, tv.weeklyProductLink, tv.searchConsole, tv.weeklyCaption, tv.weeklyPlan]));
   }
   if (process.env.WEEKLY_SHOT) await page.screenshot({ path: process.env.WEEKLY_SHOT, fullPage: true });

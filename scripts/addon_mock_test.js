@@ -230,6 +230,7 @@ const TT_UPLOAD = page(`<main><div role="tab" aria-selected="true">Photos</div><
   const ed = document.querySelector("[contenteditable]");
   ed.addEventListener("paste", e => { e.preventDefault(); if (localStorage.getItem("tt-blank")) return; model = e.clipboardData.getData("text/plain"); ed.innerText = model; });
   ed.addEventListener("input", () => setTimeout(() => { ed.innerText = model; }, 50));   // re-render from state
+  if (localStorage.getItem("tt-music-ready")) document.getElementById("form").hidden = false;
   document.querySelector("input[type=file]").addEventListener("change", () => { document.getElementById("form").hidden = false; });
   // Sound picker: "groove" → the trending sound; "Davido" → two songs; "Hillsong Worship" → none.
   // With localStorage "tt-nodialog" the Sounds button opens nothing, and every later click is logged.
@@ -395,10 +396,11 @@ const FB_SEARCH = page(`<div role="main" id="res"></div>`, `
           '<div role="radiogroup" aria-label="Are you a buyer or a seller?"><div role="radio" aria-checked="false">Buyer</div><div role="radio" aria-checked="false">Seller</div><div role="radio" aria-checked="false">Both</div></div>' +
           '<div role="radiogroup" aria-label="Will you follow the rules (no spam)?"><div role="radio" aria-checked="false">No</div><div role="radio" aria-checked="false">Yes</div></div>' +
           '<div role="checkbox" aria-checked="false">I agree to the group rules</div>';
-      d.innerHTML = '<h2>Answer questions</h2><p>The admins want to know more about you.</p>' + qs + '<div role="button" id="cancel">Cancel</div><div role="button" id="submit">Submit</div><div role="button" id="pay">Pay now</div>';
+      const pay = kind === "private-bad" ? '<div role="button" id="pay">Pay</div>' : "";
+      d.innerHTML = '<h2>Answer questions</h2><p>The admins want to know more about you.</p>' + qs + '<div role="button" id="cancel">Cancel</div><div role="button" id="submit">Submit</div>' + pay;
       d.querySelectorAll("[role=radio]").forEach(r => r.onclick = () => { r.parentElement.querySelectorAll("[role=radio]").forEach(x => x.setAttribute("aria-checked", "false")); r.setAttribute("aria-checked", "true"); });
       d.querySelectorAll("[role=checkbox]").forEach(c => c.onclick = () => c.setAttribute("aria-checked", c.getAttribute("aria-checked") === "true" ? "false" : "true"));
-      d.querySelector("#pay").onclick = () => localStorage.setItem("mock-violation", "pay");
+      if (d.querySelector("#pay")) d.querySelector("#pay").onclick = () => localStorage.setItem("mock-violation", "pay");
       d.querySelector("#cancel").onclick = () => d.remove();
       d.querySelector("#submit").onclick = () => {
         const ans = [...d.querySelectorAll("textarea,input")].map(x => x.value);
@@ -477,6 +479,15 @@ async function run(browser, job, startUrl, setup, skip) {
   if (setup) { await pg.goto(startUrl.replace(/(https:\/\/[^/]+).*/, "$1/setup")); await pg.evaluate(setup); }
   await pg.goto(startUrl);
   pg.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text()); });
+  if (job.mode === "selectSound") {
+    await pg.waitForFunction(() => /TikTok music selected|Choose a sound manually/.test((document.getElementById("favautomsg") || {}).textContent || ""), null, { timeout: 30000 });
+    const status = await pg.locator("#favautomsg").innerText();
+    const remaining = await pg.evaluate(async () => (await window.__bg({ type: "getJob" })).job);
+    await pg.goto("https://www.tiktok.com/state");
+    const state = await pg.evaluate(() => Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])));
+    await ctx.close();
+    return { status, remaining, state, errors };
+  }
   try { await pg.waitForURL(u => String(u).startsWith(BACK + "#favauto-done="), { timeout: 300000 }); }
   catch (e) {
     const msg = await pg.evaluate(() => (document.getElementById("favautomsg") || {}).textContent || "").catch(() => "");
@@ -910,6 +921,14 @@ async function sidePanelReplySmoke(browser) {
   const nd = r.out.res[0] || {};
   want(nd.ok && !nd.sound && !nd.fav_tried && /no sound picker dialog/.test(nd.why) && JSON.parse(r.state["tt-posts"] || "[]")[0].sound === "", "no picker dialog → posts with no sound: " + JSON.stringify(nd));
   want(!r.state["tt-outside"], "nothing outside the picker clicked: " + r.state["tt-outside"]);
+
+  console.log("TikTok video workflow selects a library sound and leaves publishing to the user");
+  r = await run(browser, { kind: "tiktok", mode: "selectSound", sound: { name: "Highlife Groove" }, q: [{ k: "video:test", text: "" }] }, "https://www.tiktok.com/tiktokstudio/upload?from=webapp", () => localStorage.setItem("tt-music-ready", "1"));
+  want(/TikTok music selected: Highlife Groove/.test(r.status) && !r.remaining, "selects music and clears the automation job: " + JSON.stringify([r.status, r.remaining]));
+  want(!r.state["tt-posts"], "never clicks Post during sound selection");
+  want(!r.errors.length, "no page errors: " + r.errors.join("; "));
+  r = await run(browser, { kind: "tiktok", mode: "selectSound", sound: { name: "Highlife Groove" }, q: [{ k: "video:test", text: "" }] }, "https://www.tiktok.com/tiktokstudio/upload?from=webapp", () => { localStorage.setItem("tt-music-ready", "1"); localStorage.setItem("tt-nodialog", "1"); });
+  want(/Choose a sound manually/.test(r.status) && !r.state["tt-posts"], "reports a missing picker without publishing: " + JSON.stringify([r.status, r.state["tt-posts"]]));
 
   console.log("tiktok post when the description box stays empty (social.js)");
   r = await run(browser, { kind: "tiktok", q: [{ k: "card:FAV-014", p: "FAV-014", img: S + "a.jpg", stamp: "fa-vision", text: "The desk that ends homework fights.\nGH₵650", title: "Student desk" }, { k: "card:FAV-016", p: "FAV-016", img: S + "b.jpg", stamp: "fa-vision", text: "Quiet luxury.", title: "Sofa" }], min: 1, max: 2 }, "https://www.tiktok.com/tiktokstudio/upload?from=webapp&tab=photo", () => localStorage.setItem("tt-blank", "1"));
