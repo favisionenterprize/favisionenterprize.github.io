@@ -79,10 +79,17 @@ def headline(draw, x, y, main, accent, maxw):
     return y + len(lines) * lh
 
 
+def _symbol_font(size, bold=False):
+    for candidate in (Path(r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf"), Path(r"C:\Windows\Fonts\seguisym.ttf")):
+        if candidate.exists():
+            return ImageFont.truetype(str(candidate), size)
+    return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
+
+
 def _fallback(fnt):
-    """DejaVu at the same size: Poppins has no ₵ (U+20B5) glyph."""
+    """Use a symbol font because Poppins has no ₵ (U+20B5) glyph."""
     bold = "Bold" in (fnt.getname()[1] or "") or "Medium" in (fnt.getname()[1] or "")
-    return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", int(fnt.size * 0.92))
+    return _symbol_font(int(fnt.size * 0.92), bold)
 
 
 def _parts(text, fnt):
@@ -126,7 +133,8 @@ def fact_row(draw, y, facts):
     draw.rounded_rectangle((x0, y, x1, y + h), 26, fill="white", outline=LINE, width=3)
     cw = (x1 - x0) / len(facts)
     cols = [BLUE, RED, PINK, PURPLE]
-    tick = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
+    tick_font = Path(r"C:\Windows\Fonts\seguisym.ttf")
+    tick = ImageFont.truetype(str(tick_font), 22) if tick_font.exists() else ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
     for i, (big, small) in enumerate(facts):
         cx = x0 + i * cw
         if i:
@@ -161,6 +169,20 @@ def fill_prices(ad, product):
     return ad
 
 
+def product_photo(ad, product):
+    src = Image.open(ROOT / (ad.get("photo") or product["images"][0])).convert("RGB")
+    crop = product.get("ad_photo_crop")
+    if crop:
+        if len(crop) != 4 or not (0 <= crop[0] < crop[2] <= 1 and 0 <= crop[1] < crop[3] <= 1):
+            raise ValueError(f"Invalid ad_photo_crop for {product['id']}: {crop}")
+        w, h = src.size
+        box = (round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h))
+        if box[2] <= box[0] or box[3] <= box[1]:
+            raise ValueError(f"Ad photo crop is empty for {product['id']}: {crop}")
+        src = src.crop(box)
+    return src
+
+
 def make(ad, products, business):
     p = products[ad["product"]]
     ad = fill_prices(ad, p)
@@ -172,22 +194,31 @@ def make(ad, products, business):
 
     # photo panel with soft shadow. Cut-out product shots (white background)
     # sit whole on a soft studio backdrop; room photos fill the panel.
-    src = Image.open(ROOT / (ad.get("photo") or p["images"][0])).convert("RGB")
+    src = product_photo(ad, p)
     pw, ph = W - 72, 610
     edge = ImageOps.grayscale(src).resize((40, 40))
     px = list(edge.get_flattened_data()) if hasattr(edge, "get_flattened_data") else list(edge.getdata())
     border = [px[i] for i in range(40)] + [px[-40 + i] for i in range(40)] + [px[i * 40] for i in range(40)] + [px[i * 40 + 39] for i in range(40)]
     if ad.get("fit") == "contain" or sum(border) / len(border) > 236:
-        photo = Image.new("RGB", (pw, ph), (255, 255, 255))
-        glow = Image.new("L", (pw, ph), 0)
-        ImageDraw.Draw(glow).ellipse((-pw * 0.2, -ph * 0.3, pw * 1.2, ph * 1.1), fill=255)
-        photo.paste((238, 232, 246), (0, 0), ImageOps.invert(glow.filter(ImageFilter.GaussianBlur(90))))
-        ImageDraw.Draw(photo).ellipse((pw * 0.22, ph * 0.84, pw * 0.78, ph * 0.96), fill=(226, 220, 236))
-        cut = src.copy()
-        s = min((pw * 0.86) / cut.width, (ph * 0.84) / cut.height)
-        cut = cut.resize((int(cut.width * s), int(cut.height * s)), Image.LANCZOS)
-        m = ImageOps.invert(ImageOps.grayscale(cut).point(lambda v: 255 if v > 242 else 0)).filter(ImageFilter.GaussianBlur(1))
-        photo.paste(cut, ((pw - cut.width) // 2 - 60, ph - cut.height - int(ph * 0.07)), m)
+        if p.get("ad_photo_crop"):
+            photo = ImageOps.fit(src, (pw, ph), Image.LANCZOS).filter(ImageFilter.GaussianBlur(30))
+            photo = Image.blend(photo, Image.new("RGB", (pw, ph), (250, 248, 252)), 0.28)
+            cut = src.copy()
+            s = min((pw * 0.7) / cut.width, (ph * 0.92) / cut.height)
+            cut = cut.resize((int(cut.width * s), int(cut.height * s)), Image.LANCZOS)
+            cut, mask = rounded(cut, 18)
+            photo.paste(cut, ((pw - cut.width) // 2, (ph - cut.height) // 2), mask)
+        else:
+            photo = Image.new("RGB", (pw, ph), (255, 255, 255))
+            glow = Image.new("L", (pw, ph), 0)
+            ImageDraw.Draw(glow).ellipse((-pw * 0.2, -ph * 0.3, pw * 1.2, ph * 1.1), fill=255)
+            photo.paste((238, 232, 246), (0, 0), ImageOps.invert(glow.filter(ImageFilter.GaussianBlur(90))))
+            ImageDraw.Draw(photo).ellipse((pw * 0.22, ph * 0.84, pw * 0.78, ph * 0.96), fill=(226, 220, 236))
+            cut = src.copy()
+            s = min((pw * 0.86) / cut.width, (ph * 0.84) / cut.height)
+            cut = cut.resize((int(cut.width * s), int(cut.height * s)), Image.LANCZOS)
+            m = ImageOps.invert(ImageOps.grayscale(cut).point(lambda v: 255 if v > 242 else 0)).filter(ImageFilter.GaussianBlur(1))
+            photo.paste(cut, ((pw - cut.width) // 2 - 60, ph - cut.height - int(ph * 0.07)), m)
     else:
         photo = ImageOps.fit(src, (pw, ph), Image.LANCZOS, centering=(0.5, ad.get("focus_y", 0.5)))
     sh = Image.new("L", (W, H), 0)

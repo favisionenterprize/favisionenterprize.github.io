@@ -34,10 +34,15 @@ FIXES = ROOT / "data/seo-fixes.json"
 
 
 def load(path, fallback=None):
+    source = ROOT / path
     try:
-        return json.loads((ROOT / path).read_text())
-    except (OSError, ValueError):
+        text = source.read_text(encoding="utf-8-sig")
+    except FileNotFoundError:
         return fallback
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON in {path} at line {exc.lineno}, column {exc.colno}.") from exc
 
 
 def cedis(n):
@@ -273,7 +278,7 @@ def sitemap_products(on, products):
     sm = ROOT / "sitemap.xml"
     if not sm.exists():
         return False
-    s = sm.read_text()
+    s = sm.read_text(encoding="utf-8-sig")
     s2 = re.sub(r"\s*<!-- seo:products -->.*?<!-- /seo:products -->", "", s, flags=re.S)
     if on:
         urls = "".join(f"\n  <url><loc>{SITE}p/{p['id']}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority>"
@@ -281,7 +286,7 @@ def sitemap_products(on, products):
                        for p in products if (ROOT / f"p/{p['id']}.html").exists() and p.get("images"))
         s2 = s2.replace("</urlset>", f"  <!-- seo:products -->{urls}\n  <!-- /seo:products -->\n</urlset>")
     if s2 != s:
-        sm.write_text(s2)
+        sm.write_text(s2, encoding="utf-8")
         return True
     return False
 
@@ -306,7 +311,7 @@ def main():
 
     def get(path):
         if path not in docs:
-            docs[path] = path.read_text() if path.exists() else None
+            docs[path] = path.read_text(encoding="utf-8-sig") if path.exists() else None
         return docs[path]
 
     by_id = {p["id"]: p for p in products}
@@ -354,11 +359,11 @@ def main():
     for path, doc in docs.items():
         if doc is None:
             continue
-        old = path.read_text() if path.exists() else None
+        old = path.read_text(encoding="utf-8-sig") if path.exists() else None
         if doc != old:
             changed.append(str(path.relative_to(ROOT)))
             if not check:
-                path.write_text(doc)
+                path.write_text(doc, encoding="utf-8")
     if not check and sitemap_products(landing, products):
         changed.append("sitemap.xml")
     print(("would change: " if check else "changed: ") + (", ".join(changed) if changed else "nothing"))

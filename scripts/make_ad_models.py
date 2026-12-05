@@ -24,6 +24,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_ads import product_photo  # noqa: E402
+
 W, H = 1080, 1350
 BLUE, RED, PINK, PURPLE = (13, 85, 175), (244, 44, 44), (230, 80, 110), (176, 62, 166)
 INK, GREY, NAVY = (20, 20, 26), (70, 74, 86), (9, 45, 104)
@@ -121,7 +124,7 @@ def words_for(p):
 # ------------------------------------------------------------------ tile model
 def tile(ad, p, business):
     seller = p.get("seller")
-    src = Image.open(ROOT / (ad.get("photo") or p["images"][0])).convert("RGB")
+    src = product_photo(ad, p)
     bg = ImageOps.fit(src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28))
     bg = ImageEnhance.Brightness(bg).enhance(1.25)
     img = Image.blend(Image.new("RGB", (W, H), (246, 247, 249)), bg, 0.22)
@@ -173,7 +176,7 @@ def tile(ad, p, business):
 # ------------------------------------------------------------------ presence model
 def presence(ad, p, business):
     seller = p.get("seller")
-    src = Image.open(ROOT / (ad.get("photo") or p["images"][0])).convert("RGB")
+    src = product_photo(ad, p)
     for path in p.get("images", []):                       # prefer a room photo for the full-bleed background
         try:
             cand = Image.open(ROOT / path).convert("RGB")

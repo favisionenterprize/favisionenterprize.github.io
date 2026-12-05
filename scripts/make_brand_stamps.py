@@ -99,9 +99,12 @@ def stamp(src, b, dst):
 
 
 def main():
-    brands = json.load(open(J("data/brands.json")))["brands"]
-    products = json.load(open(J("data/products.json")))
-    business = json.load(open(J("data/business.json")))
+    with open(J("data/brands.json"), encoding="utf-8") as f:
+        brands = json.load(f)["brands"]
+    with open(J("data/products.json"), encoding="utf-8") as f:
+        products = json.load(f)
+    with open(J("data/business.json"), encoding="utf-8") as f:
+        business = json.load(f)
     home = next(b for b in brands if b.get("default"))
     by_seller = {}
     for b in brands:
@@ -162,10 +165,12 @@ def main():
     for b in brands:
         out["own"].setdefault(b["id"], []); out["videos"].setdefault(b["id"], [])
     old = None
-    try: old = json.load(open(J("data/brand-stamps.json")))
+    try:
+        with open(J("data/brand-stamps.json"), encoding="utf-8") as f:
+            old = json.load(f)
     except Exception: pass
     if old != out:
-        with open(J("data/brand-stamps.json"), "w") as fh:
+        with open(J("data/brand-stamps.json"), "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=1, ensure_ascii=False); fh.write("\n")
     print(f"brand stamps: {made} made, " + ", ".join(f"{k} {len(v)}" for k, v in out["brands"].items()) + f"; {len(out['own'][home['id']])} F.A Vision images already branded, {len(vids)} videos")
 

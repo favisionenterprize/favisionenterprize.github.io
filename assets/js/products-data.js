@@ -486,10 +486,10 @@ window.FAV_DATA = {
         {
           "id": "fav-014-arrived",
           "product": "FAV-014",
-          "kicker": "Back to school · Student desks",
+          "kicker": "School · SHS, university & tertiary",
           "headline": "Fresh stock, just",
           "accent": "arrived!",
-          "sub": "New consignment of sturdy steel desk & chair sets for SHS to university.",
+          "sub": "New stock of sturdy steel desk and chair sets for SHS, university and tertiary students.",
           "facts": [
             [
               "{price}",
@@ -513,15 +513,16 @@ window.FAV_DATA = {
           "seal": [
             "{price}",
             "per set"
-          ]
+          ],
+          "fit": "contain"
         },
         {
           "id": "fav-014",
           "product": "FAV-014",
-          "kicker": "School · Student desks",
-          "headline": "Every student deserves a",
-          "accent": "proper desk",
-          "sub": "Sturdy steel desk & chair sets for SHS to university.",
+          "kicker": "School · SHS, university & tertiary",
+          "headline": "A proper desk for",
+          "accent": "every campus",
+          "sub": "Sturdy steel desk and chair sets for SHS, university and tertiary students.",
           "facts": [
             [
               "{price}",
@@ -545,7 +546,82 @@ window.FAV_DATA = {
           "seal": [
             "{price}",
             "per set"
-          ]
+          ],
+          "fit": "contain"
+        },
+        {
+          "id": "fav-014-classroom",
+          "product": "FAV-014",
+          "kicker": "School procurement · SHS to tertiary",
+          "headline": "Make room for",
+          "accent": "better learning",
+          "sub": "Student desk and chair sets with anti-slip floor caps for SHS, university and tertiary students.",
+          "facts": [
+            [
+              "{price}",
+              "per set"
+            ],
+            [
+              "GH₵640",
+              "each from 50 sets"
+            ],
+            [
+              "Anti-slip",
+              "floor caps"
+            ],
+            [
+              "SHS to uni",
+              "classroom fit"
+            ]
+          ],
+          "cta": "Request bulk pricing",
+          "tag": "IN STOCK",
+          "seal": [
+            "{price}",
+            "per set"
+          ],
+          "tile_title": "STUDENT DESKS",
+          "tile_sub": "FROM GH¢650",
+          "tile_line": "From SHS through university",
+          "presence_line": "More focus. More learning.",
+          "fit": "contain"
+        },
+        {
+          "id": "fav-014-classroom-features",
+          "product": "FAV-014",
+          "kicker": "Classroom essentials · SHS to tertiary",
+          "headline": "A sturdy place to",
+          "accent": "learn every day",
+          "sub": "Powder-coated steel frame with an MDF/melamine top and anti-slip floor caps, for SHS through tertiary.",
+          "facts": [
+            [
+              "{price}",
+              "per set"
+            ],
+            [
+              "Steel",
+              "powder-coated frame"
+            ],
+            [
+              "MDF",
+              "melamine top"
+            ],
+            [
+              "50+ sets",
+              "GH₵640 each"
+            ]
+          ],
+          "cta": "Shop student desks",
+          "tag": "SCHOOL READY",
+          "seal": [
+            "{price}",
+            "per set"
+          ],
+          "tile_title": "CLASSROOM SETS",
+          "tile_sub": "BULK FROM GH¢640",
+          "tile_line": "Bulk price from 50 sets",
+          "presence_line": "Less noise. More learning.",
+          "fit": "contain"
         },
         {
           "id": "fav-026",
@@ -1972,14 +2048,14 @@ window.FAV_DATA = {
     {
       "id": "FAV-014",
       "featured": 1,
-      "name": "Student Desk Chair Set — Senior High to Tertiary Level",
+      "name": "Student Desk & Chair Set for SHS and Tertiary Students",
       "category": "School",
       "type": "Classroom Desk",
       "marketplace_category": "Home & Garden > Furniture > Desks",
       "price_ghs": 650,
       "negotiable": true,
       "icon": "🏫",
-      "description": "Sturdy steel desk and chair sets, perfect for classrooms from SHS through university. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.\n\nSpecifications\nItem No.: SF-07F\nSize: Standard (custom sizes available on request)\n\nDesk\nMaterial: Multi-layer composite board / ABS / carbon steel frame, high-quality MDF with melamine cover — durable & strong\nColour: Grey frame with yellow (gold) top — other colours available\nDimensions: 60.5 × 40 × 75.5 cm (L × W × H)\n\nChair\nMaterial: Composite panel / ABS / carbon steel frame with powder-coated iron tube\nDimensions: 38.5 × 40 × 76 cm (L × W × H)\n\nPacking: Knock-down packing — wood/plastic in carton with bubble wrap; metal wrapped in nylon fabric.\n\nNeed desks for your school? Contact us today for a great bulk discount",
+      "description": "Sturdy steel desk and chair sets for SHS, university and tertiary students. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.\n\nSpecifications\nItem No.: SF-07F\nSize: Standard (custom sizes available on request)\n\nDesk\nMaterial: Multi-layer composite board / ABS / carbon steel frame, high-quality MDF with melamine cover — durable & strong\nColour: Grey frame with yellow (gold) top — other colours available\nDimensions: 60.5 × 40 × 75.5 cm (L × W × H)\n\nChair\nMaterial: Composite panel / ABS / carbon steel frame with powder-coated iron tube\nDimensions: 38.5 × 40 × 76 cm (L × W × H)\n\nPacking: Knock-down packing — wood/plastic in carton with bubble wrap; metal wrapped in nylon fabric.\n\nNeed desks for your school? Contact us today for a great bulk discount",
       "condition": "Brand New",
       "material": "MDF with melamine cover, ABS, powder-coated carbon steel frame",
       "dimensions": "Desk 60.5 × 40 × 75.5 cm; Chair 38.5 × 40 × 76 cm (L × W × H)",
@@ -1996,11 +2072,18 @@ window.FAV_DATA = {
         "assets/images/products/fav-014-mukbwfwp-6.jpg",
         "assets/images/products/fav-014-muk5690f-4.jpg"
       ],
+      "image_fit": "contain",
+      "ad_photo_crop": [
+        0,
+        0.27,
+        1,
+        0.82
+      ],
       "highlights": [
         "Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H)",
         "Powder-coated carbon steel frame with MDF/melamine top",
         "Anti-slip floor caps — no sliding, less noise",
-        "Suitable for SHS through university"
+        "For SHS, university and tertiary students"
       ],
       "placeholder": false,
       "facebook_listings": [
@@ -3948,5 +4031,115 @@ window.FAV_DATA = {
         }
       ]
     }
+  ],
+  "webp": [
+    "assets/images/products/fav-001-1.jpg",
+    "assets/images/products/fav-001-2.jpg",
+    "assets/images/products/fav-001-3.jpg",
+    "assets/images/products/fav-001-4.jpg",
+    "assets/images/products/fav-002-1.jpg",
+    "assets/images/products/fav-002-2.jpg",
+    "assets/images/products/fav-002-3.jpg",
+    "assets/images/products/fav-003-1.jpg",
+    "assets/images/products/fav-003-2.jpg",
+    "assets/images/products/fav-003-3.jpg",
+    "assets/images/products/fav-003-4.jpg",
+    "assets/images/products/fav-003-5.jpg",
+    "assets/images/products/fav-004-1.jpg",
+    "assets/images/products/fav-005-1.jpg",
+    "assets/images/products/fav-006-1.jpg",
+    "assets/images/products/fav-006-2.jpg",
+    "assets/images/products/fav-006-3.jpg",
+    "assets/images/products/fav-006-4.jpg",
+    "assets/images/products/fav-006-5.jpg",
+    "assets/images/products/fav-007-1.jpg",
+    "assets/images/products/fav-007-2.jpg",
+    "assets/images/products/fav-008-1.jpg",
+    "assets/images/products/fav-009-1.jpg",
+    "assets/images/products/fav-009-2.jpg",
+    "assets/images/products/fav-009-3.jpg",
+    "assets/images/products/fav-009-4.jpg",
+    "assets/images/products/fav-010-1.jpg",
+    "assets/images/products/fav-010-2.jpg",
+    "assets/images/products/fav-010-3.jpg",
+    "assets/images/products/fav-010-4.jpg",
+    "assets/images/products/fav-011-1.jpg",
+    "assets/images/products/fav-011-2.jpg",
+    "assets/images/products/fav-011-3.jpg",
+    "assets/images/products/fav-014-muk5690f-1.jpg",
+    "assets/images/products/fav-014-muk5690f-3.jpg",
+    "assets/images/products/fav-014-muk5690f-4.jpg",
+    "assets/images/products/fav-014-muk5690f-5.jpg",
+    "assets/images/products/fav-014-mukbwfwp-6.jpg",
+    "assets/images/products/fav-015-mp-1.jpg",
+    "assets/images/products/fav-015-mp-2.jpg",
+    "assets/images/products/fav-015-mp-3.jpg",
+    "assets/images/products/fav-015-mp-4.jpg",
+    "assets/images/products/fav-016-mp-1.jpg",
+    "assets/images/products/fav-017-mp-1.jpg",
+    "assets/images/products/fav-017-mp-2.jpg",
+    "assets/images/products/fav-018-mp-1.jpg",
+    "assets/images/products/fav-019-mp-1.jpg",
+    "assets/images/products/fav-019-mp-2.jpg",
+    "assets/images/products/fav-020-mp-1.jpg",
+    "assets/images/products/fav-021-mp-1.jpg",
+    "assets/images/products/fav-021-mp-2.jpg",
+    "assets/images/products/fav-021-mp-3.jpg",
+    "assets/images/products/fav-021-mp-4.jpg",
+    "assets/images/products/fav-021-mp-5.jpg",
+    "assets/images/products/fav-021-mp-6.jpg",
+    "assets/images/products/fav-022-mp-1.jpg",
+    "assets/images/products/fav-022-mp-2.jpg",
+    "assets/images/products/fav-022-mp-3.jpg",
+    "assets/images/products/fav-022-mp-4.jpg",
+    "assets/images/products/fav-023-mp-1.jpg",
+    "assets/images/products/fav-023-mp-2-p6500.jpg",
+    "assets/images/products/fav-024-mp-1.jpg",
+    "assets/images/products/fav-024-mp-2.jpg",
+    "assets/images/products/fav-024-mp-3.jpg",
+    "assets/images/products/fav-024-mp-4.jpg",
+    "assets/images/products/fav-024-mp-5.jpg",
+    "assets/images/products/fav-024-mp-6.jpg",
+    "assets/images/products/fav-025-mp-1.jpg",
+    "assets/images/products/fav-025-mp-2.jpg",
+    "assets/images/products/fav-025-mp-3.jpg",
+    "assets/images/products/fav-025-mp-4.jpg",
+    "assets/images/products/fav-025-mp-5.jpg",
+    "assets/images/products/fav-025-mp-6.jpg",
+    "assets/images/products/fav-026-mp-1.jpg",
+    "assets/images/products/fav-026-mp-2.jpg",
+    "assets/images/products/fav-026-mp-3.jpg",
+    "assets/images/products/fav-026-mp-4.jpg",
+    "assets/images/products/fav-027-1.jpg",
+    "assets/images/products/fav-027-2.jpg",
+    "assets/images/products/fav-027-3.jpg",
+    "assets/images/products/fav-027-4.jpg",
+    "assets/images/products/fav-027-5.jpg",
+    "assets/images/products/fav-028-mv00kf41-1.jpg",
+    "assets/images/products/fav-029-mv00kf41-1.jpg",
+    "assets/images/products/fav-030-mv00kf41-1.jpg",
+    "assets/images/products/fav-031-mv00kf41-1.jpg",
+    "assets/images/products/fav-032-mv00kf41-1.jpg",
+    "assets/images/products/fav-033-mv00kf41-1.jpg",
+    "assets/images/products/fav-034-mv00kf41-1.jpg",
+    "assets/images/products/fav-035-1.jpg",
+    "assets/images/products/fav-035-2.jpg",
+    "assets/images/products/fav-036-1.jpg",
+    "assets/images/products/fav-036-plan.jpg",
+    "assets/images/products/fav-037-1.jpg",
+    "assets/images/products/fav-037-plan.jpg",
+    "assets/images/products/fav-038-1.jpg",
+    "assets/images/products/fav-038-plan.jpg",
+    "assets/images/products/fav-039-1.jpg",
+    "assets/images/products/fav-039-plan.jpg",
+    "assets/images/products/fav-040-1.jpg",
+    "assets/images/products/fav-040-plan.jpg",
+    "assets/images/products/fav-041-1.jpg",
+    "assets/images/products/fav-041-plan.jpg",
+    "assets/images/products/fav-042-1.jpg",
+    "assets/images/products/fav-042-plan.jpg",
+    "assets/images/products/fav-043-1.jpg",
+    "assets/images/products/fav-043-plan.jpg",
+    "assets/images/products/foldable-price-table.jpg"
   ]
 };

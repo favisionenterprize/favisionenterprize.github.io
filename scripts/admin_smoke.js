@@ -163,8 +163,12 @@ async function autopilot(browser, day) {
   const problems = [];
   page.on("pageerror", e => problems.push("page error: " + e.message + " " + String(e.stack || "").split("\n").slice(1, 3).join(" ").trim()));
   if (day !== today) await page.clock.install({ time: new Date(day + "T10:00:00") });
-  await page.route("http://smoke.test/**", r => r.fulfill({ status: 200, contentType: "text/html",
-    body: `<div id="top-actions"></div><span id="fa-badge"></span><div id="fa-alert"></div><section class="screen" id="screen-fbauto"><div id="fa-body"></div></section>` }));
+  await page.route("http://smoke.test/**", r => {
+    if (new URL(r.request().url()).pathname === "/data/campaign-drafts.json")
+      return r.fulfill({ status: 200, contentType: "application/json", body: fs.readFileSync(ROOT + "data/campaign-drafts.json", "utf8") });
+    return r.fulfill({ status: 200, contentType: "text/html",
+      body: `<div id="top-actions"></div><span id="fa-badge"></span><div id="fa-alert"></div><section class="screen" id="screen-fbauto"><div id="fa-body"></div></section>` });
+  });
   await page.goto("http://smoke.test/admin/");
   await page.evaluate(({ files, ESC }) => {
     window.__files = files; window.__toasts = [];
@@ -196,6 +200,54 @@ async function autopilot(browser, day) {
     window.__toasts.filter(t => t.startsWith("✗")).forEach(t => out.problems.push("error toast: " + t));
     return out;
   }, MIN_TEXT);
+  const adPool = await page.evaluate(() => {
+    const product = window.FAV_ADMIN.products().find(p => p.id === "FAV-014");
+    const facebookImages = window.FAV_FBAUTO._test.postImages(product);
+    const socialImages = window.FAV_IGAUTO.pool().map(item => item.img);
+    const allAds = window.FAV_ADMIN.business().promos.ads.filter(a => a.product === product.id);
+    const ads = allAds.filter(a => !/-arrived$/.test(a.id));
+    const expected = ads.flatMap(a => [`assets/images/ads/${a.id}.jpg`, `assets/images/ads/models/tile-${a.id}.jpg`, `assets/images/ads/models/presence-${a.id}.jpg`]);
+    return {
+      expected,
+      imageFit: product.image_fit,
+      validAdPhotoCrop: Array.isArray(product.ad_photo_crop) && product.ad_photo_crop.length === 4 &&
+        product.ad_photo_crop.every(Number.isFinite) &&
+        0 <= product.ad_photo_crop[0] && product.ad_photo_crop[0] < product.ad_photo_crop[2] && product.ad_photo_crop[2] <= 1 &&
+        0 <= product.ad_photo_crop[1] && product.ad_photo_crop[1] < product.ad_photo_crop[3] && product.ad_photo_crop[3] <= 1,
+      hasTertiaryAudience: /tertiary/i.test([product.name, product.description, ...(product.highlights || [])].join(" ")),
+      adsMissingContainFit: allAds.filter(a => a.fit !== "contain").map(a => a.id),
+      missingFacebook: expected.filter(image => !facebookImages.includes(image)),
+      missingSocial: expected.filter(image => !socialImages.includes(image)),
+      includesArrived: facebookImages.some(image => /fav-014-arrived/.test(image))
+    };
+  });
+  const missingAdFiles = adPool.expected.filter(image => !fs.existsSync(path.join(ROOT, image)));
+  if (adPool.imageFit !== "contain" || !adPool.validAdPhotoCrop || !adPool.hasTertiaryAudience || adPool.adsMissingContainFit.length || adPool.missingFacebook.length || adPool.missingSocial.length || adPool.includesArrived || missingAdFiles.length)
+    problems.push("The desk must show fully and target tertiary students across all ad pools, and every asset must exist: " + JSON.stringify({ ...adPool, missingAdFiles }));
+  const campaignBank = await page.evaluate(async () => {
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    window.FAV_FBAUTO._test.setTab("social");
+    const button = document.querySelector("#fa-body [data-campaign-load]");
+    if (!button) return { error: "Campaign draft bank is missing from Social autopilot." };
+    button.click();
+    for (let i = 0; i < 50 && !document.querySelector("#fa-body [data-campaign-draft]"); i++) await wait(20);
+    const first = document.querySelector("#fa-body [data-campaign-draft]");
+    if (!first) return { error: (document.querySelector("#fa-body #campaign-draft-bank") || {}).innerText || "Drafts did not load." };
+    const id = first.dataset.campaignDraft;
+    first.querySelector("[data-campaign-state]").click();
+    await wait(50);
+    const updated = document.querySelector(`#fa-body [data-campaign-draft="${id}"]`);
+    return {
+      count: document.querySelectorAll("#fa-body [data-campaign-draft]").length,
+      firstId: id,
+      approved: !!updated && /Approved for manual posting/.test(updated.innerText),
+      stateSaved: window.__files["data/campaign-draft-status.json"] &&
+        window.__files["data/campaign-draft-status.json"].states[id].status === "approved",
+      manualOnly: /nothing is scheduled or published/i.test(document.querySelector("#campaign-draft-bank").innerText)
+    };
+  });
+  if (campaignBank.error || campaignBank.count !== 10 || !campaignBank.firstId || !campaignBank.approved || !campaignBank.stateSaved || !campaignBank.manualOnly)
+    problems.push("Campaign draft bank failed to load or save review-only state: " + JSON.stringify(campaignBank));
   // ⚡ Prime: every lane starts at once, jobs use the 8–12 s floor (no optional waits), each lane chains to the end, the
   // admin lane finishes in seconds, and the parallel plan's non-posting work fits well inside 6 minutes.
   if (day === today) {
@@ -1514,7 +1566,8 @@ async function prospects(browser) {
   want(/Enter the price — I won't guess/.test(stop2), "price-empty stop message missing: " + stop2);
   await page.click(sel + " [data-pr=catalog]"); await page.waitForTimeout(100);
   const draft = await page.evaluate(s => (document.querySelector(s + " [data-pv=draft]") || {}).value || "", sel);
-  want(/60 × Student Desk Chair Set @ GH₵640 = GH₵38,400/.test(draft), "catalogue bulk price (GH₵640 from 50) not in the pitch: " + draft.slice(0, 200));
+  const deskName = files["data/products.json"].find(p => p.id === "FAV-014").name.split(" — ")[0];
+  want(draft.includes(`60 × ${deskName} @ GH₵640 = GH₵38,400`), "catalogue bulk price (GH₵640 from 50) not in the pitch: " + draft.slice(0, 200));
   const expectedWhatsApp = files["data/business.json"].whatsapp.replace(/^\+233/, "0");
   want(/we sell/i.test(draft) && !/we make/i.test(draft) && draft.includes(expectedWhatsApp), "pitch must say 'we sell' and carry the configured F.A Vision WhatsApp");
   await page.click(sel + " [data-pr=kind][data-k=email]"); await page.waitForTimeout(80);

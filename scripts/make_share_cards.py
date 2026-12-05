@@ -23,7 +23,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_ads import font, tlen, txt  # noqa: E402  (same fonts and ₵ fallback as the ads)
+from make_ads import font, product_photo, tlen, txt  # noqa: E402  (same fonts and ₵ fallback as the ads)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://favisionenterprize.github.io/"
@@ -128,7 +128,7 @@ def local_phone(num):
 
 
 def make_card(p, others, biz, logo):
-    photo = Image.open(ROOT / p["images"][0])
+    photo = product_photo({}, p)
     base = cover(photo, W, H).filter(ImageFilter.GaussianBlur(38))
     base = Image.blend(base, Image.new("RGB", (W, H), (30, 30, 36)), 0.35)
 
@@ -155,6 +155,9 @@ def make_card(p, others, biz, logo):
 
     # HD product photo with a soft dark fade under the text
     ph = cover(photo, cw, photo_h)
+    if p.get("image_fit") == "contain":
+        full = ImageOps.contain(photo.convert("RGB"), (cw, photo_h), Image.LANCZOS)
+        ph.paste(full, ((cw - full.width) // 2, (photo_h - full.height) // 2))
     fade = Image.new("L", (1, photo_h), 0)
     for yy in range(photo_h):
         t = max(0.0, (yy - photo_h * 0.40) / (photo_h * 0.60))
@@ -263,8 +266,8 @@ def share_page(p, card_rel, ver):
 
 
 def main():
-    products = json.loads((ROOT / "data/products.json").read_text())
-    biz = json.loads((ROOT / "data/business.json").read_text())
+    products = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
+    biz = json.loads((ROOT / "data/business.json").read_text(encoding="utf-8"))
     logo = Image.open(ROOT / "assets/images/logo.png").convert("RGBA")
     flat = Image.new("RGB", logo.size, WHITE)
     flat.paste(logo, (0, 0), logo)
@@ -282,7 +285,7 @@ def main():
         rel = f"assets/images/share/{p['id'].lower()}.jpg"
         make_card(p, others, biz, flat).save(ROOT / rel, "JPEG", quality=90, optimize=True, progressive=True)
         ver = hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
-        (ROOT / f"p/{p['id']}.html").write_text(share_page(p, rel, ver))
+        (ROOT / f"p/{p['id']}.html").write_text(share_page(p, rel, ver), encoding="utf-8")
         print("card", rel)
 
 

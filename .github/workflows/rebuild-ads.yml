@@ -55,11 +55,12 @@ jobs:
           python3 scripts/seo_build.py   # Product schema + approved SEO fixes back into p/*.html
           python3 scripts/convert_webp.py     # lighter .webp copies of product photos
           python3 scripts/generate_listings.py
+          python3 scripts/generate_campaign_drafts.py --count 1000 --output data/campaign-drafts.json --overwrite
 
       - name: Commit if anything changed
         id: commit
         run: |
-          git add -A assets/images/ads assets/images/share assets/images/stamped data/brand-stamps.json assets/images/products p sitemap.xml output assets/js/products-data.js
+          git add -A assets/images/ads assets/images/share assets/images/stamped data/brand-stamps.json data/campaign-drafts.json assets/images/products p sitemap.xml output assets/js/products-data.js
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

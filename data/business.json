@@ -484,10 +484,10 @@
       {
         "id": "fav-014-arrived",
         "product": "FAV-014",
-        "kicker": "Back to school · Student desks",
+        "kicker": "School · SHS, university & tertiary",
         "headline": "Fresh stock, just",
         "accent": "arrived!",
-        "sub": "New consignment of sturdy steel desk & chair sets for SHS to university.",
+        "sub": "New stock of sturdy steel desk and chair sets for SHS, university and tertiary students.",
         "facts": [
           [
             "{price}",
@@ -511,15 +511,16 @@
         "seal": [
           "{price}",
           "per set"
-        ]
+        ],
+        "fit": "contain"
       },
       {
         "id": "fav-014",
         "product": "FAV-014",
-        "kicker": "School · Student desks",
-        "headline": "Every student deserves a",
-        "accent": "proper desk",
-        "sub": "Sturdy steel desk & chair sets for SHS to university.",
+        "kicker": "School · SHS, university & tertiary",
+        "headline": "A proper desk for",
+        "accent": "every campus",
+        "sub": "Sturdy steel desk and chair sets for SHS, university and tertiary students.",
         "facts": [
           [
             "{price}",
@@ -543,7 +544,82 @@
         "seal": [
           "{price}",
           "per set"
-        ]
+        ],
+        "fit": "contain"
+      },
+      {
+        "id": "fav-014-classroom",
+        "product": "FAV-014",
+        "kicker": "School procurement · SHS to tertiary",
+        "headline": "Make room for",
+        "accent": "better learning",
+        "sub": "Student desk and chair sets with anti-slip floor caps for SHS, university and tertiary students.",
+        "facts": [
+          [
+            "{price}",
+            "per set"
+          ],
+          [
+            "GH₵640",
+            "each from 50 sets"
+          ],
+          [
+            "Anti-slip",
+            "floor caps"
+          ],
+          [
+            "SHS to uni",
+            "classroom fit"
+          ]
+        ],
+        "cta": "Request bulk pricing",
+        "tag": "IN STOCK",
+        "seal": [
+          "{price}",
+          "per set"
+        ],
+        "tile_title": "STUDENT DESKS",
+        "tile_sub": "FROM GH¢650",
+        "tile_line": "From SHS through university",
+        "presence_line": "More focus. More learning.",
+        "fit": "contain"
+      },
+      {
+        "id": "fav-014-classroom-features",
+        "product": "FAV-014",
+        "kicker": "Classroom essentials · SHS to tertiary",
+        "headline": "A sturdy place to",
+        "accent": "learn every day",
+        "sub": "Powder-coated steel frame with an MDF/melamine top and anti-slip floor caps, for SHS through tertiary.",
+        "facts": [
+          [
+            "{price}",
+            "per set"
+          ],
+          [
+            "Steel",
+            "powder-coated frame"
+          ],
+          [
+            "MDF",
+            "melamine top"
+          ],
+          [
+            "50+ sets",
+            "GH₵640 each"
+          ]
+        ],
+        "cta": "Shop student desks",
+        "tag": "SCHOOL READY",
+        "seal": [
+          "{price}",
+          "per set"
+        ],
+        "tile_title": "CLASSROOM SETS",
+        "tile_sub": "BULK FROM GH¢640",
+        "tile_line": "Bulk price from 50 sets",
+        "presence_line": "Less noise. More learning.",
+        "fit": "contain"
       },
       {
         "id": "fav-026",

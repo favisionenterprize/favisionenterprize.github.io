@@ -692,9 +692,12 @@ test("GitHub proxy routes are restricted to admin data and known workflows", () 
   const h = createHarness();
   const allowedTree = { base_tree: "a".repeat(40), tree: [
     { path: "data/products.json", mode: "100644", type: "blob", content: "{}" },
+    { path: "data/campaign-draft-status.json", mode: "100644", type: "blob", content: "{}" },
     { path: "assets/images/products/photo.jpg", mode: "100644", type: "blob", sha: "b".repeat(40) }
   ] };
   assert.equal(h.context.githubProxyAllowed_("GET", "/contents/data/products.json?ref=" + "a".repeat(40), null), true);
+  assert.equal(h.context.githubProxyAllowed_("GET", "/contents/data/campaign-drafts.json?ref=main", null), true);
+  assert.equal(h.context.githubProxyAllowed_("GET", "/contents/data/campaign-draft-status.json?ref=main", null), true);
   assert.equal(h.context.githubProxyAllowed_("GET", "/issues", null), false);
   assert.equal(h.context.githubProxyAllowed_("GET", "/contents/.github/workflows/deploy.yml?ref=main", null), false);
   assert.equal(h.context.githubProxyAllowed_("POST", "/git/trees", allowedTree), true);

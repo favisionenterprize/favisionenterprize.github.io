@@ -24,11 +24,12 @@ jobs:
         run: >-
           python3 scripts/generate_campaign_drafts.py
           --count 1000
-          --output cache/campaign-drafts/fa-vision-1000-drafts.json
+          --output data/campaign-drafts.json
+          --overwrite
 
       - uses: actions/upload-artifact@v4
         with:
           name: fa-vision-1000-drafts
-          path: cache/campaign-drafts/fa-vision-1000-drafts.json
+          path: data/campaign-drafts.json
           if-no-files-found: error
           retention-days: 7

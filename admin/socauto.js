@@ -12,6 +12,9 @@
   if (!A) return;
   const esc = C.escapeHtml;
   const FILE = "data/social-autopilot.json";
+  const CAMPAIGN_STATUS_FILE = "data/campaign-draft-status.json";
+  const CAMPAIGN_STATUS_EMPTY = { campaign_id: "fa-vision-1000", states: {} };
+  const CAMPAIGN_PAGE_SIZE = 10;
   const NETS = { x: "X", tiktok: "TikTok" };
   const EMPTY = {
     settings: {
@@ -25,6 +28,8 @@
   const today = () => new Date().toLocaleDateString("en-CA");
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   let S = null;
+  let campaignPlan = null, campaignStates = null, campaignError = "", campaignLoading = false;
+  let campaignPage = 0, campaignQuery = "", campaignPlatform = "all", campaignReview = "all";
 
   function normalise(s) {
     s = s || JSON.parse(JSON.stringify(EMPTY));
@@ -40,6 +45,102 @@
   // Photos: the same pool as Instagram (strategy ads, deal cards and the AI Studio ad).
   const pool = () => (IG() ? IG().pool() : []);
   const shortName = p => String(p.name).split(" — ")[0];
+  const refreshSocialTab = () => {
+    const tab = document.querySelector("[data-fa-tab][aria-selected=true]");
+    if (tab) tab.click();
+  };
+  function statusOf(id) {
+    const value = campaignStates && campaignStates.states && campaignStates.states[id];
+    const status = typeof value === "string" ? value : value && value.status;
+    return ["pending", "approved", "posted"].includes(status) ? status : "pending";
+  }
+  async function loadCampaignBank() {
+    const response = await fetch(new URL("../data/campaign-drafts.json", location.href), { cache: "no-store" });
+    if (!response.ok) throw new Error(`Campaign draft library request failed (${response.status}).`);
+    const plan = await response.json();
+    if (!plan || !plan.campaign || plan.campaign.id !== "fa-vision-1000" ||
+        plan.campaign.status !== "draft" || plan.campaign.approval_required !== true ||
+        plan.campaign.auto_render !== false || plan.campaign.auto_publish !== false ||
+        plan.target_count !== 1000 || !Array.isArray(plan.drafts) || plan.drafts.length !== 1000 ||
+        !plan.format_counts || plan.format_counts.image + plan.format_counts.short_video !== 1000)
+      throw new Error("Campaign draft library is incomplete or is not approval-gated.");
+    const seen = new Set();
+    for (const draft of plan.drafts) {
+      if (!draft || typeof draft.id !== "string" || seen.has(draft.id) ||
+          typeof draft.caption !== "string" || !draft.caption.trim() ||
+          typeof draft.product_id !== "string" || typeof draft.source_image !== "string" ||
+          !/^assets\/images\//.test(draft.source_image) || draft.source_image.includes("..") ||
+          draft.status !== "draft" || draft.approval_status !== "pending" ||
+          draft.published !== false || draft.media_status !== "not_rendered")
+        throw new Error("Campaign draft library contains an invalid or publishable entry.");
+      seen.add(draft.id);
+    }
+    const states = await A.readJsonFile(CAMPAIGN_STATUS_FILE, CAMPAIGN_STATUS_EMPTY);
+    if (!states || states.campaign_id !== plan.campaign.id || !states.states ||
+        typeof states.states !== "object" || Array.isArray(states.states) ||
+        Object.values(states.states).some(value => !["pending", "approved", "posted"].includes(typeof value === "string" ? value : value && value.status)))
+      throw new Error("Campaign review status data is invalid.");
+    campaignPlan = plan;
+    campaignStates = states;
+  }
+  function renderCampaignBank() {
+    const count = campaignPlan ? campaignPlan.drafts.length : 1000;
+    const totals = campaignPlan ? campaignPlan.format_counts : { image: 500, short_video: 500 };
+    const header = `<header><h2>1,000 campaign drafts</h2><span class="fa-big">${count}</span></header>`;
+    const note = `<p class="muted">Review-only copy and 12-second video briefs. These are not 1,000 rendered media assets; nothing is scheduled or published. Copy a caption, open the product photo, and mark the draft's review state. Review-state changes save through the Apps Script-backed GitHub connection.</p>`;
+    if (!campaignPlan) {
+      return `<section class="fa-card" id="campaign-draft-bank">${header}${note}
+        ${campaignError ? `<p class="error">${esc(campaignError)}</p>` : ""}
+        <p class="muted fa-small">${totals.image} image briefs · ${totals.short_video} short-video briefs · all require manual review</p>
+        <button class="btn btn-ghost" type="button" data-campaign-load ${campaignLoading ? "disabled" : ""}>${campaignLoading ? "Loading drafts…" : "Load campaign draft library"}</button>
+      </section>`;
+    }
+    const platforms = [...new Set(campaignPlan.drafts.map(d => d.platform))].sort();
+    const filtered = campaignPlan.drafts.filter(d =>
+      (campaignPlatform === "all" || d.platform === campaignPlatform) &&
+      (campaignReview === "all" || statusOf(d.id) === campaignReview) &&
+      (!campaignQuery || `${d.id} ${d.product_name} ${d.angle} ${d.platform} ${d.caption}`.toLowerCase().includes(campaignQuery))
+    );
+    const pages = Math.max(1, Math.ceil(filtered.length / CAMPAIGN_PAGE_SIZE));
+    campaignPage = Math.min(campaignPage, pages - 1);
+    const rows = filtered.slice(campaignPage * CAMPAIGN_PAGE_SIZE, (campaignPage + 1) * CAMPAIGN_PAGE_SIZE);
+    const statusLabel = { pending: "Pending review", approved: "Approved for manual posting", posted: "Marked posted" };
+    const cards = rows.map(d => {
+      const state = statusOf(d.id);
+      const next = state === "pending" ? "approved" : state === "approved" ? "posted" : "pending";
+      const action = state === "pending" ? "Approve for manual posting" : state === "approved" ? "Mark as posted" : "Reset to pending";
+      const scenes = d.video_brief ? `<ol class="cd-scenes">${d.video_brief.scenes.map(s => `<li><b>${esc(s.seconds)}</b> ${esc(s.direction)}</li>`).join("")}</ol>` : "";
+      return `<article class="cd-draft" data-campaign-draft="${esc(d.id)}">
+        <header><div><b>${esc(d.id)} · ${esc(d.product_name)}</b><small class="muted">${esc(d.platform)} · ${esc(d.format)} · ${esc(d.angle)}</small></div><span class="cd-status">${esc(statusLabel[state])}</span></header>
+        <p class="cd-hook">${esc(d.hook)}</p><p class="muted">${esc(d.proof_point)}</p>
+        <textarea rows="4" readonly aria-label="Caption for ${esc(d.id)}">${esc(d.caption)}</textarea>
+        ${scenes}
+        <div class="fa-actions"><button class="btn btn-ghost btn-sm" type="button" data-campaign-copy="${esc(d.id)}">Copy caption</button>
+          <a class="btn btn-ghost btn-sm" href="../${esc(d.source_image)}" target="_blank" rel="noopener">Open source photo</a>
+          <button class="btn btn-sell btn-sm" type="button" data-campaign-state="${esc(d.id)}" data-next-state="${next}">${action}</button></div>
+      </article>`;
+    }).join("");
+    const styles = document.getElementById("campaign-drafts-style") ? "" : `<style id="campaign-drafts-style">
+      .cd-list{display:grid;gap:10px}.cd-draft{display:grid;gap:8px;padding:12px;border:1px solid #e3e7ee;border-radius:10px;background:#fff}
+      .cd-draft header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.cd-draft header small{display:block}
+      .cd-draft textarea{box-sizing:border-box;width:100%;font:inherit;font-size:13px;padding:8px;border:1px solid #dadce0;border-radius:8px;resize:vertical}
+      .cd-hook{margin:0;font-weight:700}.cd-scenes{margin:0;padding-left:22px;font-size:13px}.cd-status{font-size:12px;font-weight:600}
+      .cd-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cd-filters input,.cd-filters select{min-width:120px;padding:8px;border:1px solid #dadce0;border-radius:8px}
+    </style>`;
+    return `${styles}<section class="fa-card" id="campaign-draft-bank">${header}${note}
+      <p class="muted fa-small">${totals.image} image briefs · ${totals.short_video} short-video briefs · ${filtered.length} match${filtered.length === 1 ? "" : "es"}</p>
+      <form class="cd-filters" id="campaign-draft-filters">
+        <input name="query" type="search" value="${esc(campaignQuery)}" placeholder="Search ID, product or caption" aria-label="Search campaign drafts">
+        <select name="platform" aria-label="Filter by platform"><option value="all">All platforms</option>${platforms.map(x => `<option value="${esc(x)}" ${x === campaignPlatform ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
+        <select name="review" aria-label="Filter by review status">${[["all", "All review states"], ["pending", "Pending review"], ["approved", "Approved"], ["posted", "Marked posted"]].map(([v, label]) => `<option value="${v}" ${v === campaignReview ? "selected" : ""}>${label}</option>`).join("")}</select>
+        <button class="btn btn-ghost btn-sm" type="submit">Filter</button>
+      </form>
+      ${cards ? `<div class="cd-list">${cards}</div>` : `<p class="muted">No drafts match these filters.</p>`}
+      <div class="fa-actions"><button class="btn btn-ghost btn-sm" type="button" data-campaign-page="-1" ${campaignPage <= 0 ? "disabled" : ""}>Previous</button>
+        <span class="muted fa-small">Page ${campaignPage + 1} of ${pages}</span>
+        <button class="btn btn-ghost btn-sm" type="button" data-campaign-page="1" ${campaignPage + 1 >= pages ? "disabled" : ""}>Next</button></div>
+    </section>`;
+  }
 
   function caption(net, it, v, full) {
     const classy = net === "tiktok" && S && S.settings.tiktok.classy && it.p && !it.studio && !full;
@@ -192,6 +293,7 @@
       ${window.FAV_TTSHOP ? window.FAV_TTSHOP.renderCard() : ""}
       ${trendsCard()}
       ${card("x")}${card("tiktok")}
+      ${renderCampaignBank()}
       <section class="fa-card">
         <header><h2>Settings</h2></header>
         <form class="fa-settings" id="soc-settings">
@@ -231,6 +333,66 @@
     catch (err) { A.busy(null); return A.toast(/unknown|no_ai_key|not.*action/i.test(String(err && err.message)) ? "The backend needs updating first (see the note from Claude), or it has no AI key." : A.friendly(err), true); }
     const tab = document.querySelector("[data-fa-tab][aria-selected=true]"); if (tab) tab.click();
   });
+  document.addEventListener("submit", e => {
+    if (!e.target || e.target.id !== "campaign-draft-filters") return;
+    e.preventDefault();
+    const f = e.target.elements;
+    campaignQuery = String(f.query.value || "").trim().toLowerCase();
+    campaignPlatform = f.platform.value || "all";
+    campaignReview = f.review.value || "all";
+    campaignPage = 0;
+    refreshSocialTab();
+  });
+  document.addEventListener("click", async e => {
+    const load = e.target.closest && e.target.closest("[data-campaign-load]");
+    if (load) {
+      if (campaignLoading) return;
+      campaignLoading = true; campaignError = ""; refreshSocialTab();
+      try { await loadCampaignBank(); }
+      catch (err) { campaignError = err && err.message ? err.message : "The campaign draft library could not be loaded."; }
+      finally { campaignLoading = false; refreshSocialTab(); }
+      return;
+    }
+    const page = e.target.closest && e.target.closest("[data-campaign-page]");
+    if (page) { campaignPage = Math.max(0, campaignPage + Number(page.dataset.campaignPage || 0)); return refreshSocialTab(); }
+    const copy = e.target.closest && e.target.closest("[data-campaign-copy]");
+    if (copy) {
+      const draft = campaignPlan && campaignPlan.drafts.find(x => x.id === copy.dataset.campaignCopy);
+      if (!draft) return A.toast("That campaign draft is no longer available.", true);
+      let copied = false, copyError = null;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(draft.caption);
+          copied = true;
+        }
+      } catch (err) { copyError = err; }
+      if (!copied) {
+        const area = document.createElement("textarea");
+        area.value = draft.caption; document.body.appendChild(area);
+        try { area.select(); copied = document.execCommand("copy"); }
+        catch (err) { copyError = err; }
+        finally { area.remove(); }
+      }
+      if (!copied && copyError) return A.toast("Could not copy the caption: " + A.friendly(copyError), true);
+      return A.toast(copied ? `${draft.id} caption copied.` : "Could not copy the caption. Select and copy it from the draft.", !copied);
+    }
+    const stateButton = e.target.closest && e.target.closest("[data-campaign-state]");
+    if (stateButton) {
+      const id = stateButton.dataset.campaignState, status = stateButton.dataset.nextState;
+      if (!campaignPlan || !campaignPlan.drafts.some(x => x.id === id) || !["pending", "approved", "posted"].includes(status))
+        return A.toast("That campaign review action is invalid.", true);
+      A.busy("Saving campaign review status through Apps Script…");
+      try {
+        campaignStates = await A.saveJson(CAMPAIGN_STATUS_FILE, current => ({
+          campaign_id: campaignPlan.campaign.id,
+          states: { ...((current && current.states) || {}), [id]: { status, updated_at: new Date().toISOString() } }
+        }), `Campaign drafts: ${status} ${id}`, CAMPAIGN_STATUS_EMPTY);
+        A.toast(`${id} marked ${status}.`);
+        refreshSocialTab();
+      } catch (err) { A.toast(A.friendly(err), true); }
+      finally { A.busy(null); }
+    }
+  });
   async function saveSettings(form) {
     const f = form.elements, clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, parseInt(v, 10) || lo));
     await save(s => {
@@ -240,5 +402,5 @@
     }, "X/TikTok autopilot: settings");
   }
 
-  window.FAV_SOCAUTO = { NETS, load, state: () => S, plan, job, receive, summary, renderTab, saveSettings, caption, _set: s => { S = normalise(s); } };
+  window.FAV_SOCAUTO = { NETS, load, state: () => S, plan, job, receive, summary, renderTab, saveSettings, caption, loadCampaignBank, _set: s => { S = normalise(s); } };
 })();

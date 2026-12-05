@@ -1232,14 +1232,14 @@
   {
     "id": "FAV-014",
     "featured": 1,
-    "name": "Student Desk Chair Set — Senior High to Tertiary Level",
+    "name": "Student Desk & Chair Set for SHS and Tertiary Students",
     "category": "School",
     "type": "Classroom Desk",
     "marketplace_category": "Home & Garden > Furniture > Desks",
     "price_ghs": 650,
     "negotiable": true,
     "icon": "🏫",
-    "description": "Sturdy steel desk and chair sets, perfect for classrooms from SHS through university. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.\n\nSpecifications\nItem No.: SF-07F\nSize: Standard (custom sizes available on request)\n\nDesk\nMaterial: Multi-layer composite board / ABS / carbon steel frame, high-quality MDF with melamine cover — durable & strong\nColour: Grey frame with yellow (gold) top — other colours available\nDimensions: 60.5 × 40 × 75.5 cm (L × W × H)\n\nChair\nMaterial: Composite panel / ABS / carbon steel frame with powder-coated iron tube\nDimensions: 38.5 × 40 × 76 cm (L × W × H)\n\nPacking: Knock-down packing — wood/plastic in carton with bubble wrap; metal wrapped in nylon fabric.\n\nNeed desks for your school? Contact us today for a great bulk discount",
+    "description": "Sturdy steel desk and chair sets for SHS, university and tertiary students. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.\n\nSpecifications\nItem No.: SF-07F\nSize: Standard (custom sizes available on request)\n\nDesk\nMaterial: Multi-layer composite board / ABS / carbon steel frame, high-quality MDF with melamine cover — durable & strong\nColour: Grey frame with yellow (gold) top — other colours available\nDimensions: 60.5 × 40 × 75.5 cm (L × W × H)\n\nChair\nMaterial: Composite panel / ABS / carbon steel frame with powder-coated iron tube\nDimensions: 38.5 × 40 × 76 cm (L × W × H)\n\nPacking: Knock-down packing — wood/plastic in carton with bubble wrap; metal wrapped in nylon fabric.\n\nNeed desks for your school? Contact us today for a great bulk discount",
     "condition": "Brand New",
     "material": "MDF with melamine cover, ABS, powder-coated carbon steel frame",
     "dimensions": "Desk 60.5 × 40 × 75.5 cm; Chair 38.5 × 40 × 76 cm (L × W × H)",
@@ -1256,11 +1256,18 @@
       "assets/images/products/fav-014-mukbwfwp-6.jpg",
       "assets/images/products/fav-014-muk5690f-4.jpg"
     ],
+    "image_fit": "contain",
+    "ad_photo_crop": [
+      0,
+      0.27,
+      1,
+      0.82
+    ],
     "highlights": [
       "Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H)",
       "Powder-coated carbon steel frame with MDF/melamine top",
       "Anti-slip floor caps — no sliding, less noise",
-      "Suitable for SHS through university"
+      "For SHS, university and tertiary students"
     ],
     "placeholder": false,
     "facebook_listings": [

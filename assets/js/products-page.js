@@ -70,9 +70,10 @@
       const img = (p.images || [])[0];
       const view = `${ROOT}p/${esc(p.id)}.html`;
       const top = sort === "featured" && pinOf(p) !== Infinity && featuredRank.get(p.id) === 0;
+      const imageFit = p.image_fit === "contain" ? " fit-contain" : "";
       return `<article class="pl-card${top ? " is-top" : ""}">
         <a class="pl-img" href="${view}" tabindex="-1" aria-hidden="true">
-          ${img ? `<img src="${esc(ROOT + img)}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">` : `<span class="pl-ph">${esc(p.icon || "▢")}</span>`}
+          ${img ? `<img class="${imageFit.trim()}" src="${esc(ROOT + img)}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">` : `<span class="pl-ph">${esc(p.icon || "▢")}</span>`}
           ${badge(p)}${top ? `<span class="pl-top">★ Top pick</span>` : ""}
         </a>
         <div class="pl-body">

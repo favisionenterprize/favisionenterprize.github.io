@@ -1,6 +1,6 @@
 # F.A Vision Enterprise: ready-to-paste listings
 
-Generated 2026-11-03. Regenerate after editing `data/products.json`.
+Generated 2026-12-05. Regenerate after editing `data/products.json`.
 
 ## FAV-001 · Rainbow Glass-Top Dining Set — 6 Chairs
 
@@ -885,11 +885,11 @@ GH₵ 15,500
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20L-Shaped%20Sectional%20Sofa%20%E2%80%94%20Grey%20Fabric%20%28FAV-011%29.
 ```
 
-## FAV-014 · Student Desk Chair Set — Senior High to Tertiary Level
+## FAV-014 · Student Desk & Chair Set for SHS and Tertiary Students
 
 ### Facebook Marketplace
 
-- **Title:** Student Desk Chair Set — Senior High to Tertiary Level
+- **Title:** Student Desk & Chair Set for SHS and Tertiary Students
 - **Price:** 650
 - **Category:** Home & Garden > Furniture > Desks
 - **Condition:** Brand New
@@ -899,16 +899,16 @@ Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interes
 **Description:**
 
 ```
-Student Desk Chair Set — Senior High to Tertiary Level by F.A Vision Enterprise.
+Student Desk & Chair Set for SHS and Tertiary Students by F.A Vision Enterprise.
 
-Sturdy steel desk and chair sets, perfect for classrooms from SHS through university. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.
+Sturdy steel desk and chair sets for SHS, university and tertiary students. Anti-slip floor caps on the legs prevent sliding and cut down on distracting noise.
 
 👉 See all photos, price and order online: https://favisionenterprize.github.io/#product/FAV-014
 
 ✔ Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H)
 ✔ Powder-coated carbon steel frame with MDF/melamine top
 ✔ Anti-slip floor caps — no sliding, less noise
-✔ Suitable for SHS through university
+✔ For SHS, university and tertiary students
 
 Material: MDF with melamine cover, ABS, powder-coated carbon steel frame
 Size: Desk 60.5 × 40 × 75.5 cm; Chair 38.5 × 40 × 76 cm (L × W × H)
@@ -929,11 +929,11 @@ Ref: FAV-014
 **Variant 1**
 
 ```
-🏫 Student Desk Chair Set — Senior High to Tertiary Level available now!
+🏫 Student Desk & Chair Set for SHS and Tertiary Students available now!
 • Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H)
 • Powder-coated carbon steel frame with MDF/melamine top
 • Anti-slip floor caps — no sliding, less noise
-• Suitable for SHS through university
+• For SHS, university and tertiary students
 💰 GH₵ 650
 📍 Odorkor, Accra, delivery available
 📞 WhatsApp 020 747 3267
@@ -943,7 +943,7 @@ Ref: FAV-014
 **Variant 2**
 
 ```
-Looking for a quality student desk chair set — senior high to tertiary level? Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H).
+Looking for a quality student desk & chair set for shs and tertiary students? Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H).
 Available at Odorkor, Accra. GH₵ 650.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -951,7 +951,7 @@ Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #Furnit
 **Variant 3**
 
 ```
-NEW FROM F.A VISION ✨ Student Desk Chair Set — Senior High to Tertiary Level
+NEW FROM F.A VISION ✨ Student Desk & Chair Set for SHS and Tertiary Students
 GH₵ 650 | Ready for pickup
 Homes • Offices • Schools
 DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
@@ -960,9 +960,9 @@ DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #Who
 ### WhatsApp status
 
 ```
-Student Desk Chair Set — Senior High to Tertiary Level 🔥
+Student Desk & Chair Set for SHS and Tertiary Students 🔥
 GH₵ 650
-Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Student%20Desk%20Chair%20Set%20%E2%80%94%20Senior%20High%20to%20Tertiary%20Level%20%28FAV-014%29.
+Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Student%20Desk%20%26%20Chair%20Set%20for%20SHS%20and%20Tertiary%20Students%20%28FAV-014%29.
 ```
 
 ## FAV-015 · L-Shaped Sofa Set — Fabric & Leather
