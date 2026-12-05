@@ -19986,6 +19986,42 @@
    "ok": false,
    "now": true,
    "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T05:21:15.680Z",
+   "p": "FAV-042",
+   "g": "516679296673025",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T05:22:55.320Z",
+   "p": "FAV-042",
+   "g": "1166899307145476",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T05:24:20.133Z",
+   "p": "FAV-042",
+   "g": "623981551575192",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T05:25:36.003Z",
+   "p": "FAV-042",
+   "g": "444635012242059",
+   "ok": false,
+   "now": true,
+   "why": "an unexpected confirmation (“Alexander Awuku Oteng Furniture F.A Vision Enterprise See all profiles Meta Business Suite Settings ”) that wasn't started by our step"
   }
  ],
  "resets": {},
@@ -20427,13 +20463,6 @@
   "FAV-036": "2026-12-05T05:18:58.089Z"
  },
  "runs": [
-  {
-   "d": "2026-10-23",
-   "t": "2026-10-23T03:43:52.070Z",
-   "kind": "post",
-   "tried": 1,
-   "ok": 0
-  },
   {
    "d": "2026-10-23",
    "t": "2026-10-23T03:50:59.622Z",
@@ -21881,6 +21910,14 @@
    "kind": "post",
    "tried": 1,
    "ok": 0
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T05:25:50.574Z",
+   "kind": "post",
+   "tried": 4,
+   "ok": 0,
+   "stopped": "Facebook showed \"an unexpected confirmation (“Alexander Awuku Oteng Furniture F.A Vision Enterprise See all profiles Meta Business Suite Settings ”) that wasn't started by our step\". Nothing more was posted."
   }
  ],
  "renewLog": [
