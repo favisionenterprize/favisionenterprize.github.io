@@ -22504,6 +22504,15 @@
    "ok": false,
    "now": true,
    "why": "We limit how often"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:06:32.031Z",
+   "p": "FAV-014",
+   "g": "431170409151241",
+   "ok": false,
+   "now": true,
+   "why": "an unexpected confirmation (“F.A Vision Enterprise Alexander Awuku Oteng Furniture See all profiles Meta Business Suite Settings ”) that wasn't started by our step"
   }
  ],
  "resets": {},
@@ -22945,13 +22954,6 @@
   "FAV-036": "2026-12-05T05:18:58.089Z"
  },
  "runs": [
-  {
-   "d": "2026-10-23",
-   "t": "2026-10-23T04:09:05.205Z",
-   "kind": "grow",
-   "joined": 20,
-   "requested": 0
-  },
   {
    "d": "2026-10-23",
    "t": "2026-10-23T04:42:40.867Z",
@@ -24401,6 +24403,14 @@
    "tried": 275,
    "ok": 213,
    "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T14:06:47.158Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 0,
+   "stopped": "Facebook showed \"an unexpected confirmation (“F.A Vision Enterprise Alexander Awuku Oteng Furniture See all profiles Meta Business Suite Settings ”) that wasn't started by our step\". Nothing more was posted."
   }
  ],
  "renewLog": [
