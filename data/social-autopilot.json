@@ -12910,13 +12910,6 @@
  "runs": [
   {
    "d": "2026-11-02",
-   "t": "2026-11-02T10:11:11.619Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
-  {
-   "d": "2026-11-02",
    "t": "2026-11-02T10:13:09.117Z",
    "kind": "tiktok",
    "tried": 1,
@@ -14327,6 +14320,14 @@
    "tried": 1,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NBA ”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T13:47:31.443Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following NFL NBA Ghana News STEM Facebook Business Page +375 All Sporty with Nii Akwei | 05/12/2”\". Nothing more was posted."
   }
  ]
 }
