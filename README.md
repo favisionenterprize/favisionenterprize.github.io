@@ -121,6 +121,7 @@ Ad copy and promo bars in `business.json` use `{price}` / `{price:FAV-001}` plac
 | `data/business.json` | Name, tagline, address, phone/WhatsApp numbers, service areas, hashtags |
 | `data/groups.csv` | Facebook groups you post in |
 | `scripts/make_ads.py` | Builds the strategy ads in `assets/images/ads/` from `promos.ads` |
+| `scripts/generate_campaign_drafts.py` | Run `python scripts/generate_campaign_drafts.py` for 1,000 local approval-gated image/video briefs; writes to ignored `cache/campaign-drafts/` and does not render or publish media |
 | `scripts/make_box_ads.py`, `admin/boxads.js` | "What's in the Box?" ads from `in_the_box`, and the admin screen to check them |
 | `admin/pricesync.js` | Price sync screen: website vs Facebook Marketplace prices |
 | `.github/workflows/rebuild-ads.yml` | Rebuilds ads and listing texts on GitHub whenever data changes |
