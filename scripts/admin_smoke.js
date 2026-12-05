@@ -726,6 +726,7 @@ async function ttshop(browser) {
 async function marketplace(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const problems = [];
+  const artistSeed = ["Smoke Artist One", "Smoke Artist Two", "Smoke Artist Three"];
   page.on("pageerror", e => problems.push("page error: " + e.message));
   const LIVE = fs.readFileSync(path.join(ROOT, "extension/live.json"), "utf8");
   await page.route("http://smoke.test/**", r => /\/extension\/live\.json/.test(r.request().url()) ? r.fulfill({ status: 200, contentType: "application/json", body: LIVE }) : r.fulfill({ status: 200, contentType: "text/html",
@@ -742,11 +743,11 @@ async function marketplace(browser) {
     { t: "Kitchen blender", price: 300, status: "Active", listed: "2026-10-01", id: "999000111" },
     { t: "Old sofa", price: 100, status: "Sold", listed: "2026-01-01", id: "999000112" }
   ] };
-  await page.evaluate(({ files, ESC, scan, liveVersion }) => {
+  await page.evaluate(({ files, ESC, scan, liveVersion, artistSeed }) => {
     window.__files = files; window.__toasts = []; window.__commits = []; window.__jobs = [];
     window.__files["data/marketplace-scan.json"] = { settings: {}, scan, listed: [], runs: [], skip: [] };
     const d0 = new Date().toLocaleDateString("en-CA");
-    window.__files["data/sounds.json"] = { d: "2026-01-01", sounds: [
+    window.__files["data/sounds.json"] = { d: "2026-01-01", settings: { artists_first: true, artists: artistSeed }, sounds: [
       { name: "Afro Vibes Commercial", artist: "CML", platform: "tiktok", rank: 1 }, { name: "Highlife Groove", artist: "CML", platform: "tiktok", rank: 2 },
       { name: "<img src=x onerror=window.__xss=4>Evil", artist: "x", platform: "tiktok", rank: 3 }, { name: "Reel Tune", artist: "Meta", platform: "ig", rank: 1 },
       { name: "Accra Reel Beat", artist: "Meta", platform: "ig", rank: 2 } ],
@@ -783,9 +784,9 @@ async function marketplace(browser) {
       signedIn: () => true, toast: (m, bad) => window.__toasts.push((bad ? "✗ " : "") + m), busy: () => {}, friendly: e => String(e && e.message || e), show: () => {}, refreshDash: () => {}
     };
     window.open = () => null;
-  }, { files, ESC, scan, liveVersion });
+  }, { files, ESC, scan, liveVersion, artistSeed });
   for (const f of SCRIPTS) await page.addScriptTag({ content: fs.readFileSync(ROOT + f, "utf8") });
-  const r = await page.evaluate(async () => {
+  const r = await page.evaluate(async artistSeed => {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const out = {};
     await window.FAV_FBAUTO.open(); await wait(200);
@@ -989,7 +990,7 @@ async function marketplace(browser) {
     out.artistsDefault = BS.sounds().settings.artists.slice();
     const tj2 = window.FAV_SOCAUTO.job("tiktok", { products: ["FAV-014", "FAV-016"], limit: 2 });
     out.favs = tj2 ? tj2.job.q.map(x => x.sound && x.sound.fav) : [];
-    await BS.afterRun({ kind: "tiktok", id: "zz2", res: [{ ok: true, sound: "Fall", fav: "Davido", fav_found: true, k: "a" }, { ok: true, sound: "Highlife Groove", fav: "Kojo Blak", fav_tried: true, why: "artist not available in picker: Kojo Blak", k: "b" }] });
+    await BS.afterRun({ kind: "tiktok", id: "zz2", res: [{ ok: true, sound: "Fall", fav: artistSeed[0], fav_found: true, k: "a" }, { ok: true, sound: "Highlife Groove", fav: artistSeed[1], fav_tried: true, why: "artist not available in picker: " + artistSeed[1], k: "b" }] });
     out.favNext = BS.soundFor("tiktok");
     out.stats = BS.artistStats();
     window.FAV_FBAUTO._test.setTab("boost"); await wait(200);
@@ -1004,7 +1005,7 @@ async function marketplace(browser) {
     out.steps = window.FAV_FBAUTO._test.stepsToday();
     out.toasts = window.__toasts;
     return out;
-  });
+  }, artistSeed);
   const want = (c, msg) => { if (!c) problems.push(msg); };
   want(r.mismatch.length === 1 && r.mismatch[0] === f1[0].title, "price differences should be just the FAV-001 listing at 12000: " + JSON.stringify(r.mismatch));
   want(r.dups.length === 1 && r.dups[0] === 3, "expected one duplicate group of 3 (\"Dinning Sets with Chairs\" = \"Dinning Set with Chairs\"): " + JSON.stringify(r.dups));
@@ -1090,10 +1091,10 @@ async function marketplace(browser) {
   want(r.refreshTT && r.refreshTT.kind === "tiktok" && r.refreshTT.q.length === 1 && r.refreshTT.q[0].p === "FAV-014" && r.refreshTT.q[0].sound && (r.refreshTT.then || [])[0] === "pinswap:tiktok", "Refresh pinned on TikTok posts FAV-014 with a sound, then pins: " + JSON.stringify(r.refreshTT).slice(0, 300));
   want(r.refreshIG && r.refreshIG.q[0].video && /\.mp4$/.test(r.refreshIG.q[0].img) && (r.refreshIG.then || [])[0] === "pinswap:ig", "Refresh pinned on Instagram posts our Short as a Reel: " + JSON.stringify(r.refreshIG && r.refreshIG.q[0]).slice(0, 300));
   want(r.pinStore && r.pinStore.tiktok && r.pinStore.tiktok.pin && /Fresh stock/.test(r.pinStore.tiktok.unpin), "new post to pin and old one to unpin are remembered: " + JSON.stringify(r.pinStore));
-  const artistSeed = JSON.parse(fs.readFileSync(ROOT + "data/sounds.json", "utf8")).settings.artists;
   want(r.artistsDefault.join() === artistSeed.join() && artistSeed.length >= 1 && r.favs.length === 2 && r.favs[0] && r.favs[0] !== r.favs[1], "favourite artists: configured defaults, a different artist each TikTok post: " + JSON.stringify([r.artistsDefault, r.favs]));
-  want(r.favNext && r.favNext.fav === artistSeed.find(a => !["Davido", "Kojo Blak"].includes(a)) && r.favNext.avoid.includes("Fall") && r.favNext.name, "next post tries the artist tried longest ago, avoids the track used lately, keeps a trending fallback: " + JSON.stringify(r.favNext));
-  want(r.stats.find(x => x.a === "Davido").found === 1 && r.stats.find(x => x.a === "Kojo Blak").missing === 1 && /found 1/.test(r.artistCard) && /not available 1/.test(r.artistCard), "Boost tab shows found / not available per artist: " + JSON.stringify(r.stats) + " " + r.artistCard.slice(0, 200));
+  want(r.favNext && r.favNext.fav === artistSeed[2] && r.favNext.avoid.includes("Fall") && r.favNext.name, "next post tries the artist tried longest ago, avoids the track used lately, keeps a trending fallback: " + JSON.stringify(r.favNext));
+  const foundArtist = r.stats.find(x => x.a === artistSeed[0]), missingArtist = r.stats.find(x => x.a === artistSeed[1]);
+  want(foundArtist && foundArtist.found === 1 && missingArtist && missingArtist.missing === 1 && /found 1/.test(r.artistCard) && /not available 1/.test(r.artistCard), "Boost tab shows found / not available per artist: " + JSON.stringify(r.stats) + " " + r.artistCard.slice(0, 200));
   want(r.afterAdd.join() === artistSeed.concat("Tems").join() && r.afterDel.join() === artistSeed.filter((_, i) => i !== 1).concat("Tems").join(), "artists can be added and removed (data/sounds.json settings.artists): " + JSON.stringify([r.afterAdd, r.afterDel]));
   want(r.timers === 3 && r.used.includes("Highlife Groove"), "after a TikTok post: 3 first-hour reply checks and the sound noted: " + JSON.stringify([r.timers, r.used]));
   want(!r.steps.includes("mklist"), "listing must be off in the daily run by default: " + r.steps.join());
