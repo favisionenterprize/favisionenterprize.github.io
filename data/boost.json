@@ -474,6 +474,13 @@
    "p": "FAV-014",
    "ok": false,
    "why": "Facebook didn't show “Create a photo story” (switch Facebook to your Page, then try again)."
+  },
+  {
+   "d": "2026-12-05",
+   "net": "fb",
+   "p": "FAV-036",
+   "ok": false,
+   "why": "Facebook didn't show “Create a photo story” (switch Facebook to your Page, then try again)."
   }
  ],
  "reels": [
@@ -873,6 +880,14 @@
    "net": "fb",
    "v": "fav-025-short",
    "p": "FAV-025",
+   "ok": false,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-05",
+   "net": "fb",
+   "v": "fav-014-short",
+   "p": "FAV-014",
    "ok": false,
    "why": "Couldn't find the post box"
   }
