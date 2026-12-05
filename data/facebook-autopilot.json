@@ -22513,6 +22513,14 @@
    "ok": false,
    "now": true,
    "why": "an unexpected confirmation (“F.A Vision Enterprise Alexander Awuku Oteng Furniture See all profiles Meta Business Suite Settings ”) that wasn't started by our step"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T20:39:18.344Z",
+   "p": "FAV-003",
+   "g": "ghananurse",
+   "ok": false,
+   "why": "Couldn't find the post box"
   }
  ],
  "resets": {},
@@ -22954,13 +22962,6 @@
   "FAV-036": "2026-12-05T05:18:58.089Z"
  },
  "runs": [
-  {
-   "d": "2026-10-23",
-   "t": "2026-10-23T04:48:50.380Z",
-   "kind": "post",
-   "tried": 20,
-   "ok": 14
-  },
   {
    "d": "2026-10-23",
    "t": "2026-10-23T11:39:35.360Z",
@@ -24411,6 +24412,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T20:39:59.445Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 0
   }
  ],
  "renewLog": [
