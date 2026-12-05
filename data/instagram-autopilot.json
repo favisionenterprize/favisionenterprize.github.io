@@ -4846,6 +4846,30 @@
    "p": "FAV-033",
    "ok": true,
    "now": true
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T17:13:46.479Z",
+   "k": "box:FAV-034",
+   "p": "FAV-034",
+   "ok": true,
+   "now": true
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T17:14:55.897Z",
+   "k": "card:FAV-041",
+   "p": "FAV-041",
+   "ok": true,
+   "now": true
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T17:15:39.078Z",
+   "k": "box:FAV-036",
+   "p": "FAV-036",
+   "ok": true,
+   "now": true
   }
  ],
  "profile": [
@@ -5129,18 +5153,10 @@
    "d": "2026-12-05",
    "followers": 899,
    "following": 2030,
-   "posts": 739
+   "posts": 741
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T08:00:53.168Z",
-   "kind": "ig",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T08:01:12.691Z",
@@ -6616,6 +6632,13 @@
    "kind": "ig",
    "tried": 3,
    "ok": 2
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T17:16:00.241Z",
+   "kind": "ig",
+   "tried": 3,
+   "ok": 3
   }
  ]
 }
