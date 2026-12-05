@@ -22964,14 +22964,6 @@
  "runs": [
   {
    "d": "2026-10-23",
-   "t": "2026-10-23T13:39:34.579Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
-  },
-  {
-   "d": "2026-10-23",
    "t": "2026-10-23T17:04:13.901Z",
    "kind": "renew",
    "tried": 0,
@@ -24416,6 +24408,14 @@
   {
    "d": "2026-12-05",
    "t": "2026-12-05T20:49:06.674Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-05",
+   "t": "2026-12-05T21:00:51.168Z",
    "kind": "renew",
    "tried": 0,
    "ok": 0,
