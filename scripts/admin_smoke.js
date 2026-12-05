@@ -441,13 +441,24 @@ async function autopilot(browser, day) {
   if (process.env.WEEKLY_SHOT) await page.screenshot({ path: process.env.WEEKLY_SHOT, fullPage: true });
   for (const b of new Set(files["data/trend-videos.json"].templates.map(t => t.brand))) if (!files["data/brands.json"].brands.some(x => x.id === b)) problems.push("trend-videos.json template for unknown brand " + b);
   // Hourly posting steps from the AI Plan (hr:<net>:<n>, desk:<product>:<groups>) launch real add-on jobs.
-  const hrJobs = await page.evaluate(() => {
+  const hrJobs = await page.evaluate(async () => {
     const jobs = []; window.addEventListener("message", e => { if (e.data && e.data.type === "favauto-start") jobs.push(e.data.job); });
     document.documentElement.dataset.favautoExt = "5"; document.documentElement.dataset.favautoMode = "live";
-    // The real log may have every group posted in within the rest window (or "in the future" on a past test day): start clean.
-    const fbS = window.FAV_FBAUTO._test.state(), keepPosts = fbS.posts; fbS.posts = [];
-    window.FAV_FBAUTO.runStep(["desk:FAV-014:10"], true); fbS.posts = keepPosts;
+    window.confirm = () => true;
+    await window.FAV_AIPLAN.load(true);
+    await window.FAV_IGAUTO.load(true);
+    await window.FAV_SOCAUTO.load(true);
+    await window.FAV_FBAUTO.phone.load();
+    // Seed known eligible inputs so these assertions test step dispatch, not historical availability.
+    const fbS = window.FAV_FBAUTO._test.state();
+    const keepGroups = fbS.groups, keepPosts = fbS.posts;
+    fbS.groups = window.__files["data/facebook-autopilot.json"].groups.filter(g => g.active !== false).slice(0, 10);
+    fbS.posts = [];
+    window.FAV_FBAUTO._test.set(fbS);
+    window.FAV_FBAUTO.runStep(["desk:FAV-014:10"], true);
     window.FAV_FBAUTO.runStep(["hr:x:2"], true);
+    fbS.groups = keepGroups; fbS.posts = keepPosts;
+    window.FAV_FBAUTO._test.set(fbS);
     return new Promise(r => setTimeout(() => r(jobs.map(j => ({ kind: j.kind, n: j.q.length, ps: [...new Set(j.q.map(x => x.p))] }))), 300));
   });
   // Brand routing: a post for Oteng Furniture (its name, not F.A Vision's contacts) gets as = its Page and goes last.
