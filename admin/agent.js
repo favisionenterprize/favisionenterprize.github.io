@@ -14,7 +14,38 @@
   const output = $("#agent-output");
   const run = $("#agent-run");
   const skillsNode = $("#agent-skills");
+  const modelSelect = $("#agent-model");
   const status = text => { output.textContent = text; };
+  const modelNames = { gemini: "Gemini", openai: "ChatGPT (OpenAI)", claude: "Claude" };
+  let modelAvailable = false;
+
+  async function loadModels() {
+    modelAvailable = false;
+    modelSelect.disabled = true;
+    run.disabled = true;
+    modelSelect.innerHTML = '<option value="">Loading configured models…</option>';
+    try {
+      const result = await window.FAV_ADMIN.backendSigned({ action: "ai_status" });
+      if (!result || !result.ok) throw new Error(result && result.error === "signed_out" ? "Sign in again to check chat models." : "Could not read configured chat models.");
+      const providers = result.providers || {};
+      const configured = Object.keys(modelNames).filter(id => providers[id] && providers[id].configured);
+      modelSelect.innerHTML = Object.keys(modelNames).map(id => {
+        const provider = providers[id] || {};
+        const detail = provider.configured ? (provider.model || "configured") : "not configured";
+        return `<option value="${id}"${provider.configured ? "" : " disabled"}>${modelNames[id]} · ${detail}</option>`;
+      }).join("");
+      const preferred = configured.includes(modelSelect.value) ? modelSelect.value : configured.includes(result.primary) ? result.primary : configured[0] || "";
+      modelSelect.value = preferred;
+      modelAvailable = configured.length > 0;
+      modelSelect.disabled = !modelAvailable;
+      run.disabled = !modelAvailable;
+      if (!configured.length) status("No chat model is configured. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in Apps Script Script Properties, then refresh models.");
+    } catch (error) {
+      modelSelect.innerHTML = '<option value="">Models unavailable</option>';
+      run.disabled = true;
+      status("Could not load chat models: " + error.message);
+    }
+  }
 
   function open() {
     document.querySelectorAll(".screen").forEach(node => { node.hidden = node !== screen; });
@@ -22,6 +53,7 @@
     if (top) top.hidden = false;
     window.scrollTo(0, 0);
     if (location.hash !== "#agent") history.replaceState(null, "", "#agent");
+    loadModels();
   }
 
   skillsNode.innerHTML = skills.map(skill => `<button class="btn btn-ghost btn-sm" type="button" data-agent-skill="${skill.id}">${skill.name}</button>`).join("");
@@ -45,6 +77,10 @@
     if (event.target.closest("#agent-clear")) {
       input.value = "";
       status("");
+      return;
+    }
+    if (event.target.closest("#agent-model-refresh")) {
+      loadModels();
     }
   });
 
@@ -55,12 +91,17 @@
       status("Enter a prompt before running the assistant.");
       return;
     }
+    if (!modelAvailable || !modelSelect.value) {
+      status("Choose a configured chat model before running the assistant.");
+      return;
+    }
     run.disabled = true;
     status("Asking FA Vision AI…");
     try {
       const result = await window.FAV_ADMIN.backendSigned({
         action: "muse",
         mode: "assistant",
+        provider: modelSelect.value,
         messages: [{ role: "user", text: `${facts}\n\n${prompt.slice(0, 3000)}\n\nReturn a draft or advice only. Do not claim to have sent messages, changed settings, or performed actions.` }]
       });
       if (!result || !result.ok) throw new Error(result && result.error ? result.error : "The AI did not return a response.");
@@ -70,7 +111,7 @@
     } catch (error) {
       status("AI request failed: " + error.message);
     } finally {
-      run.disabled = false;
+      run.disabled = !modelAvailable;
     }
   });
 })();

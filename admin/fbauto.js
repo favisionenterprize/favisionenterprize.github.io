@@ -222,11 +222,13 @@
     const pics = [p.images[0]];
     for (const ad of ads) pics.push(`assets/images/ads/${ad.id}.jpg`, `assets/images/ads/models/tile-${ad.id}.jpg`, `assets/images/ads/models/presence-${ad.id}.jpg`);
     if ((p.in_the_box || []).length) pics.push(`assets/images/ads/box/box-${p.id.toLowerCase()}.jpg`);   // "What's in the Box?" ad
-    return pics;
+    const christmas = IG() && IG().pool ? IG().pool().filter(it => it.christmas && it.p && it.p.id === p.id).map(it => it.img) : [];
+    return pics.concat(christmas);
   }
-  // Picture for a group post: the product photo or one of its ad designs (classic, tile, presence, box), at random.
+  // Picture for a group post: use a Christmas design while that campaign is active.
   function postImg(p) {
-    const pics = postImages(p);
+    const christmas = IG() && IG().pool ? IG().pool().filter(it => it.christmas && it.p && it.p.id === p.id).map(it => it.img) : [];
+    const pics = christmas.length ? christmas : postImages(p);
     return location.origin + "/" + pics[Math.floor(Math.random() * pics.length)];
   }
   // ------------------------------------------------------------------ jobs for the add-on
@@ -1251,7 +1253,7 @@
     if (e.source === window && e.data && e.data.type === "favauto-start-failed") A.toast("The add-on couldn't start the run. Reload the add-on in edge://extensions and try again.", true);
   });
   window.FAV_FBAUTO_DENY = GROW_DENY;
-  window.FAV_FBAUTO = { open, launch, needExt, liveAddon, runStep, sendAlert, keepNote, render: () => { if (!screen.hidden || tab === "videos" || tab === "engage" || tab === "market" || tab === "boost" || tab === "social" || tab === "ttcap") render(); }, _test: { set: s => { S = normalise(s); }, save, dueList, plan, caption, gateJob, receive, state: () => S, stepsToday, runStep, postImages, setTab: t => { tab = t; render(); } },
+  window.FAV_FBAUTO = { open, launch, needExt, liveAddon, runStep, sendAlert, keepNote, render: () => { if (!screen.hidden || tab === "videos" || tab === "engage" || tab === "market" || tab === "boost" || tab === "social" || tab === "ttcap") render(); }, _test: { set: s => { S = normalise(s); }, save, dueList, plan, caption, gateJob, receive, state: () => S, stepsToday, runStep, postImages, postImg, setTab: t => { tab = t; render(); } },
     // 📱 Phone posting (admin/phonepost.js): the same plans, groups and log, read and written without the add-on.
     phone: { load, state: () => S, plan, planNow, selection, activeGroups, coverage, caption, save } };
 })();

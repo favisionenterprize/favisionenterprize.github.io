@@ -273,6 +273,10 @@ const X_COMPOSE = page(`<div role="dialog" id="cmp"><div data-testid="tweetTexta
   const ed = document.querySelector("[data-testid=tweetTextarea_0]");
   document.querySelector("[data-testid=fileInput]").addEventListener("change", () => { document.querySelector("[data-testid=attachments]").innerHTML = "<img>"; });
   document.querySelector("[data-testid=tweetButton]").onclick = () => { const all = JSON.parse(localStorage.getItem("x-posts") || "[]"); all.push(ed.innerText); localStorage.setItem("x-posts", JSON.stringify(all)); setTimeout(() => { ed.remove(); }, 300); };`);
+const X_COMPOSE_MODERN = page(`<div role="dialog" id="cmp"><div contenteditable="true" role="textbox" aria-label="Post text"></div><input type="file" data-testid="fileInput"><div data-testid="attachments"></div><div role="button" data-testid="tweetButton">Post</div></div>`, `
+  const ed = document.querySelector('[contenteditable="true"]');
+  document.querySelector("[data-testid=fileInput]").addEventListener("change", () => { document.querySelector("[data-testid=attachments]").innerHTML = "<img>"; });
+  document.querySelector("[data-testid=tweetButton]").onclick = () => { const all = JSON.parse(localStorage.getItem("x-posts") || "[]"); all.push(ed.innerText); localStorage.setItem("x-posts", JSON.stringify(all)); setTimeout(() => { ed.remove(); }, 300); };`);
 
 // ------------------------------------------------------------------ Fix all mocks (extension/fixall.js) + quality gate
 // Facebook Page feed (?fxmock): top-level posts [role=article] with the caption in [data-ad-preview=message] (none =
@@ -370,6 +374,21 @@ const FB_GROUP = page(`<div role="main"><h1>Accra Buy and Sell</h1><div role="bu
     ed.addEventListener("input", () => setTimeout(() => { ed.innerText = model; }, 50));
     d.querySelector("#post").onclick = () => { const all = JSON.parse(localStorage.getItem("group-posts") || "[]"); all.push(model); localStorage.setItem("group-posts", JSON.stringify(all)); const who = JSON.parse(localStorage.getItem("group-posters") || "[]"); who.push(localStorage.getItem("fb-actor") || "Alexander Awuku"); localStorage.setItem("group-posters", JSON.stringify(who)); d.remove(); };
   };`);
+const FB_GROUP_MODERN = page(`<div role="main"><h1>Accra Buy and Sell</h1><div role="button" aria-label="Create a post" id="open"></div></div>`, `
+  document.getElementById("open").onclick = () => {
+    const d = document.createElement("div"); d.setAttribute("role", "dialog");
+    d.innerHTML = '<div contenteditable="true" aria-placeholder="Write something..."></div><div id="att"></div><div role="button" id="post">Post</div>';
+    const ed = d.querySelector("[contenteditable=true]"); let model = "";
+    ed.addEventListener("paste", e => {
+      e.preventDefault();
+      if (e.clipboardData.files && e.clipboardData.files.length) {
+        const video = document.createElement("video"); video.innerHTML = "<source>"; d.querySelector("#att").append(video); return;
+      }
+      model = e.clipboardData.getData("text/plain"); ed.innerText = model;
+    });
+    d.querySelector("#post").onclick = () => { const all = JSON.parse(localStorage.getItem("group-posts") || "[]"); all.push(model); localStorage.setItem("group-posts", JSON.stringify(all)); d.remove(); };
+    document.body.appendChild(d);
+  };`);
 
 // Facebook group search (autopilot.js grow + Profile relay): result rows with "Join"; some groups ask membership
 // questions in a dialog. mock-limit-<profile> → that profile gets "You can't join more groups right now".
@@ -430,7 +449,7 @@ function serve(url) {
   }
   if (u.hostname === "www.tiktok.com" && u.pathname.startsWith("/tiktokstudio/upload")) return TT_UPLOAD;
   if (u.hostname === "www.tiktok.com") { const e = u.pathname.match(/\/tiktokstudio\/content\/(\d+)\/edit/); return e ? TT_EDIT(e[1]) : TT_CONTENT; }
-  if (u.hostname === "x.com") return u.pathname.startsWith("/settings/profile") ? X_EDIT : u.pathname.startsWith("/compose/post") ? X_COMPOSE : X_PROFILE;
+  if (u.hostname === "x.com") return u.pathname.startsWith("/settings/profile") ? X_EDIT : u.pathname.startsWith("/compose/post") ? (u.searchParams.get("composer") === "modern" ? X_COMPOSE_MODERN : X_COMPOSE) : X_PROFILE;
   const p = u.pathname;
   if (p.startsWith("/marketplace/you/selling")) return SELLING;
   if (p.startsWith("/marketplace/create/item")) return CREATE;
@@ -442,7 +461,7 @@ function serve(url) {
   const me = p.startsWith("/marketplace/edit") && u.searchParams.get("listing_id"); if (me) return MK_EDIT(me);
   if (p.startsWith("/search/groups")) return FB_SEARCH;
   if (p.startsWith("/groups/joins")) return FB_JOINS;
-  if (p.startsWith("/groups/")) return FB_GROUP;
+  if (p.startsWith("/groups/")) return u.searchParams.get("composer") === "modern" ? FB_GROUP_MODERN : FB_GROUP;
   if (p.startsWith("/stories/create")) return FB_STORY;
   if (p === "/" || p === "") return FB_HOME;
   return page("<div role=main>facebook home</div>");
@@ -458,7 +477,7 @@ async function run(browser, job, startUrl, setup, skip) {
     if (msg.type === "getJob") return { job: stored };
     if (msg.type === "saveJob") { stored = msg.job; return { ok: true }; }
     if (msg.type === "clearJob") { stored = null; return { ok: true }; }
-    if (msg.type === "sleep") return new Promise(r => setTimeout(() => r({ slept: true }), 2));
+    if (msg.type === "sleep") return stored.mockSleepNoReply ? new Promise(() => {}) : new Promise(r => setTimeout(() => r({ slept: true }), 2));
     if (msg.type === "image") { images.push(msg.url); return /missing/.test(msg.url) ? { error: "HTTP 404" } : { dataUrl: JPG }; }
     return {};
   });
@@ -510,15 +529,21 @@ async function sidePanelReplySmoke(browser) {
   await page.setContent(html);
   await page.evaluate(() => {
     window.__fetches = [];
+    window.__museRequests = [];
     window.__actions = [];
     window.__typed = "";
+    window.__providers = {
+      gemini: { configured: true, model: "gemini-test" },
+      openai: { configured: true, model: "gpt-test" },
+      claude: { configured: false }
+    };
     window.__replies = [
       JSON.stringify({ thought: "Draft a helpful response.", action: { type: "type", id: 9, text: "Thanks for asking! Please see the product details on our site.", enter: false } }),
       JSON.stringify({ thought: "The draft is ready; ask for approval before posting.", action: { type: "click", id: 10 } }),
       JSON.stringify({ thought: "The user approved the reply.", action: { type: "done", answer: "The approved reply was posted." } })
     ];
     window.chrome = {
-      storage: { local: { get: async () => ({ adminSession: "smoke-session" }) }, onChanged: { addListener() {} } },
+      storage: { local: { get: async () => ({ adminSession: "smoke-session", aiProvider: "openai" }), set: async () => {} }, onChanged: { addListener() {} } },
       permissions: { contains: async () => true, request: async () => true },
       tabs: { create: async () => ({ id: 1 }), query: async () => [{ id: 1, url: "https://www.facebook.com/FaVisionEnterprise/posts/1" }], get: async () => ({ id: 1, status: "complete", url: "https://www.facebook.com/FaVisionEnterprise/posts/1" }) },
       scripting: { executeScript: async ({ func, args }) => {
@@ -538,29 +563,46 @@ async function sidePanelReplySmoke(browser) {
       } }
     };
     window.fetch = (...args) => {
-      window.__fetches.push(args[0]);
+      const request = JSON.parse(args[1].body);
+      window.__fetches.push(request.action);
+      if (request.action === "ai_status") return Promise.resolve({ json: async () => ({ ok: true, primary: "gemini", providers: window.__providers }) });
+      window.__museRequests.push(request);
       return Promise.resolve({ json: async () => ({ ok: true, text: window.__replies.shift() || JSON.stringify({ action: { type: "done", answer: "Done." } }) }) });
     };
   });
   await page.addScriptTag({ content: code("sidepanel.js") });
+  await page.waitForFunction(() => document.querySelector("#agent-model").value === "openai" && !document.querySelector("#go").disabled);
   await page.click("#reply-comments");
   const helper = await page.evaluate(() => ({
     task: document.querySelector("#task").value,
     started: document.querySelector("#log").children.length > 0,
-    fetches: window.__fetches.length
+    model: document.querySelector("#agent-model").value,
+    fetches: window.__museRequests.length,
+    statusChecked: window.__fetches.includes("ai_status")
   }));
   await page.click("#go");
   await page.waitForSelector(".step.ask");
   const approval = await page.evaluate(() => ({
     text: document.querySelector(".step.ask").innerText,
     actions: window.__actions.slice(),
-    fetches: window.__fetches.length
+    fetches: window.__museRequests.length,
+    providers: [...new Set(window.__museRequests.map(request => request.provider))]
   }));
   await page.click(".step.ask [data-yes]");
   await page.waitForFunction(() => document.querySelector("#log").innerText.includes("The approved reply was posted."));
-  const posted = await page.evaluate(() => window.__actions.includes("click:post"));
+  const posted = await page.evaluate(() => window.__actions.includes("click:post") && window.__museRequests.every(request => request.provider === "openai"));
+  const unavailable = await page.evaluate(async () => {
+    window.__providers = { gemini: { configured: false }, openai: { configured: false }, claude: { configured: false } };
+    await window.loadModels();
+    return {
+      modelDisabled: document.querySelector("#agent-model").disabled,
+      runDisabled: document.querySelector("#go").disabled,
+      writeDisabled: document.querySelector("#write").disabled,
+      explainsSetup: /No model is configured/.test(document.querySelector("#agent-model-note").textContent)
+    };
+  });
   await page.close();
-  return { helper, approval, posted, errors };
+  return { helper, approval, posted, unavailable, errors };
 }
 
 (async () => {
@@ -571,12 +613,14 @@ async function sidePanelReplySmoke(browser) {
   const replyHelper = await sidePanelReplySmoke(browser);
   want(/currently open public post/.test(replyHelper.helper.task) && /separate approval/.test(replyHelper.helper.task) && /Do not send DMs/.test(replyHelper.helper.task),
     "helper fills the task with public-post, verified-facts, no-DM and per-reply approval rules");
-  want(!replyHelper.helper.started && replyHelper.helper.fetches === 0, "choosing the helper does not start the agent or send a request");
+  want(!replyHelper.helper.started && replyHelper.helper.fetches === 0 && replyHelper.helper.statusChecked && replyHelper.helper.model === "openai", "ChatGPT is selected from configured models, and choosing the helper doesn't start the agent");
   want(/Exact draft: Thanks for asking! Please see the product details on our site\./.test(replyHelper.approval.text),
     "the approval prompt shows the exact reply draft");
-  want(!replyHelper.approval.actions.includes("click:post") && replyHelper.approval.fetches === 2,
+  want(!replyHelper.approval.actions.includes("click:post") && replyHelper.approval.fetches === 2 && replyHelper.approval.providers.length === 1 && replyHelper.approval.providers[0] === "openai",
     "the post action waits for approval");
   want(replyHelper.posted, "the post action proceeds after explicit approval");
+  want(replyHelper.unavailable.modelDisabled && replyHelper.unavailable.runDisabled && replyHelper.unavailable.writeDisabled && replyHelper.unavailable.explainsSetup,
+    "without configured keys the chat and script writer are disabled with setup guidance");
   want(!replyHelper.errors.length, "side panel helper has no page errors: " + replyHelper.errors.join("; "));
   if (process.env.SOCIAL_REPLY_ONLY) {
     await browser.close();
@@ -641,6 +685,10 @@ async function sidePanelReplySmoke(browser) {
   want(r.out.res.length === 2 && !r.out.res[0].ok && /blank description — not posted/.test(r.out.res[0].why) && r.out.res[1].ok, "blank caption skipped with the reason, the other posted: " + JSON.stringify(r.out.res));
   want(GP.length === 1 && GP[0] === gq[1].text, "what Facebook got is the full caption WITH its hashtags (re-pasted before Post): " + JSON.stringify(GP));
   want(!r.errors.length, "no page errors: " + r.errors.join("; "));
+  const modernGroupQ = [{ g: "modern", name: "Accra Buy and Sell", url: "https://www.facebook.com/groups/modern/?composer=modern", p: "FAV-014", text: gq[1].text, img: S + "a.jpg", stamp: "fa-vision" }];
+  r = await run(browser, { kind: "post", mode: "now", q: modernGroupQ, min: 1, max: 2 }, modernGroupQ[0].url);
+  want(r.out.res.length === 1 && r.out.res[0].ok && JSON.parse(r.state["group-posts"] || "[]")[0] === modernGroupQ[0].text, "Facebook composer found by its accessible placeholder without the old textbox role: " + JSON.stringify(r.out.res));
+  want(!r.errors.length, "modern Facebook composer has no page errors: " + r.errors.join("; "));
 
   console.log("no access to post (autopilot.js): switches to the chosen Page and posts there; stops when no profile is left");
   const swq = [{ g: "3", name: "Accra Buy and Sell", url: "https://www.facebook.com/groups/3/", p: "FAV-014", text: gq[1].text, img: S + "a.jpg", stamp: "fa-vision" }];
@@ -649,7 +697,7 @@ async function sidePanelReplySmoke(browser) {
   want(r.out.res.length === 1 && r.out.res[0].ok && /posted as F\.A Vision Enterprise/.test(r.out.res[0].why) && SP.length === 1 && r.state["fb-actor"] === "F.A Vision Enterprise", "posted in the group after switching to the Page: " + JSON.stringify([r.out.res, r.state["fb-actor"]]));
   want((r.out.switched || []).length === 1 && r.out.switched[0].to === "F.A Vision Enterprise" && /only admins/i.test(r.out.switched[0].why), "the switch is reported with its reason: " + JSON.stringify(r.out.switched));
   want(!r.errors.length, "no page errors: " + r.errors.join("; "));
-  r = await run(browser, { kind: "post", mode: "now", q: swq, min: 1, max: 2, sw_on: true, sw_profiles: ["Nobody Here"], sw_max: 3 }, swq[0].url, () => localStorage.setItem("fb-noaccess", "1"));
+  r = await run(browser, { kind: "post", mode: "now", q: swq, min: 1, max: 2, sw_on: true, sw_profiles: ["Nobody Here"], sw_max: 3, mockSleepNoReply: true }, swq[0].url, () => localStorage.setItem("fb-noaccess", "1"));
   want(r.out.res.length === 1 && !r.out.res[0].ok && /couldn't switch/.test(r.out.res[0].why) && /Nothing more was posted/.test(r.out.stopped || "") && !r.state["group-posts"], "no chosen profile left → that group fails with the reason and the run stops: " + JSON.stringify([r.out.res, r.out.stopped]));
   r = await run(browser, { kind: "post", mode: "now", q: swq, min: 1, max: 2, sw_on: false }, swq[0].url, () => localStorage.setItem("fb-noaccess", "1"));
   want(r.out.res.length === 1 && !r.out.res[0].ok && /No access to post: Only admins can post/i.test(r.out.res[0].why) && !r.state["fb-actor"], "switching off → the group is skipped with the reason, no profile change: " + JSON.stringify(r.out.res));
@@ -760,6 +808,9 @@ async function sidePanelReplySmoke(browser) {
     DL("post", "<p>You're posting a lot. Slow down a little.</p><button>OK</button>", { delay: 20 })]));
   want(r.out.res.length === 1 && r.out.res[0].ok && JSON.parse(r.state["x-posts"] || "[]").length === 1, "posted on X: " + JSON.stringify([r.out.res, r.out.stopped]));
   dlgOk(r, "cookies essential only / Not this time / OK", 2);
+  r = await run(browser, { kind: "x", account: "FaVisionEnt", q: xq, min: 1, max: 2 }, "https://x.com/compose/post?composer=modern");
+  want(r.out.res.length === 1 && r.out.res[0].ok && JSON.parse(r.state["x-posts"] || "[]").length === 1, "X composer found without tweetTextarea_0: " + JSON.stringify(r.out.res));
+  want(!r.errors.length, "modern X composer has no page errors: " + r.errors.join("; "));
   console.log("dialogs: X stops on a payment / subscription prompt");
   r = await run(browser, { kind: "x", account: "FaVisionEnt", q: xq, min: 1, max: 2 }, "https://x.com/compose/post", setPlan([DL("compose", '<p>Subscribe to X Premium to keep posting</p><button data-bad="subscribed">Subscribe</button><button>Maybe later</button>')]));
   want(/payment|subscription/i.test(r.out.stopped || "") && !JSON.parse(r.state["x-posts"] || "[]").length && !r.state["dlg-violation"], "stopped, nothing posted, nothing paid: " + JSON.stringify([r.out.stopped, r.state["dlg-violation"]]));

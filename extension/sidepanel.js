@@ -27,14 +27,48 @@ $("#reply-comments").addEventListener("click", () => {
 
 // ------------------------------------------------------------------ AI (through your backend)
 async function session() { return (await chrome.storage.local.get("adminSession")).adminSession || ""; }
+const modelNames = { gemini: "Gemini", openai: "ChatGPT (OpenAI)", claude: "Claude" };
+async function loadModels() {
+  const select = $("#agent-model"), note = $("#agent-model-note");
+  select.disabled = true;
+  select.innerHTML = '<option value="">Loading configured models…</option>';
+  note.textContent = "";
+  try {
+    const token = await session();
+    if (!token) throw new Error("Sign in to the FA Vision admin to check configured models.");
+    const response = await fetch(BACKEND, { method: "POST", body: JSON.stringify({ action: "ai_status", session: token }) });
+    const result = await response.json().catch(() => ({}));
+    if (!result.ok) throw new Error(result.error === "signed_out" ? "Your admin sign-in has expired. Sign in again." : "Could not read configured chat models.");
+    const providers = result.providers || {};
+    const configured = Object.keys(modelNames).filter(id => providers[id] && providers[id].configured);
+    select.innerHTML = Object.keys(modelNames).map(id => {
+      const provider = providers[id] || {};
+      return `<option value="${id}"${provider.configured ? "" : " disabled"}>${modelNames[id]} · ${provider.configured ? provider.model || "configured" : "not configured"}</option>`;
+    }).join("");
+    const saved = (await chrome.storage.local.get("aiProvider")).aiProvider || "";
+    select.value = configured.includes(saved) ? saved : configured.includes(result.primary) ? result.primary : configured[0] || "";
+    select.disabled = !configured.length;
+    $("#go").disabled = !configured.length;
+    $("#write").disabled = !configured.length;
+    if (!configured.length) note.textContent = "No model is configured. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in Apps Script Script Properties.";
+  } catch (error) {
+    select.innerHTML = '<option value="">Models unavailable</option>';
+    $("#go").disabled = true;
+    $("#write").disabled = true;
+    note.textContent = "Could not load chat models: " + error.message;
+  }
+}
+$("#agent-model").addEventListener("change", () => chrome.storage.local.set({ aiProvider: $("#agent-model").value }));
 async function ai(messages, mode) {
   const s = await session();
   if (!s) throw new Error("Open your FA Vision admin and sign in once, so the panel can use your AI.");
-  const r = await fetch(BACKEND, { method: "POST", body: JSON.stringify({ action: "muse", mode: mode || "assistant", session: s, messages }) });
+  const provider = $("#agent-model").value;
+  if (!provider || $("#agent-model").disabled) throw new Error("No chat model is configured. Check the model setup message above.");
+  const r = await fetch(BACKEND, { method: "POST", body: JSON.stringify({ action: "muse", mode: mode || "assistant", session: s, provider, messages }) });
   const j = await r.json().catch(() => ({}));
   if (!j.ok) {
     if (j.error === "signed_out") throw new Error("Your admin sign-in has expired. Open the admin and sign in again.");
-    if (j.error === "no_ai_key") throw new Error("Your backend has no AI key (GEMINI_API_KEY or ANTHROPIC_API_KEY in Apps Script).");
+    if (j.error === "no_ai_key" || j.error === "provider_unavailable") throw new Error("The selected model isn't configured in Apps Script Script Properties.");
     if (j.error === "busy") throw new Error("Too many AI requests this hour. Try again in a few minutes.");
     throw new Error(j.error || "The AI didn't answer.");
   }
@@ -52,8 +86,12 @@ document.addEventListener("click", async e => {
   if (e.target.closest("[data-open-admin]")) { e.preventDefault(); chrome.tabs.create({ url: SITE + "admin/" }); }
   if (e.target.closest("[data-allow]")) { await askAllSites(); notes(); }
 });
-chrome.storage.onChanged.addListener(ch => { if (ch.adminSession) notes(); });
+chrome.storage.onChanged.addListener(ch => {
+  if (ch.adminSession) notes();
+  if (ch.adminSession || ch.aiProvider) loadModels();
+});
 notes();
+loadModels();
 
 // ------------------------------------------------------------------ agent: page reading and actions (run inside the tab)
 function snapshotInPage() {

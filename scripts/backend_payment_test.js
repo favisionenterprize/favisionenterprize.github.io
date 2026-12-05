@@ -374,6 +374,8 @@ test("AI runtime status requires a signed-in session and never returns credentia
       GEMINI_API_KEY: "gemini-secret",
       GEMINI_MODEL: "gemini-test-model",
       ANTHROPIC_API_KEY: "claude-secret",
+      OPENAI_API_KEY: "openai-secret",
+      OPENAI_MODEL: "gpt-test-model",
       PEXELS_API_KEY: "pexels-secret"
     }
   });
@@ -386,9 +388,11 @@ test("AI runtime status requires a signed-in session and never returns credentia
   assert.equal(status.primary, "gemini");
   assert.equal(status.providers.gemini.model, "gemini-test-model");
   assert.equal(status.providers.claude.configured, true);
+  assert.equal(status.providers.openai.model, "gpt-test-model");
+  assert.equal(status.providers.openai.configured, true);
   assert.equal(status.providers.pexels.configured, true);
   assert.equal(status.connectionTested, false);
-  for (const secret of ["gemini-secret", "claude-secret", "pexels-secret"]) {
+  for (const secret of ["gemini-secret", "claude-secret", "openai-secret", "pexels-secret"]) {
     assert.equal(JSON.stringify(status).includes(secret), false);
   }
 });
@@ -400,7 +404,76 @@ test("AI runtime status reports missing providers without exposing properties", 
   assert.equal(status.primary, "");
   assert.equal(status.providers.gemini.configured, false);
   assert.equal(status.providers.claude.configured, false);
+  assert.equal(status.providers.openai.configured, false);
   assert.equal(status.providers.pexels.configured, false);
+});
+
+test("Muse can explicitly select ChatGPT without exposing its key", () => {
+  let request;
+  const h = createHarness({
+    scriptProperties: { OPENAI_API_KEY: "openai-secret", OPENAI_MODEL: "gpt-test-model" },
+    fetch: (url, options) => {
+      request = { url, options };
+      return {
+        getResponseCode: () => 200,
+        getContentText: () => JSON.stringify({
+          model: "gpt-test-model",
+          choices: [{ message: { content: "ChatGPT test reply" } }],
+          usage: { prompt_tokens: 11, completion_tokens: 7, total_tokens: 18 }
+        })
+      };
+    }
+  });
+  h.context.sessionValid_ = session => session === "valid-session";
+  const status = JSON.parse(h.context.aiStatus_({ session: "valid-session" }).getContent());
+  assert.equal(status.primary, "openai");
+  assert.equal(status.providers.openai.model, "gpt-test-model");
+  const result = JSON.parse(h.context.museAsk_({
+    session: "valid-session",
+    mode: "assistant",
+    provider: "openai",
+    messages: [{ role: "user", text: "Test" }]
+  }).getContent());
+  assert.equal(result.ok, true);
+  assert.equal(result.provider, "openai");
+  assert.equal(result.model, "gpt-test-model");
+  assert.equal(result.text, "ChatGPT test reply");
+  assert.deepEqual(result.usage, { input: 11, output: 7, thinking: 0, total: 18 });
+  assert.equal(request.url, "https://api.openai.com/v1/chat/completions");
+  assert.equal(request.options.headers.Authorization, "Bearer openai-secret");
+  const payload = JSON.parse(request.options.payload);
+  assert.equal(payload.model, "gpt-test-model");
+  assert.equal(payload.messages[0].role, "system");
+  assert.equal(payload.messages[1].content, "Test");
+  assert.equal(JSON.stringify(result).includes("openai-secret"), false);
+});
+
+test("Muse rejects a selected provider unless its key is configured", () => {
+  const h = createHarness();
+  h.context.sessionValid_ = session => session === "valid-session";
+  const result = JSON.parse(h.context.museAsk_({
+    session: "valid-session",
+    mode: "assistant",
+    provider: "openai",
+    messages: [{ role: "user", text: "Test" }]
+  }).getContent());
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "provider_unavailable");
+  assert.equal(h.cache.size, 0);
+});
+
+test("Muse rejects unknown provider identifiers without consuming the hourly allowance", () => {
+  const h = createHarness({ scriptProperties: { OPENAI_API_KEY: "openai-secret" } });
+  h.context.sessionValid_ = session => session === "valid-session";
+  const result = JSON.parse(h.context.museAsk_({
+    session: "valid-session",
+    mode: "assistant",
+    provider: "untrusted",
+    messages: [{ role: "user", text: "Test" }]
+  }).getContent());
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "unsupported_provider");
+  assert.equal(h.cache.size, 0);
 });
 
 test("Muse requests without a provider key do not consume the hourly allowance", () => {

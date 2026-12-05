@@ -1893,6 +1893,7 @@ function sessionAlert_(data) {
 //   GEMINI_API_KEY     free key from aistudio.google.com (used if set), model GEMINI_MODEL (default gemini-2.5-flash)
 //   ANTHROPIC_API_KEY  Claude key from console.anthropic.com (used when there's no Gemini key),
 //                      model CLAUDE_MODEL (default claude-haiku-4-5-20251001)
+//   OPENAI_API_KEY     OpenAI API key (optional), model OPENAI_MODEL (default gpt-4.1-mini)
 // Capped at 120 requests an hour.
 const MUSE_MODES = {
   content: 'You write social media and marketplace content for F.A Vision Enterprise: captions, ad copy, hashtags, WhatsApp broadcasts, TikTok/Reel scripts and posting plans. Write ready-to-post text in a warm Ghanaian business voice. Always include price, WhatsApp number and the website link when a product is given. Say "we sell", never "we make".',
@@ -1904,12 +1905,14 @@ function aiStatus_(data) {
   const props = authProps_();
   const gemini = !!props.getProperty('GEMINI_API_KEY');
   const claude = !!props.getProperty('ANTHROPIC_API_KEY');
+  const openai = !!props.getProperty('OPENAI_API_KEY');
   return json_({
     ok: true,
-    primary: gemini ? 'gemini' : claude ? 'claude' : '',
+    primary: gemini ? 'gemini' : claude ? 'claude' : openai ? 'openai' : '',
     providers: {
       gemini: { configured: gemini, model: gemini ? props.getProperty('GEMINI_MODEL') || 'gemini-2.5-flash' : '' },
       claude: { configured: claude, model: claude ? props.getProperty('CLAUDE_MODEL') || 'claude-haiku-4-5-20251001' : '' },
+      openai: { configured: openai, model: openai ? props.getProperty('OPENAI_MODEL') || 'gpt-4.1-mini' : '' },
       pexels: { configured: !!props.getProperty('PEXELS_API_KEY') },
     },
     museRequestsPerHour: 120,
@@ -1945,12 +1948,21 @@ function museAsk_(data) {
   const props = authProps_();
   const gem = props.getProperty('GEMINI_API_KEY');
   const claude = props.getProperty('ANTHROPIC_API_KEY');
-  if (!gem && !claude) return json_({ ok: false, error: 'no_ai_key' });
+  const openai = props.getProperty('OPENAI_API_KEY');
+  const available = { gemini: !!gem, claude: !!claude, openai: !!openai };
+  const requestedProvider = String(data.provider || '').toLowerCase();
+  const selectedProvider = requestedProvider || (gem ? 'gemini' : claude ? 'claude' : openai ? 'openai' : '');
+  if (requestedProvider && !Object.prototype.hasOwnProperty.call(available, requestedProvider)) {
+    return json_({ ok: false, error: 'unsupported_provider' });
+  }
+  if (selectedProvider && !available[selectedProvider]) return json_({ ok: false, error: 'provider_unavailable' });
+  if (!selectedProvider) return json_({ ok: false, error: 'no_ai_key' });
   if (!claimMuseRequest_()) return json_({ ok: false, error: 'busy' });
   try {
     let text = '', usedModel = '', provider = '', usage = null;
     const t0 = Date.now();
-    if (gem) {
+    provider = selectedProvider;
+    if (provider === 'gemini') {
       const model = props.getProperty('GEMINI_MODEL') || 'gemini-2.5-flash';
       const res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
         method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': gem },
@@ -1966,7 +1978,7 @@ function museAsk_(data) {
       const u = out.usageMetadata || {};
       provider = 'gemini'; usedModel = out.modelVersion || model;
       usage = { input: u.promptTokenCount || 0, output: u.candidatesTokenCount || 0, thinking: u.thoughtsTokenCount || 0, total: u.totalTokenCount || 0 };
-    } else if (claude) {
+    } else if (provider === 'claude') {
       const model = props.getProperty('CLAUDE_MODEL') || 'claude-haiku-4-5-20251001';
       const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
         method: 'post', contentType: 'application/json', muteHttpExceptions: true,
@@ -1982,8 +1994,23 @@ function museAsk_(data) {
       const u = out.usage || {};
       provider = 'claude'; usedModel = out.model || model;
       usage = { input: u.input_tokens || 0, output: u.output_tokens || 0, thinking: 0, total: (u.input_tokens || 0) + (u.output_tokens || 0) };
-    } else {
-      return json_({ ok: false, error: 'no_ai_key' });
+    } else if (provider === 'openai') {
+      const model = props.getProperty('OPENAI_MODEL') || 'gpt-4.1-mini';
+      const res = UrlFetchApp.fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { Authorization: 'Bearer ' + openai },
+        payload: JSON.stringify({
+          model, max_completion_tokens: 4096, temperature: mode === 'code' ? 0.3 : 0.8,
+          messages: [{ role: 'system', content: system }, ...msgs.map((m) => ({ role: m.role, content: m.text }))],
+        }),
+      });
+      const out = JSON.parse(res.getContentText() || '{}');
+      if (res.getResponseCode() >= 300) return json_({ ok: false, error: 'ai: ' + ((out.error && out.error.message) || res.getResponseCode()) });
+      const content = ((((out.choices || [])[0] || {}).message || {}).content);
+      text = typeof content === 'string' ? content : Array.isArray(content) ? content.map((part) => part.text || '').join('') : '';
+      const u = out.usage || {};
+      usedModel = (out.model || model);
+      usage = { input: u.prompt_tokens || 0, output: u.completion_tokens || 0, thinking: 0, total: u.total_tokens || 0 };
     }
     return json_({ ok: true, text: text || '(no answer)', mode, model: usedModel, provider, usage, ms: Date.now() - t0 });
   } catch (err) {

@@ -15,16 +15,36 @@
   let bgSleepOk = true;
   const sleep = ms => new Promise(done => {
     const end = Date.now() + ms;
+    let finished = false;
+    const complete = () => { if (!finished) { finished = true; done(); } };
+    const remaining = () => Math.max(0, end - Date.now());
     const tick = () => {
-      const left = end - Date.now();
-      if (left <= 0) return done();
-      if (!bgSleepOk) return setTimeout(done, left);
+      const left = remaining();
+      if (left <= 0) return complete();
+      if (!bgSleepOk) return setTimeout(complete, left);
+      let answered = false;
+      const fallback = setTimeout(() => {
+        if (answered || finished) return;
+        answered = true;
+        bgSleepOk = false;
+        setTimeout(complete, remaining());
+      }, left + 1500);
       try {
         chrome.runtime.sendMessage({ type: "sleep", ms: Math.min(left, 20000) }, r => {
+          if (answered || finished) return;
+          answered = true;
+          clearTimeout(fallback);
           if (chrome.runtime.lastError || !r || !r.slept) bgSleepOk = false;
-          tick();
+          if (bgSleepOk) tick();
+          else setTimeout(complete, remaining());
         });
-      } catch (e) { bgSleepOk = false; tick(); }
+      } catch (e) {
+        if (answered || finished) return;
+        answered = true;
+        clearTimeout(fallback);
+        bgSleepOk = false;
+        setTimeout(complete, remaining());
+      }
     };
     tick();
   });
@@ -173,10 +193,26 @@
   const BLANK = "blank description — not posted";
   const NOSTAMP = "no brand stamp — not posted";   // rule P1: every picture shows the posting brand's name + logo (admin/brandstamp.js sets it.stamp)
   const visible = el => !!el && el.getClientRects().length > 0;
-  const matches = (el, re) => re.test((el.getAttribute("aria-label") || "").trim()) || re.test((el.innerText || "").trim());
+  const matches = (el, re) => [
+    el.getAttribute("aria-label"), el.getAttribute("aria-placeholder"),
+    el.getAttribute("data-placeholder"), el.getAttribute("title"), el.innerText
+  ].some(value => re.test((value || "").trim()));
   function findBtn(re, root) {
     return [...(root || document).querySelectorAll('[role=button],button,[role=menuitem],[role=link]')]
       .find(b => visible(b) && matches(b, re));
+  }
+  function postEditor() {
+    const editors = [...document.querySelectorAll('[contenteditable=true],textarea')].filter(visible);
+    return editors.find(el => {
+      const label = [
+        el.getAttribute("aria-label"), el.getAttribute("aria-placeholder"),
+        el.getAttribute("data-placeholder"), el.getAttribute("placeholder")
+      ].filter(Boolean).join(" ");
+      if (/comment|reply|search/i.test(label)) return false;
+      if (/write something|what('|’|â€™)s on your mind|create (a )?post|start discussion|write a post|post to|compose/i.test(label)) return true;
+      const dialog = el.closest('[role=dialog]');
+      return !!dialog && !!findBtn(/^post$/i, dialog);
+    });
   }
   // The photo comes through the add-on's background script (Facebook's page blocks downloads from other sites).
   function getImage(url) {
@@ -469,7 +505,15 @@
 
   // ============================================================= post into groups
   if (job.kind === "post" && job.sw) {
-    const r = await doSwitch();
+    let r;
+    try { r = await doSwitch(); }
+    catch (error) {
+      const why = error && error.message ? error.message : String(error || "unknown error");
+      const it = job.q[job.i];
+      if (it) job.res.push({ g: it.g, p: it.p, ok: false, why: `No access to post; profile switching failed: ${why}`, t: new Date().toISOString() });
+      await save();
+      return finish(`Profile switching failed: ${why}. Nothing more was posted.`);
+    }
     if (!r.ok && r.target && job.i >= job.q.length) return finish(`Couldn't switch back to ${r.target}: ${r.why}. Switch back by hand before the next run.`);
     if (!r.ok && r.target) {                       // brand Page not found: skip that brand's post, carry on with the rest
       const it = job.q[job.i];
@@ -519,18 +563,21 @@
     let np = noPost(); if (np && canSwitch()) return startSwitch(np);
     let w = warning(); if (w) return finish(`Facebook showed "${w}". Nothing more was posted.`);
 
-    const opener = await waitFor(() =>
-      findBtn(/^(write something|start discussion|create a public post|what('|’)s on your mind|create post)/i), 15000);
-    if (!opener) {
-      np = noPost();
-      if (np && canSwitch()) return startSwitch(np);
-      const why = findBtn(/^join group$/i) ? "Not a member of this group" : np ? `No access to post: ${np}` : "Couldn't find the post box";
-      record(false, why); box(`${n}: ${why}. Skipping…`, true); return next(false);
+    let editor = postEditor();
+    if (!editor) {
+      const opener = await waitFor(() =>
+        findBtn(/^(write something|write (a )?post|start discussion|create (a )?(public )?post|post to (group|the group)|what('|’)s on your mind)/i), 15000);
+      if (!opener) {
+        np = noPost();
+        if (np && canSwitch()) return startSwitch(np);
+        const why = findBtn(/^join group$/i) ? "Not a member of this group" : np ? `No access to post: ${np}` : "Couldn't find the post box";
+        record(false, why); box(`${n}: ${why}. Skipping…`, true); return next(false);
+      }
+      opener.click();
+      editor = await waitFor(postEditor, 12000);
     }
-    opener.click();
-    const editor = await waitFor(() => [...document.querySelectorAll('[role=dialog] [contenteditable=true][role=textbox]')].find(visible), 12000);
     if (!editor) { record(false, "Post box didn't open"); box(`${n}: post box didn't open. Skipping…`, true); return next(false); }
-    const dialog = editor.closest("[role=dialog]");
+    const dialog = editor.closest("[role=dialog]") || document;
     editor.focus();
     document.execCommand("selectAll", false, null);
     document.execCommand("delete", false, null);
@@ -564,7 +611,7 @@
         }
         if (!(await waitFor(hasPhoto, 10000))) photoNote = "Posted without photo";
       }
-    } catch (e) { photoNote = "Posted without photo"; }
+    } catch (e) { photoNote = `Posted without photo: ${e && e.message ? e.message : "image could not be loaded"}`; }
 
     np = noPost(); if (np && canSwitch()) return startSwitch(np);
     w = warning(); if (w) return finish(`Facebook showed "${w}". Nothing more was posted.`);

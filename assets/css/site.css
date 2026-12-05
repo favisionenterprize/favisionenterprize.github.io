@@ -221,6 +221,29 @@ section { padding: 96px 0; }
 .announce-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .announce:hover .announce-cta { text-decoration-thickness: 2px; }
 
+/* Festive storefront feature */
+.christmas-feature { position: relative; isolation: isolate; overflow: hidden; padding: 56px 0; color: #fff; background:
+  radial-gradient(420px 320px at 8% 12%, rgba(230, 64, 69, .35), transparent 70%),
+  radial-gradient(420px 320px at 96% 90%, rgba(245, 194, 79, .2), transparent 70%),
+  linear-gradient(120deg, #123f32, #125b3d 58%, #174734); }
+.christmas-feature[hidden] { display: none; }
+.christmas-feature-inner { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.christmas-feature-copy { max-width: 620px; }
+.christmas-kicker { display: inline-flex; align-items: center; gap: 9px; color: #ffe19a; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.christmas-kicker span { color: #ffcd55; font-size: 19px; }
+.christmas-feature h2 { margin: 18px 0 16px; color: #fff; font-size: clamp(36px, 5vw, 60px); }
+.christmas-feature h2 em { color: #ffdc82; font-style: normal; }
+.christmas-lead { max-width: 560px; color: rgba(255,255,255,.86); font-size: 17px; line-height: 1.65; }
+.christmas-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.christmas-feature .btn-gold { background: #ffd46c; color: #173c2e; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+.christmas-feature .btn-gold:hover { background: #ffe39a; }
+.christmas-feature .btn-ghost { border-color: rgba(255,255,255,.58); background: transparent; color: #fff; }
+.christmas-feature .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); color: #fff; }
+.christmas-note { margin-top: 20px; color: #ffe8b0; font-size: 14px; }
+.christmas-feature-art { display: block; width: min(100%, 390px); justify-self: center; padding: 8px; border: 2px solid #f5c24f; border-radius: 26px; background: linear-gradient(135deg, #e33f4a, #f8d77e 52%, #e33f4a); box-shadow: 0 24px 60px rgba(0,0,0,.28); transform: rotate(2deg); transition: transform .3s ease, box-shadow .3s ease; }
+.christmas-feature-art:hover, .christmas-feature-art:focus-visible { transform: rotate(0) translateY(-4px); box-shadow: 0 30px 70px rgba(0,0,0,.34); }
+.christmas-feature-art img { width: 100%; height: auto; border-radius: 18px; }
+
 /* Student desk promo */
 .promo { background: linear-gradient(180deg, #fff9f0, #fff); overflow: hidden; }
 .promo-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
@@ -455,6 +478,9 @@ section { padding: 96px 0; }
 }
 @media (max-width: 760px) {
   section { padding: 64px 0; }
+  .christmas-feature-inner { grid-template-columns: 1fr; gap: 32px; }
+  .christmas-feature-art { grid-row: 1; width: min(78%, 330px); }
+  .christmas-actions .btn { flex: 1 1 100%; }
   .nav-links { position: fixed; inset: 68px 0 auto 0; flex-direction: column; gap: 0; background: #fff; padding: 8px 20px 20px; transform: translateY(-120%); transition: transform .3s; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
   .nav-links { visibility: hidden; }
   .nav-links.open { transform: translateY(0); visibility: visible; }

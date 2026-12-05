@@ -20,6 +20,12 @@
   const esc = C.escapeHtml;
   const FILE = "data/instagram-autopilot.json";
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const CHRISTMAS = {
+    from: "2026-12-01", to: "2026-12-31", id: "christmas-2026",
+    img: "assets/images/ads/christmas/ai-studio.jpg",
+    subject: "Merry Christmas from F.A Vision Enterprise! Wishing you joy, comfort and a bright New Year."
+  };
+  const christmasActive = () => today() >= CHRISTMAS.from && today() <= CHRISTMAS.to;
   const EMPTY = {
     settings: {
       on: true, account: "favisionent", daily_posts: 3, pause_min_s: 120, pause_max_s: 300, spotlight_day: 1,
@@ -70,7 +76,8 @@
   }
   const SEASONAL = [
     { id: "customer-service-week-2026", from: "2026-10-05", to: "2026-10-11", img: "assets/images/ads/customer-service-week-2026.jpg",
-      subject: "Happy Customer Service Week! 🎉 To every customer who trusted us this year: thank you. We'll keep going the extra mile for you." }
+      subject: "Happy Customer Service Week! 🎉 To every customer who trusted us this year: thank you. We'll keep going the extra mile for you." },
+    CHRISTMAS
   ];
   function pool() {
     const pr = A.business().promos || {};
@@ -95,12 +102,27 @@
     const day = new Date().toLocaleDateString("en-CA");
     for (const s of SEASONAL) if (day >= s.from && day <= s.to) items.push({ k: "season:" + s.id, img: s.img, p: null, seasonal: true, subject: s.subject, kind: "Seasonal" });
     items.push({ k: "ad:ai-studio", img: "assets/images/ads/ai-studio.jpg", p: null, studio: true, kind: "Ad" });
+    if (christmasActive()) {
+      const christmasItems = items.filter(it => it.img.startsWith("assets/images/ads/") &&
+        !it.img.startsWith("assets/images/ads/christmas/") && !it.studio).map(it => ({
+        ...it,
+        k: "christmas:" + it.k,
+        img: "assets/images/ads/christmas/" + it.img.slice("assets/images/ads/".length),
+        christmas: true,
+        kind: "Christmas " + it.kind
+      }));
+      items.push(...christmasItems);
+    }
     for (const p of A.products().filter(ok).sort((a, b) => a.id.localeCompare(b.id))) {
       items.push({ k: "card:" + p.id, img: `assets/images/share/${p.id.toLowerCase()}.jpg`, p, kind: "Deal card" });
     }
     return items;
   }
-  const label = it => it.seasonal ? "Happy Customer Service Week" : it.studio ? "AI Studio: design your room free" : it.box ? `What's in the box: ${String(it.p.name).split(" — ")[0]}` : it.ad ? `${it.ad.headline} ${it.ad.accent} (${String(it.p.name).split(" — ")[0]})` : String(it.p.name).split(" — ")[0];
+  const label = it => {
+    if (it.seasonal) return String(it.subject || "Seasonal post").split(/[!.]/)[0];
+    const name = it.studio ? "AI Studio: design your room free" : it.box ? `What's in the box: ${String(it.p.name).split(" — ")[0]}` : it.ad ? `${it.ad.headline} ${it.ad.accent} (${String(it.p.name).split(" — ")[0]})` : String(it.p.name).split(" — ")[0];
+    return it.christmas ? `${name} · Christmas edition` : name;
+  };
 
   const ORDER = (items, keyOf, lastOf) => window.FAV_CAPTIONS && window.FAV_CAPTIONS.dailyOrder ? window.FAV_CAPTIONS.dailyOrder(items, keyOf, lastOf, 7) : items.slice().sort((a, b) => (lastOf(a) || "").localeCompare(lastOf(b) || ""));
   function plan() {
@@ -113,11 +135,12 @@
     // random order each day among photos not posted in the last week; recent ones wait at the back
     let sorted = ORDER(items, i => i.k, i => last[i.k]);
     if (window.FAV_BOOST) sorted = window.FAV_BOOST.prefer(sorted, i => i.p && i.p.id, i => last[i.k]);   // Boost: products of the top posts first
+    if (christmasActive()) sorted = sorted.filter(i => i.christmas).concat(sorted.filter(i => !i.christmas));
     const queue = [];
     // Weekly spotlight: the headline promo goes first on the spotlight day
     const isSpot = new Date().getDay() === Number(S.settings.spotlight_day);
     const promo = activePromo();
-    const spotItem = promo && items.find(i => i.k === "ad:" + promo.ad);
+    const spotItem = promo && (items.find(i => i.k === "christmas:ad:" + promo.ad) || items.find(i => i.k === "ad:" + promo.ad));
     const spotDone = S.posts.some(x => x.d === d && x.ok && x.spot);
     if (room && isSpot && spotItem && !spotDone) { queue.push({ ...spotItem, spot: true }); if (spotItem.p) usedProducts.add(spotItem.p.id); }
     // Variety: different product types first (dining, office, school…), then anything left.

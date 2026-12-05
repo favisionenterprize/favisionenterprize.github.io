@@ -333,7 +333,15 @@
   // ============================================================= X
   if (job.kind === "x") {
     if (/\/(i\/flow\/)?login|\/i\/flow\/signup/.test(location.pathname)) return finish("X isn't logged in. Log in as @" + (job.account || "FaVisionEnt") + " in this browser, then run again.");
-    const ed = await waitFor(() => [...document.querySelectorAll('[data-testid=tweetTextarea_0][contenteditable=true],[data-testid=tweetTextarea_0] [contenteditable=true]')].find(visible), 25000);
+    const ed = await waitFor(() => {
+      const editors = [...document.querySelectorAll('[contenteditable=true]')].filter(visible);
+      const label = el => [el.getAttribute("aria-label"), el.getAttribute("aria-placeholder"), el.getAttribute("data-placeholder")].filter(Boolean).join(" ");
+      const usable = editors.filter(el => !/reply|comment|search/i.test(label(el)));
+      return usable.find(el => el.getAttribute("data-testid") === "tweetTextarea_0" || el.closest('[data-testid=tweetTextarea_0]'))
+        || usable.find(el => el.getAttribute("role") === "textbox")
+        || usable.find(el => /post|tweet/i.test(label(el)))
+        || usable.find(el => el.closest('[role=dialog]'));
+    }, 25000);
     if (!ed) { await record(it, false, "Couldn't find X's post box"); box(`${n}: post box didn't open. Skipping…`, true); return next(false); }
     const dialog = ed.closest("[role=dialog]") || document;
     box(`${n}: typing the caption…`);
@@ -354,7 +362,7 @@
       input.files = dt.files;
       input.dispatchEvent(new Event("change", { bubbles: true }));
       if (!(await waitFor(() => dialog.querySelector("[data-testid=attachments] img"), 20000))) photoNote = "Posted without photo";
-    } catch (e) { photoNote = "Posted without photo"; }
+    } catch (e) { photoNote = `Posted without photo: ${e && e.message ? e.message : "image could not be loaded"}`; }
     w = warning(); if (w) return finish(`X showed "${w}". Nothing more was posted.`);
     const post = await waitFor(() => { const b = dialog.querySelector("[data-testid=tweetButton]") || document.querySelector("[data-testid=tweetButton],[data-testid=tweetButtonInline]"); return b && b.getAttribute("aria-disabled") !== "true" && !b.disabled ? b : null; }, 30000);
     if (!post) { await record(it, false, "Post button stayed off"); return next(false); }
@@ -400,7 +408,7 @@
     const dt = new DataTransfer(); dt.items.add(await fileFor(it.img));
     input.files = dt.files;
     input.dispatchEvent(new Event("change", { bubbles: true }));
-  } catch (e) { await record(it, false, "Couldn't load the photo"); return next(false); }
+  } catch (e) { await record(it, false, `Couldn't load the photo: ${e && e.message ? e.message : "image could not be loaded"}`); return next(false); }
   const ed = await waitFor(() => [...document.querySelectorAll("[data-e2e=caption_container] [contenteditable=true],.public-DraftEditor-content")].find(visible), 45000);
   if (!ed) { await record(it, false, "TikTok didn't open the post details"); return next(false); }
   await sleep(1500);

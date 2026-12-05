@@ -21,6 +21,20 @@
   const short = p => String(p.name).split(" — ")[0];
   const a_ = name => (/s$/i.test(name) ? "" : /^[aeiou]/i.test(name) ? "an " : "a ");
   const inBio = net => net === "ig" || net === "tiktok";
+  const isChristmasSeason = () => new Date().getMonth() === 11;
+  const CHRISTMAS_WISH = "Merry Christmas from F.A Vision Enterprise! Wishing you joy, comfort and a bright New Year. 🎄✨";
+  function seasonalCaption(text, net, identity) {
+    text = String(text == null ? "" : text).trim();
+    if (!isChristmasSeason() || /merry christmas/i.test(text)) return text;
+    const name = identity && identity.name || "F.A Vision Enterprise";
+    const wish = name === "F.A Vision Enterprise" ? CHRISTMAS_WISH
+      : `Merry Christmas from ${name}! Wishing you joy, comfort and a bright New Year. 🎄✨`;
+    if (net === "x") return ensure(`${wish} ${text}`, null, { net, tags: false });
+    const lines = text.split("\n");
+    const tagsAt = lines.findIndex(line => /^\s*#/.test(line));
+    lines.splice(tagsAt < 0 ? lines.length : tagsAt, 0, "", wish);
+    return lines.join("\n").trim();
+  }
 
   // o.brand (Profile relay, admin/relay.js): the brand the post goes out as, from data/brands.json. A brand that
   // isn't F.A Vision gets its own name and contacts and no F.A Vision links (they'd put F.A Vision's name on it).
@@ -366,7 +380,11 @@
     for (let i = 0; i < 6; i++) {
       // classy: its own comment-to-buy ask replaces the "where are you seeing this from" line
       t = o.style === "classy" && p && !o.studio && !o.box ? tidy(classy(p, o), o.net || "tiktok") : tidy(withAsk(o.studio ? studio(o) : p && o.box && (p.in_the_box || []).length ? box(p, o) : p ? product(p, o) : general(o), o.net, o.brand), o.net);
-      if (!o._raw) t = ensure(t, p, { net: o.net, subject: o.subject, studio: o.studio, tags: o.gateTags, brand: o.brand });   // quality gate (below)
+      if (!o._raw) {
+        const options = { net: o.net, subject: o.subject, studio: o.studio, tags: o.gateTags, brand: o.brand };
+        t = ensure(t, p, options);
+        if (isChristmasSeason()) t = ensure(seasonalCaption(t, o.net, (o.brand && !o.brand.default) ? o.brand : p && p.seller), p, options);
+      }
       if (!recent.includes(t)) break;
     }
     recent.push(t); if (recent.length > 300) recent.shift();
@@ -435,5 +453,5 @@
     const name = short(p), price = money(p.price_ghs);
     return pick([`${name} – ${price} in Ghana`, `${name} for ${price} 🔥`, `Look at this ${name.toLowerCase()} 😍`, `${name} | Furniture in Accra`, `${name}: worth ${price}?`, `${name} at F.A Vision, Odorkor`]).slice(0, 100 - sh.length) + sh;
   }
-  window.FAV_CAPTIONS = { write, ensure, check, meaningful, hasTags, title, cta, tags, comment, loadTrends, trends: () => TR, trending, audienceTags, AUDIENCE, dayRank, dailyOrder };
+  window.FAV_CAPTIONS = { write, ensure, check, meaningful, hasTags, title, cta, tags, comment, loadTrends, trends: () => TR, trending, audienceTags, AUDIENCE, dayRank, dailyOrder, isChristmasSeason, seasonalCaption };
 })();

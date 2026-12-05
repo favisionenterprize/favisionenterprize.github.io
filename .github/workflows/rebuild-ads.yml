@@ -16,6 +16,8 @@ on:
       - "scripts/make_box_ads.py"
       - "scripts/make_share_cards.py"
       - "scripts/make_brand_stamps.py"
+      - "scripts/make_christmas_ads.py"
+      - "scripts/test_christmas_ads.py"
       - "data/brands.json"
       - "scripts/seo_build.py"
       - "scripts/generate_listings.py"
@@ -52,6 +54,8 @@ jobs:
           python3 scripts/make_box_ads.py   # "What's in the Box?" ads (assets/images/ads/box/)
           python3 scripts/make_share_cards.py
           python3 scripts/make_brand_stamps.py   # brand name + logo on every post picture (rule P1, assets/images/stamped/)
+          python3 scripts/make_christmas_ads.py
+          python3 scripts/test_christmas_ads.py
           python3 scripts/seo_build.py   # Product schema + approved SEO fixes back into p/*.html
           python3 scripts/convert_webp.py     # lighter .webp copies of product photos
           python3 scripts/generate_listings.py

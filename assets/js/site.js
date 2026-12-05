@@ -216,6 +216,7 @@
     return s.from <= s.to ? (t >= s.from && t <= s.to) : (t >= s.from || t <= s.to);
   };
   const active = (promoCfg.schedule || []).find(inWindow);
+  const festiveActive = !!(active && active.id === "festive");
   if (active) {
     const bar = $("#announce"), text = $("#announce-text");
     if (bar && text && active.bar) {
@@ -232,10 +233,12 @@
   // Dated ads show only inside their own window; every other product ad is always on.
   const dated = new Set((promoCfg.schedule || []).filter(s => s.from.length === 10).map(s => s.ad));
   const seasonal = active ? [active.ad, ...(active.also || [])] : [];
+  const christmasFeature = $("#christmas-feature");
+  if (christmasFeature) christmasFeature.hidden = !festiveActive;
   let deckIds = [...new Set([...seasonal, ...(promoCfg.ads || []).map(a => a.id)])]
     .filter(id => adById[id] && (!dated.has(id) || (active && active.ad === id)));
   if (deckIds.some(id => dated.has(id))) deckIds = deckIds.filter(id => id !== "fav-014");  // one desk ad at a time
-  const adImg = a => `assets/images/ads/${a.id}.jpg`;
+  const adImg = a => `assets/images/ads/${festiveActive ? "christmas/" : ""}${a.id}.jpg`;
   const track = $("#deals-track");
   if (track && deckIds.length) {
     const pById = Object.fromEntries(products.map(p => [p.id, p]));
@@ -256,7 +259,7 @@
     // The AI Studio Room Designer ad (scripts/make_studio_ad.py) leads the row.
     track.insertAdjacentHTML("afterbegin", `<article class="deal hot">
         <a class="deal-img" href="studio/#designer" aria-label="Design your room free in F.A Vision AI Studio">
-          <img src="assets/images/ads/ai-studio.jpg" alt="See your room before you buy it: design your room free with F.A Vision AI Studio" loading="lazy" width="1080" height="1350">
+          <img src="${esc(adImg({ id: "ai-studio" }))}" alt="See your room before you buy it: design your room free with F.A Vision AI Studio" loading="lazy" width="1080" height="1350">
           <span class="deal-flag">New · Free</span>
         </a>
         <div class="deal-actions">
@@ -428,7 +431,7 @@
   });
 
   // ---------- "What's in the box" (data: in_the_box; ad image: scripts/make_box_ads.py) ----------
-  const boxImg = p => `assets/images/ads/box/box-${String(p.id).toLowerCase()}.jpg`;
+  const boxImg = p => `assets/images/ads/${festiveActive ? "christmas/" : ""}box/box-${String(p.id).toLowerCase()}.jpg`;
   const hasSize = s => /\d/.test(s || "") && /cm|mm|\bm\b|in\b|×/.test(s || "");
   function boxHtml(p) {
     const items = (p.in_the_box || []).filter(x => x && x.item);

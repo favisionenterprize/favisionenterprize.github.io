@@ -121,6 +121,7 @@ Muse signs in with the same email and password as /admin/ and asks the backend (
 
 - `GEMINI_API_KEY`: free key from https://aistudio.google.com/apikey (recommended). Optional `GEMINI_MODEL`, default `gemini-2.5-flash`.
 - or `ANTHROPIC_API_KEY`: Claude key from https://console.anthropic.com. Optional `CLAUDE_MODEL`, default `claude-haiku-4-5-20251001`.
+- or `OPENAI_API_KEY`: OpenAI API key from https://platform.openai.com/api-keys. Optional `OPENAI_MODEL`, default `gpt-4.1-mini`. OpenAI API usage is billed separately from ChatGPT Free/Plus subscriptions; the admin's AI Agent & Skills chat and the browser add-on's agent panel let you choose ChatGPT when this key is configured.
 
 Without a key, Muse's Create tab still works using built-in templates. Usage is capped at 120 AI requests an hour.
 

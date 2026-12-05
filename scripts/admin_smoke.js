@@ -203,12 +203,15 @@ async function autopilot(browser, day) {
   const adPool = await page.evaluate(() => {
     const product = window.FAV_ADMIN.products().find(p => p.id === "FAV-014");
     const facebookImages = window.FAV_FBAUTO._test.postImages(product);
-    const socialImages = window.FAV_IGAUTO.pool().map(item => item.img);
+    const socialPool = window.FAV_IGAUTO.pool();
+    const socialImages = socialPool.map(item => item.img);
     const allAds = window.FAV_ADMIN.business().promos.ads.filter(a => a.product === product.id);
     const ads = allAds.filter(a => !/-arrived$/.test(a.id));
     const expected = ads.flatMap(a => [`assets/images/ads/${a.id}.jpg`, `assets/images/ads/models/tile-${a.id}.jpg`, `assets/images/ads/models/presence-${a.id}.jpg`]);
+    const christmasExpected = expected.map(image => "assets/images/ads/christmas/" + image.slice("assets/images/ads/".length));
     return {
       expected,
+      christmasExpected,
       imageFit: product.image_fit,
       validAdPhotoCrop: Array.isArray(product.ad_photo_crop) && product.ad_photo_crop.length === 4 &&
         product.ad_photo_crop.every(Number.isFinite) &&
@@ -218,13 +221,24 @@ async function autopilot(browser, day) {
       adsMissingContainFit: allAds.filter(a => a.fit !== "contain").map(a => a.id),
       missingFacebook: expected.filter(image => !facebookImages.includes(image)),
       missingSocial: expected.filter(image => !socialImages.includes(image)),
+      missingChristmasFacebook: christmasExpected.filter(image => !facebookImages.includes(image)),
+      missingChristmasSocial: christmasExpected.filter(image => !socialImages.includes(image)),
+      groupImage: window.FAV_FBAUTO._test.postImg(product),
+      christmasCaption: window.FAV_CAPTIONS.write(product, { net: "ig", ad: ads[0] }),
+      christmasPagePostAvailable: socialPool.some(item => item.k === "season:christmas-2026"),
       includesArrived: facebookImages.some(image => /fav-014-arrived/.test(image))
     };
   });
   const missingAdFiles = adPool.expected.filter(image => !fs.existsSync(path.join(ROOT, image)));
+  const missingChristmasFiles = adPool.christmasExpected.filter(image => !fs.existsSync(path.join(ROOT, image)));
   if (adPool.imageFit !== "contain" || !adPool.validAdPhotoCrop || !adPool.hasTertiaryAudience || adPool.adsMissingContainFit.length || adPool.missingFacebook.length || adPool.missingSocial.length || adPool.includesArrived || missingAdFiles.length)
     problems.push("The desk must show fully and target tertiary students across all ad pools, and every asset must exist: " + JSON.stringify({ ...adPool, missingAdFiles }));
-  const campaignBank = await page.evaluate(async () => {
+  const christmasActive = day >= "2026-12-01" && day <= "2026-12-31";
+  if (christmasActive && (adPool.missingChristmasFacebook.length || adPool.missingChristmasSocial.length || missingChristmasFiles.length))
+    problems.push("Christmas desk designs are missing from the live Facebook/social pools or asset folder: " + JSON.stringify({ ...adPool, missingChristmasFiles }));
+  if (christmasActive && (!/assets\/images\/ads\/christmas\//.test(adPool.groupImage) || !/merry christmas/i.test(adPool.christmasCaption) || !adPool.christmasPagePostAvailable))
+    problems.push("Christmas group, caption or Facebook Page workflow is not active: " + JSON.stringify({ groupImage: adPool.groupImage, christmasCaption: adPool.christmasCaption, christmasPagePostAvailable: adPool.christmasPagePostAvailable }));
+  const campaignBank = await page.evaluate(async ({ christmasActive }) => {
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     window.FAV_FBAUTO._test.setTab("social");
     const button = document.querySelector("#fa-body [data-campaign-load]");
@@ -240,14 +254,17 @@ async function autopilot(browser, day) {
     return {
       count: document.querySelectorAll("#fa-body [data-campaign-draft]").length,
       firstId: id,
+      caption: first.querySelector("textarea").value,
       approved: !!updated && /Approved for manual posting/.test(updated.innerText),
       stateSaved: window.__files["data/campaign-draft-status.json"] &&
         window.__files["data/campaign-draft-status.json"].states[id].status === "approved",
       manualOnly: /nothing is scheduled or published/i.test(document.querySelector("#campaign-draft-bank").innerText)
     };
-  });
+  }, { christmasActive });
   if (campaignBank.error || campaignBank.count !== 10 || !campaignBank.firstId || !campaignBank.approved || !campaignBank.stateSaved || !campaignBank.manualOnly)
     problems.push("Campaign draft bank failed to load or save review-only state: " + JSON.stringify(campaignBank));
+  if (christmasActive !== /merry christmas/i.test(campaignBank.caption || ""))
+    problems.push("Campaign draft captions did not match the active Christmas season: " + (campaignBank.caption || "").slice(0, 160));
   // ⚡ Prime: every lane starts at once, jobs use the 8–12 s floor (no optional waits), each lane chains to the end, the
   // admin lane finishes in seconds, and the parallel plan's non-posting work fits well inside 6 minutes.
   if (day === today) {
@@ -691,6 +708,10 @@ async function agentWorkbench(browser) {
     window.FAV_ADMIN = {
       backendSigned: async payload => {
         window.__agentRequests.push(payload);
+        if (payload.action === "ai_status") return { ok: true, primary: "openai", providers: {
+          openai: { configured: true, model: "gpt-test-model" },
+          gemini: { configured: false }, claude: { configured: false }
+        } };
         return { ok: true, text: "<img src=x onerror=alert(1)> draft only" };
       }
     };
@@ -698,7 +719,9 @@ async function agentWorkbench(browser) {
   await page.addScriptTag({ content: fs.readFileSync(ROOT + "admin/agent.js", "utf8") });
   await page.evaluate(() => document.querySelector("[data-agent]").click());
   await page.waitForFunction(() => document.querySelectorAll("#agent-skills [data-agent-skill]").length === 3);
-  if (await page.evaluate(() => window.__agentRequests.length)) problems.push("Opening the workbench unexpectedly called AI");
+  await page.waitForFunction(() => document.querySelector("#agent-model").value === "openai");
+  if (await page.evaluate(() => window.__agentRequests.some(request => request.action === "muse"))) problems.push("Opening the workbench unexpectedly called AI");
+  if (await page.locator("#agent-model").inputValue() !== "openai") problems.push("The configured ChatGPT model was not selected in the workbench");
   await page.click('[data-agent-skill="customer-reply"]');
   await page.fill("#agent-prompt", "Draft a short, polite answer.");
   await page.click("#agent-run");
@@ -710,7 +733,8 @@ async function agentWorkbench(browser) {
     disclosure: document.querySelector("#screen-agent .note").textContent,
     links: [...document.querySelectorAll("#screen-agent a")].map(link => link.href)
   }));
-  if (result.requests.length !== 1 || result.requests[0].action !== "muse" || result.requests[0].mode !== "assistant") problems.push("The workbench did not use the mocked FA Vision AI assistant");
+  const museRequest = result.requests.find(request => request.action === "muse");
+  if (!museRequest || museRequest.mode !== "assistant" || museRequest.provider !== "openai") problems.push("The workbench did not send the selected ChatGPT model to the FA Vision AI assistant");
   if (result.injected || !result.output.includes("<img")) problems.push("AI output was not rendered as safe text");
   if (!/does not run a local model/.test(result.disclosure)) problems.push("The workbench does not disclose that it is not a local model");
   if (!result.links.some(link => link.includes("github.com/open-jarvis/OpenJarvis"))) problems.push("The official OpenJarvis project link is missing");

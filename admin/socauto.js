@@ -87,7 +87,10 @@
     const count = campaignPlan ? campaignPlan.drafts.length : 1000;
     const totals = campaignPlan ? campaignPlan.format_counts : { image: 500, short_video: 500 };
     const header = `<header><h2>1,000 campaign drafts</h2><span class="fa-big">${count}</span></header>`;
-    const note = `<p class="muted">Review-only copy and 12-second video briefs. These are not 1,000 rendered media assets; nothing is scheduled or published. Copy a caption, open the product photo, and mark the draft's review state. Review-state changes save through the Apps Script-backed GitHub connection.</p>`;
+    const holidayNote = window.FAV_CAPTIONS && window.FAV_CAPTIONS.isChristmasSeason && window.FAV_CAPTIONS.isChristmasSeason()
+      ? " Christmas wishes are added to copied captions, and Christmas-edition creatives are available in the posting queue."
+      : "";
+    const note = `<p class="muted">Review-only copy and 12-second video briefs. These are not 1,000 rendered media assets; nothing is scheduled or published.${holidayNote} Copy a caption, open the product photo, and mark the draft's review state. Review-state changes save through the Apps Script-backed GitHub connection.</p>`;
     if (!campaignPlan) {
       return `<section class="fa-card" id="campaign-draft-bank">${header}${note}
         ${campaignError ? `<p class="error">${esc(campaignError)}</p>` : ""}
@@ -113,7 +116,7 @@
       return `<article class="cd-draft" data-campaign-draft="${esc(d.id)}">
         <header><div><b>${esc(d.id)} · ${esc(d.product_name)}</b><small class="muted">${esc(d.platform)} · ${esc(d.format)} · ${esc(d.angle)}</small></div><span class="cd-status">${esc(statusLabel[state])}</span></header>
         <p class="cd-hook">${esc(d.hook)}</p><p class="muted">${esc(d.proof_point)}</p>
-        <textarea rows="4" readonly aria-label="Caption for ${esc(d.id)}">${esc(d.caption)}</textarea>
+        <textarea rows="4" readonly aria-label="Caption for ${esc(d.id)}">${esc(campaignCaption(d))}</textarea>
         ${scenes}
         <div class="fa-actions"><button class="btn btn-ghost btn-sm" type="button" data-campaign-copy="${esc(d.id)}">Copy caption</button>
           <a class="btn btn-ghost btn-sm" href="../${esc(d.source_image)}" target="_blank" rel="noopener">Open source photo</a>
@@ -140,6 +143,11 @@
         <span class="muted fa-small">Page ${campaignPage + 1} of ${pages}</span>
         <button class="btn btn-ghost btn-sm" type="button" data-campaign-page="1" ${campaignPage + 1 >= pages ? "disabled" : ""}>Next</button></div>
     </section>`;
+  }
+  function campaignCaption(draft) {
+    const captions = window.FAV_CAPTIONS;
+    if (!captions || !captions.seasonalCaption) return draft.caption;
+    return captions.seasonalCaption(draft.caption, draft.platform === "tiktok" ? "tiktok" : "fb");
   }
 
   function caption(net, it, v, full) {
@@ -194,7 +202,7 @@
     ];
     return opts[v % opts.length].replace(/\n{2,}/g, "\n").trim();
   }
-  const titleOf = it => it.seasonal ? String(it.subject || "").split(/[!.]/)[0].slice(0, 90) : window.FAV_CAPTIONS ? window.FAV_CAPTIONS.title(it.studio ? null : it.p, { net: "tiktok" }).slice(0, 90) : it.studio ? "Design your room free" : `${shortName(it.p)} · ${C.formatPrice(it.p.price_ghs)}`;
+  const titleOf = it => it.seasonal ? String(it.subject || "").split(/[!.]/)[0].slice(0, 90) : it.christmas ? `Merry Christmas · ${it.studio ? "F.A Vision AI Studio" : shortName(it.p)}`.slice(0, 90) : window.FAV_CAPTIONS ? window.FAV_CAPTIONS.title(it.studio ? null : it.p, { net: "tiktok" }).slice(0, 90) : it.studio ? "Design your room free" : `${shortName(it.p)} · ${C.formatPrice(it.p.price_ghs)}`;
 
   // ------------------------------------------------------------------ what to post
   const ORDER = (items, keyOf, lastOf) => window.FAV_CAPTIONS && window.FAV_CAPTIONS.dailyOrder ? window.FAV_CAPTIONS.dailyOrder(items, keyOf, lastOf, 7) : items.slice().sort((a, b) => (lastOf(a) || "").localeCompare(lastOf(b) || ""));
@@ -209,6 +217,7 @@
     // random order each day among photos not posted on this network in the last week
     let ordered = ORDER(pool(), i => net + ":" + i.k, i => last[i.k]);
     if (window.FAV_BOOST) ordered = window.FAV_BOOST.prefer(ordered, i => i.p && i.p.id, i => last[i.k]);   // Boost: products of the top posts first
+    if (ordered.some(i => i.christmas)) ordered = ordered.filter(i => i.christmas).concat(ordered.filter(i => !i.christmas));
     for (const it of ordered) {
       if (queue.length >= room) break;
       if (it.p && used.has(it.p.id)) continue;   // one photo per product a day
@@ -362,13 +371,13 @@
       let copied = false, copyError = null;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(draft.caption);
+          await navigator.clipboard.writeText(campaignCaption(draft));
           copied = true;
         }
       } catch (err) { copyError = err; }
       if (!copied) {
         const area = document.createElement("textarea");
-        area.value = draft.caption; document.body.appendChild(area);
+        area.value = campaignCaption(draft); document.body.appendChild(area);
         try { area.select(); copied = document.execCommand("copy"); }
         catch (err) { copyError = err; }
         finally { area.remove(); }

@@ -277,6 +277,11 @@
       <h2>Choose a skill, then review the prompt</h2>
       <div id="agent-skills" class="row"></div>
       <form id="agent-form">
+        <div class="row">
+          <label for="agent-model">Chat model <select id="agent-model" required disabled><option value="">Checking configured models…</option></select></label>
+          <button class="btn btn-ghost btn-sm" id="agent-model-refresh" type="button">Refresh models</button>
+        </div>
+        <p class="muted small">ChatGPT uses the OpenAI API and is billed separately from a ChatGPT Free subscription. Its key stays in Apps Script.</p>
         <label for="agent-prompt">Prompt <textarea id="agent-prompt" rows="5" maxlength="3000" required placeholder="Choose a skill or enter a general business question."></textarea></label>
         <div class="row">
           <button class="btn btn-primary" id="agent-run" type="submit">Run with FA Vision AI</button>
@@ -538,10 +543,10 @@
   <script src="leads.js?v=2"></script>
   <script src="catalog.js?v=3"></script>
   <script src="pricesync.js?v=5"></script>
-  <script src="igauto.js?v=9"></script>
-  <script src="captions.js?v=8"></script>
+  <script src="igauto.js?v=10"></script>
+  <script src="captions.js?v=9"></script>
   <script src="ttshop.js?v=1"></script>
-  <script src="socauto.js?v=12"></script>
+  <script src="socauto.js?v=13"></script>
   <script src="vidauto.js?v=7"></script>
   <script src="trendvideo.js?v=1"></script>
   <script src="engage.js?v=4"></script>
@@ -552,10 +557,10 @@
   <script src="boost.js?v=4"></script>
   <script src="fixall.js?v=1"></script>
   <script src="brands.js?v=4"></script>
-  <script src="aiplan.js?v=5"></script>
+  <script src="aiplan.js?v=6"></script>
   <script src="brandstamp.js?v=1"></script>
   <script src="relay.js?v=1"></script>
-  <script src="fbauto.js?v=32"></script>
+  <script src="fbauto.js?v=33"></script>
   <script src="seek.js?v=2"></script>
   <script src="seo.js?v=1"></script>
   <script src="boxads.js?v=1"></script>
@@ -565,7 +570,7 @@
   <script src="openitems.js?v=1"></script>
   <script src="prime.js?v=1"></script>
   <script src="inboxauto.js?v=1"></script>
-  <script src="agent.js?v=1"></script>
+  <script src="agent.js?v=2"></script>
   <script src="../assets/js/invoice.js"></script>
   <script src="invoices.js"></script>
 </body>

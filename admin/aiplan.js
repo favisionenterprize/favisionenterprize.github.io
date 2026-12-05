@@ -225,11 +225,11 @@
       const p = aiStatus.providers || {};
       if (aiStatus.primary) {
         const active = p[aiStatus.primary] || {};
-        const label = aiStatus.primary === "gemini" ? "Gemini" : "Claude";
+        const label = { gemini: "Gemini", openai: "ChatGPT (OpenAI)", claude: "Claude" }[aiStatus.primary] || aiStatus.primary;
         detail = `${label} key is configured${active.model ? ` · ${active.model}` : ""}. Credentials are hidden; run the explicit test to verify the connection.`;
         stateClass = "good";
       } else {
-        detail = "No Gemini or Claude key is configured. Muse can still use its built-in templates.";
+        detail = "No Gemini, ChatGPT (OpenAI), or Claude key is configured. Muse can still use its built-in templates.";
         stateClass = "bad";
       }
     }

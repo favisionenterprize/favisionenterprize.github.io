@@ -59,6 +59,11 @@
   <main>
     <section id="tab-agent">
       <div id="agent-notes"></div>
+      <div class="row">
+        <label class="muted" for="agent-model">Chat model</label>
+        <select id="agent-model" disabled><option value="">Loading configured models…</option></select>
+      </div>
+      <div id="agent-model-note" class="muted" role="status" aria-live="polite"></div>
       <textarea id="task" rows="4" placeholder="Tell me what to do in this browser, e.g.&#10;• Go to my Marketplace selling page and list my sofa prices&#10;• Find furniture groups in Accra with over 50K members&#10;• Read this page and summarise the comments"></textarea>
       <div class="row">
         <button class="btn" id="reply-comments" type="button">💬 Reply to comments on this post</button>
