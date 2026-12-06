@@ -972,7 +972,7 @@ window.FAV_DATA = {
       "category": "Dining",
       "type": "Dining Set",
       "marketplace_category": "Home & Garden > Furniture > Dining Sets",
-      "price_ghs": 4900,
+      "price_ghs": 14900,
       "negotiable": true,
       "icon": "🍽️",
       "description": "Sleek, modern and made for entertaining. A black tempered-glass table on a chrome base with six tall, padded high-back chairs in black leatherette. It looks premium in any home and wipes clean in seconds.",
