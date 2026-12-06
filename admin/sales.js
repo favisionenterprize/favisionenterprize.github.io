@@ -1,23 +1,21 @@
-// "📊 Sales" screen (dashboard button, deep link #sales): one lean, read-only screen (4 tiles, 2 charts, 1 table).
-// Data: the same backend reads as Orders / Leads, with the same admin key (localStorage "fav-orders-key"):
-//   GET ?action=orders     → every order row (Timestamp, Product, Quantity, TotalGHS, PaidNowGHS, BalanceGHS,
-//                            PaymentOption, Progress, Notes …)
-//   GET ?action=customers  → enquiries; "Won" leads per source are shown as a count (they carry no amount).
+// "📊 Sales" screen (dashboard button, deep link #sales): one lean dashboard (4 tiles, 2 charts, 1 table).
+// Data: the same session-authenticated backend reads as Orders / Leads:
+//   orders     → every order row (Timestamp, Product, Quantity, TotalGHS, PaidNowGHS, BalanceGHS,
+//                PaymentOption, Progress, Notes …)
+//   customers  → enquiries; "Won" leads per source are shown as a count (they carry no amount).
 // Tiles: revenue, orders, average order, balances (deposits) outstanding, for the chosen period (30 / 90 days / all).
 // Charts (plain SVG, no library): revenue per day for the last 30 days, revenue by channel. Table: by product.
 // Channel of an order: "Channel: <x>" in its Notes (written by "Record a sale" below) → "· via TikTok" on the
 // product (the /tiktok/ page) → TikTok; walk-in reservation plan → Walk-in; else Website.
-// "Record a sale" (walk-in, WhatsApp, Marketplace, TikTok): uses the existing public `order` action (same as the
-// website checkout, nothing paid online) and then `update_order` (admin key) to mark it Balance paid and add the
-// channel note. The backend re-prices from the catalogue and sends its usual new-order SMS/email to Alexander.
+// "Record a sale" (walk-in, WhatsApp, Marketplace, TikTok) uses the session-protected admin_sale action, then records
+// the payment and channel note through update_order. The backend re-prices from the catalogue and sends its usual
+// new-order SMS/email.
 (function () {
   "use strict";
   const $ = s => document.querySelector(s);
   const A = () => window.FAV_ADMIN || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = n => "GH₵" + Math.round(Number(n) || 0).toLocaleString("en-GH");
-  const KEY_STORE = "fav-orders-key";
-  const key = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } };
   const CHANNELS = { website: "Website", marketplace: "Marketplace", tiktok: "TikTok", whatsapp: "WhatsApp", "walk-in": "Walk-in" };
   const LEAD_CH = { website: "website", order: "website", "ai-studio": "website", "room-designer": "website", facebook: "marketplace", "facebook-page": "marketplace", tiktok: "tiktok", whatsapp: "whatsapp", "walk-in": "walk-in", call: "whatsapp" };
   let endpoint = "", orders = null, won = {}, period = 30, recording = false, err = "";
@@ -116,26 +114,29 @@
     err = "";
     try { await settings(); } catch (e) { body.innerHTML = `<div class="card"><p class="error">Couldn't read the site settings. Check your connection and tap Refresh.</p></div>`; return; }
     if (!endpoint) { body.innerHTML = `<div class="card narrow"><h2>Connect the backend first</h2><p class="muted">Sales come from your Google Sheet backend (backend/README.md).</p></div>`; return; }
-    if (!key()) return renderKey();
     try {
-      const k = encodeURIComponent(key());
-      const [o, c] = await Promise.all([fetch(`${endpoint}?action=orders&key=${k}`).then(r => r.json()), fetch(`${endpoint}?action=customers&key=${k}`).then(r => r.json()).catch(() => null)]);
-      if (!o.ok) { if (o.error === "not allowed") { try { localStorage.removeItem(KEY_STORE); } catch (x) { /* */ } return renderKey("That admin key didn't work. Paste it again."); } throw new Error(o.error || "error"); }
+      if (typeof A().backendSigned !== "function") throw new Error("signed admin client unavailable");
+      const [o, c] = await Promise.all([
+        A().backendSigned({ action: "orders" }),
+        A().backendSigned({ action: "customers" })
+      ]);
+      if ((!o.ok && ["no_session", "signed_out"].includes(o.error)) ||
+          (!c.ok && ["no_session", "signed_out"].includes(c.error))) return renderAuth();
+      if (!o.ok) throw new Error(o.error || "error");
+      if (!c.ok) throw new Error(c.error || "error");
       orders = o.orders || [];
       won = {};
       const cut = since(period);
-      for (const cu of (c && c.ok && c.customers) || []) for (const e of cu.enquiries || []) {
+      for (const cu of (c.ok && c.customers) || []) for (const e of cu.enquiries || []) {
         if (e.status !== "Won" || (cut && dayOf(e.when) < cut)) continue;
         const ch = LEAD_CH[e.source]; if (ch) won[ch] = (won[ch] || 0) + 1;
       }
     } catch (e) { err = "Couldn't load sales from the backend. Check your connection and tap Refresh."; }
     render();
   }
-  function renderKey(msg) {
-    $("#sl-body").innerHTML = `<div class="card narrow"><h2>Enter your admin key</h2>
-      <p class="muted">Same key as Orders and Leads: Apps Script → <b>Project Settings → Script properties → ADMIN_KEY</b>.</p>
-      <form id="sales-key-form" class="stack"><label class="field"><span>Admin key</span><input id="sales-key" type="password" autocomplete="off" required></label>
-      ${msg ? `<p class="error">${esc(msg)}</p>` : ""}<button class="btn btn-primary btn-block" type="submit">Show my sales</button></form></div>`;
+  function renderAuth() {
+    $("#sl-body").innerHTML = `<div class="card narrow"><h2>Sign in to view sales</h2>
+      <p class="muted">Sales uses your email/password admin session. Return to the admin sign-in screen, sign in, then refresh this page.</p></div>`;
   }
   function render() {
     if (screen.hidden) return;
@@ -157,8 +158,10 @@
           <label>Quantity<input name="qty" type="number" min="1" max="500" value="1" required></label>
           <label>Channel<select name="channel">${["walk-in", "whatsapp", "marketplace", "tiktok"].map(k => `<option value="${k}">${CHANNELS[k]}</option>`).join("")}</select></label>
           <label>Paid?<select name="paid"><option value="full">Paid in full</option><option value="none">Not paid yet (balance owed)</option></select></label>
+          <label>Payment method<select name="payment_method"><option value="cash">Cash</option><option value="mobile money">Mobile money</option><option value="bank transfer">Bank transfer</option><option value="card">Card</option><option value="other">Other</option></select></label>
+          <label>Payment reference<input name="payment_reference" placeholder="Required unless cash"></label>
         </div>
-        <p class="muted fa-small">Saved to your Orders sheet at the <b>catalogue price</b> (the backend re-prices every order; a different agreed price or a part payment can't be recorded here: add a note in the Sheet). You'll get the usual new-order SMS/email.</p>
+        <p class="muted fa-small">Saved to your Orders sheet at the <b>catalogue price</b>. Full payments are recorded with their payment method and, except for cash, payment reference. The backend re-prices every order; a different agreed price or a part payment can't be recorded here. You'll get the usual new-order SMS/email.</p>
         <div class="fa-actions"><button class="btn btn-primary btn-sm" type="submit">Save sale</button><button class="btn btn-ghost btn-sm" type="button" data-sl-rec>Cancel</button></div>
       </form>` : ""}
       <div class="stats">
@@ -182,21 +185,46 @@
     const p = ((A().products && A().products()) || []).find(x => x.id === d.product);
     const qty = Math.max(1, Math.min(500, parseInt(d.qty, 10) || 1));
     if (!p || !d.name.trim()) return;
-    const ref = "FAV-" + Date.now().toString(36).toUpperCase().slice(-8);
+    const method = String(d.payment_method || "").trim().toLowerCase();
+    const paymentReference = String(d.payment_reference || "").trim();
+    if (d.paid === "full" && method !== "cash" && !paymentReference) {
+      alert("Enter a payment reference for non-cash payments.");
+      return;
+    }
+    const ref = f.dataset.reference || ("FAV-" + Date.now().toString(36).toUpperCase().slice(-8));
+    f.dataset.reference = ref;
     const btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
-    const post = body => fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+    let orderCreated = false;
     try {
-      await post({ action: "order", source: d.channel, reference: ref, name: d.name.trim(), phone: d.phone.trim(), email: "", area: "Odorkor (main showroom)",
-        plan: "walkin", plan_label: `${CHANNELS[d.channel]} sale (recorded in admin)`, method: "", product_id: p.id, product: p.name, quantity: qty,
-        unit_price: p.price_ghs, total: p.price_ghs * qty, amount_due: 0, balance: d.paid === "full" ? 0 : p.price_ghs * qty,
-        status: d.paid === "full" ? "Paid at showroom" : "Balance owed" });
-      await new Promise(r => setTimeout(r, 1500));   // the order row must exist before update_order can find it
-      await post({ action: "update_order", key: key(), reference: ref, progress: d.paid === "full" ? "Balance paid" : "Confirmed", note: `Channel: ${d.channel} · recorded in admin` });
+      if (typeof A().backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+      const created = await A().backendSigned({ action: "admin_sale", source: d.channel, reference: ref, name: d.name.trim(),
+        phone: d.phone.trim(), email: "", area: "Odorkor (main showroom)", plan: "walkin", product_id: p.id,
+        product: p.name, quantity: qty, unit_price: p.price_ghs, total: p.price_ghs * qty, amount_due: 0 });
+      if (!created.ok) throw new Error(created.error || "Backend rejected the sale.");
+      orderCreated = true;
+      const update = { action: "update_order", reference: ref,
+        progress: d.paid === "full" ? "Balance paid" : "Confirmed", note: `Channel: ${d.channel} · recorded in admin` };
+      if (d.paid === "full") {
+        if (!Number.isFinite(Number(created.balance_ghs)) || Number(created.balance_ghs) <= 0) {
+          throw new Error("The backend did not return a valid balance to record.");
+        }
+        update.paid_amount = Number(created.balance_ghs);
+        update.payment_method = method;
+        update.payment_reference = paymentReference;
+      }
+      const updated = await A().backendSigned(update);
+      if (!updated.ok) throw new Error(updated.error || "Backend rejected the order update.");
       recording = false;
       if (A().toast) A().toast(`Sale ${ref} saved ✓`);
       setTimeout(refresh, 2500);
       render();
-    } catch (e) { btn.disabled = false; btn.textContent = "Save sale"; alert("Couldn't save. Check your connection and try again."); }
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Retry sale";
+      if (orderCreated) setTimeout(refresh, 1200);
+      alert(orderCreated
+        ? `Sale ${ref} was created, but its payment/status update failed: ${e.message || "check the backend and retry."} The same reference will be reused if you retry.`
+        : `Couldn't create sale: ${e.message || "check your connection and try again."}`);
+    }
   }
 
   document.addEventListener("click", e => {
@@ -208,7 +236,6 @@
     if (e.target.closest("#sales-refresh")) refresh();
   });
   document.addEventListener("submit", e => {
-    if (e.target.id === "sales-key-form") { e.preventDefault(); try { localStorage.setItem(KEY_STORE, $("#sales-key").value.trim()); } catch (x) { /* */ } return refresh(); }
     if (e.target.id === "sl-rec-form") { e.preventDefault(); record(e.target); }
   });
 

@@ -194,6 +194,12 @@ function handlePost_(e) {
   if (data.action === 'trends') return trends_(data);
   if (data.action === 'seek') return seek_(data);
   if (data.action === 'seek_fetch') return seekFetch_(data);
+  if (data.action === 'admin_sale') {
+    if (!sessionValid_(data.session)) return json_({ ok: false, error: 'signed_out' });
+    if (!String(data.name || '').trim()) return json_({ ok: false, error: 'name required' });
+    if (data.plan !== 'walkin') return json_({ ok: false, error: 'invalid_payment_plan' });
+    return recordOrder_(data);
+  }
   if (data.action === 'update_order') return updateOrder_(data);
   if (data.action === 'save_invoice') return saveInvoice_(data);
   if (data.action === 'update_enquiry') return updateEnquiry_(data);
@@ -597,7 +603,7 @@ function recordOrder_(data) {
   }
 
   if (isNew) notifyOrder_(ref, data.name, data.phone, quote.productLabel, quote.totalCents / 100, planLabel, paidCents / 100, verification, data.area, notes);
-  return json_({ ok: true, payment_status: status });
+  return json_({ ok: true, payment_status: status, balance_ghs: Math.max(0, quote.totalCents - paidCents) / 100 });
 }
 
 function notifyOrder_(ref, name, phone, item, total, plan, paid, verification, area, notes) {
@@ -1128,13 +1134,31 @@ function updateOrder_(data) {
       const paidCents = moneyCents_(data.paid_amount);
       const method = String(data.payment_method || '').trim().slice(0, 40);
       const paymentRef = cleanCell_(data.payment_reference || '');
-      if (!Number.isSafeInteger(balanceCents) || balanceCents <= 0 ||
-          !Number.isSafeInteger(paidCents) || paidCents !== balanceCents ||
+      if (!Number.isSafeInteger(paidCents) ||
           !/^(cash|mobile money|bank transfer|card|other)$/i.test(method) ||
           (!/^cash$/i.test(method) && !paymentRef)) {
         return json_({ ok: false, error: 'balance_payment_details_required' });
       }
       if (String(current[ORDER_COL.Progress - 1]) === 'Cancelled') return json_({ ok: false, error: 'cancelled_order' });
+      if (balanceCents === 0 && String(current[ORDER_COL.Progress - 1]) === 'Balance paid') {
+        const existingLedger = SpreadsheetApp.getActive().getSheetByName(SHEETS.BALANCE_PAYMENTS);
+        if (!existingLedger) return json_({ ok: false, error: 'balance_payment_already_recorded' });
+        const lastRow = existingLedger.getLastRow();
+        const payments = lastRow > 1 ? existingLedger.getRange(2, 1, lastRow - 1, 6).getValues() : [];
+        const alreadyRecorded = payments.some((payment) =>
+          String(payment[1] || '') === ref &&
+          moneyCents_(payment[2]) === paidCents &&
+          String(payment[3] || '').trim().toLowerCase() === method.toLowerCase() &&
+          String(payment[4] || '') === paymentRef &&
+          String(payment[5] || '') === adminEmail_()
+        );
+        return alreadyRecorded
+          ? json_({ ok: true, already_recorded: true })
+          : json_({ ok: false, error: 'balance_payment_already_recorded' });
+      }
+      if (!Number.isSafeInteger(balanceCents) || balanceCents <= 0 || paidCents !== balanceCents) {
+        return json_({ ok: false, error: 'balance_payment_details_required' });
+      }
       const ledger = SpreadsheetApp.getActive().getSheetByName(SHEETS.BALANCE_PAYMENTS) ||
         createSheet_(SHEETS.BALANCE_PAYMENTS);
       ledger.appendRow([new Date(), ref, paidCents / 100, method, paymentRef, adminEmail_()]);

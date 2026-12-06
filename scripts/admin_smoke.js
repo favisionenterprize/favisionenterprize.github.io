@@ -44,7 +44,7 @@ function extensionRecoverySmoke(startFailures, failureMessage) {
       if (message.type === "start" && startFailures > 0) {
         startFailures--;
         respond({ message: failureMessage }, undefined);
-      } else if (message.type === "hello") respond(null, { mode: "live", userScripts: true, version: "test", shell: "5.5.0" });
+      } else if (message.type === "hello") respond(null, { mode: "live", userScripts: true, version: "test", shell: "5.5.1" });
       else respond(null, { ok: true });
     }
   };
@@ -74,14 +74,14 @@ async function extensionDispatcherSmoke() {
   async function createBackground({ userScripts = false, handlerScripts = [] } = {}) {
     const listeners = [], contentScripts = [], liveScripts = [];
     const local = {
-      installed: userScripts ? "live:test-hash" : "bundled:5.5.0:false",
+      installed: userScripts ? "live:test-hash" : "bundled:5.5.1:false",
       live: { at: Date.now(), hash: "test-hash", version: "test", scripts: handlerScripts }
     };
     const session = {}, navigations = [];
     const event = () => ({ addListener() {} });
     const runtimeEvent = { addListener: fn => listeners.push(fn) };
     const chrome = {
-      runtime: { onInstalled: event(), onStartup: event(), onMessage: runtimeEvent, getManifest: () => ({ version: "5.5.0" }) },
+      runtime: { onInstalled: event(), onStartup: event(), onMessage: runtimeEvent, getManifest: () => ({ version: "5.5.1" }) },
       alarms: { create() {}, onAlarm: event() },
       action: { onClicked: event(), setBadgeBackgroundColor() {}, setBadgeText() {}, setTitle() {} },
       notifications: { onClicked: event(), create() {}, clear() {} },
@@ -273,7 +273,7 @@ async function autopilot(browser, day) {
       const P = window.FAV_PRIME, F = window.FAV_FBAUTO, AP = window.FAV_AIPLAN;
       const out = { problems: [] };
       P._test.reset();
-      document.documentElement.dataset.favautoExt = "5"; document.documentElement.dataset.favautoMode = "live"; document.documentElement.dataset.favautoUs = "1"; document.documentElement.dataset.favautoShell = "5.5.0";
+      document.documentElement.dataset.favautoExt = "5"; document.documentElement.dataset.favautoMode = "live"; document.documentElement.dataset.favautoUs = "1"; document.documentElement.dataset.favautoShell = "5.5.1";
       await AP.load(); const plan = AP._test.state();
       // M8 still Proposed → Prime refuses
       plan.rules.find(r => r.id === "M8").status = "proposed";
@@ -744,15 +744,17 @@ async function agentWorkbench(browser) {
 
 async function leads(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
-  const problems = [];
+  const problems = [], requests = [];
   page.on("pageerror", e => problems.push("page error: " + e.message));
   const html = fs.readFileSync(ROOT + "admin/index.html", "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
   await page.route("http://smoke.test/admin/", r => r.fulfill({ status: 200, contentType: "text/html", body: html }));
-  await page.route("https://backend.smoke.test/**", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, customers: [
-    { name: "Test Customer", phone: "0240000000", enquiries: [{ row: 2, when: new Date().toISOString(), product: "Student desk", source: "website", status: "New", notes: "" }],
-      orders: [{ ref: "FAV-TEST1", when: new Date().toISOString(), product: "Sofa", total: 100, balance: 0, progress: "Delivered" }], invoices: [] }] }) }));
+  await page.route("https://backend.smoke.test/**", r => {
+    requests.push(JSON.parse(r.request().postData() || "{}"));
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, customers: [
+      { name: "Test Customer", phone: "0240000000", enquiries: [{ row: 2, when: new Date().toISOString(), product: "Student desk", source: "website", status: "New", notes: "" }],
+        orders: [{ ref: "FAV-TEST1", when: new Date().toISOString(), product: "Sofa", total: 100, balance: 0, progress: "Delivered" }], invoices: [] }] }) });
+  });
   await page.goto("http://smoke.test/admin/");
-  await page.evaluate(() => localStorage.setItem("fav-orders-key", "smoke-test-key"));
   await page.evaluate(({ files, ESC }) => {
     window.FAV_CONFIG = { escapeHtml: (0, eval)(ESC), formatPrice: n => "GH₵" + n };
     window.FAV_ADMIN = { business: () => Object.assign({}, files["data/business.json"], { enquiry_endpoint: "https://backend.smoke.test/exec" }),
@@ -768,8 +770,88 @@ async function leads(browser) {
   await page.evaluate(() => { const b = document.querySelector("[data-lfilter=all]"); if (b) b.click(); });
   const n = await page.evaluate(() => document.querySelectorAll("#leads-body .order.lead").length);
   if (n < 2) problems.push(`Leads shows ${n} leads for a mock backend with 2`);
+  try { await page.evaluate(() => window.FAV_LEADS.add({ name: "Manual lead", source: "facebook" })); }
+  catch (e) { problems.push("Manual lead did not save: " + e.message); }
+  if (!requests.some(p => p.action === "create_enquiry" && p.name === "Manual lead")) problems.push("Manual lead did not use the signed create_enquiry action");
   await page.close();
   return { leads: n, problems };
+}
+
+async function orders(browser) {
+  const problems = [], posts = [];
+  const row = { Reference: "FAV-ORDER1", Customer: "Test buyer", Product: "Dining chair", Quantity: 1,
+    TotalGHS: 100, PaidNowGHS: 25, BalanceGHS: 75, PaymentOption: "Pay a deposit", Progress: "Confirmed",
+    Verification: "VERIFIED by Paystack", Notes: "", Phone: "0241234567", Delivery: "Odorkor" };
+  const page = await plainPage(browser, problems, async pg => {
+    pg.route("http://smoke.test/data/business.json", r => r.fulfill({ status: 200, contentType: "application/json",
+      body: JSON.stringify(Object.assign({}, files["data/business.json"], { enquiry_endpoint: "https://backend.smoke.test/exec" })) }));
+    pg.route("https://backend.smoke.test/**", r => {
+      const payload = JSON.parse(r.request().postData() || "{}");
+      posts.push(payload);
+      const result = payload.action === "orders" ? { ok: true, orders: [row], progress: ["New", "Confirmed", "Balance paid"], sheet: "" } : { ok: true };
+      r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(result) });
+    });
+  });
+  await page.addScriptTag({ content: fs.readFileSync(ROOT + "admin/orders.js", "utf8") });
+  await page.evaluate(() => {
+    window.__prompts = ["75.00", "mobile money", "MOMO-123"];
+    window.prompt = () => window.__prompts.shift();
+    window.__alerts = [];
+    window.alert = message => window.__alerts.push(message);
+    document.querySelector("[data-orders]").click();
+  });
+  await page.waitForTimeout(500);
+  try { await page.selectOption(".order-progress", "Balance paid"); }
+  catch (e) { problems.push("Order balance payment control was unavailable: " + e.message); }
+  await page.waitForTimeout(300);
+  const update = posts.find(p => p.action === "update_order");
+  if (!posts.some(p => p.action === "orders" && !("key" in p))) problems.push("Orders did not load through the signed backend client");
+  if (!update || update.reference !== row.Reference || update.progress !== "Balance paid" ||
+      update.paid_amount !== 75 || update.payment_method !== "mobile money" || update.payment_reference !== "MOMO-123" || "key" in update) {
+    problems.push("Balance settlement did not send the exact amount, method and reference: " + JSON.stringify(update));
+  }
+  if (await page.evaluate(() => window.__alerts.length)) problems.push("Order screen reported an unexpected save error");
+  await page.close();
+  return { problems };
+}
+
+async function invoices(browser) {
+  const problems = [], posts = [];
+  const page = await plainPage(browser, problems, async pg => {
+    pg.route("http://smoke.test/data/business.json", r => r.fulfill({ status: 200, contentType: "application/json",
+      body: JSON.stringify(Object.assign({}, files["data/business.json"], { enquiry_endpoint: "https://backend.smoke.test/exec" })) }));
+    pg.route("http://smoke.test/data/products.json", r => r.fulfill({ status: 200, contentType: "application/json",
+      body: JSON.stringify(files["data/products.json"]) }));
+    pg.route("https://backend.smoke.test/**", r => {
+      const payload = JSON.parse(r.request().postData() || "{}");
+      posts.push(payload);
+      const result = payload.action === "invoices"
+        ? { ok: true, requests: [], next: { proforma: "PINV100684" }, sheet: "" }
+        : { ok: true, number: "PINV100684", url: "https://drive.google.com/file/d/smoke/view" };
+      r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(result) });
+    });
+  });
+  await page.evaluate(() => {
+    window.open = () => ({ document: { open() {}, write() {}, close() {} } });
+  });
+  await page.addScriptTag({ content: fs.readFileSync(ROOT + "assets/js/invoice.js", "utf8") });
+  await page.addScriptTag({ content: fs.readFileSync(ROOT + "admin/invoices.js", "utf8") });
+  await page.evaluate(() => window.FAV_ADMIN_INVOICES.open());
+  await page.waitForTimeout(400);
+  await page.click("[data-inv-new]");
+  await page.fill('#inv-editor [name="c.name"]', "Invoice buyer");
+  await page.fill('#inv-editor .inv-line[data-i="0"] [data-l="description"]', "Dining chair");
+  await page.fill('#inv-editor .inv-line[data-i="0"] [data-l="unit_price"]', "100");
+  await page.click('#inv-editor button[type="submit"]');
+  await page.waitForTimeout(400);
+  const saved = posts.find(p => p.action === "save_invoice");
+  if (!posts.some(p => p.action === "invoices" && !("key" in p))) problems.push("Invoice requests did not load through the signed backend client");
+  if (!saved || saved.invoice.total !== 100 || "key" in saved) problems.push("Invoice save did not use the signed backend client: " + JSON.stringify(saved));
+  if (!await page.locator("#inv-result").innerText().then(text => text.includes("PINV100684 is ready"))) {
+    problems.push("Invoice save result was not shown");
+  }
+  await page.close();
+  return { problems };
 }
 
 async function catalog(browser) {
@@ -1669,7 +1751,7 @@ async function profilekit(browser) {
 }
 
 // "📊 Sales" (admin/sales.js, #sales): 4 tiles, 2 charts, 1 table from the orders + customers reads; channels;
-// Record a sale posts the existing order + update_order actions.
+// Record a sale uses the session-protected admin_sale + update_order actions.
 async function sales(browser) {
   const problems = [], want = (ok, m) => { if (!ok) problems.push(m); };
   const posts = [], requests = [];
@@ -1687,9 +1769,9 @@ async function sales(browser) {
     if (payload.action) posts.push(payload);
     if (action === "orders") return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, orders: ORD }) });
     if (action === "customers") return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, customers: [{ name: "X", enquiries: [{ row: 2, when: iso(2), source: "whatsapp", status: "Won" }] }] }) });
+    if (action === "admin_sale") return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, balance_ghs: 500 }) });
     return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
   }));
-  await page.evaluate(() => localStorage.setItem("fav-orders-key", "smoke-test-key"));
   await page.addScriptTag({ content: fs.readFileSync(ROOT + "admin/sales.js", "utf8") });
   await page.evaluate(() => document.querySelector("[data-sales]").click());
   await page.waitForTimeout(500);
@@ -1702,15 +1784,15 @@ async function sales(browser) {
   want(/TikTok.*8,500/.test(st.ch.join("|")) && /Walk-in.*1,600/.test(st.ch.join("|")) && /WhatsApp.*GH₵0.*\+1 won/.test(st.ch.join("|")), "channels wrong: " + JSON.stringify(st.ch));
   want(st.w <= 392, "sales screen scrolls sideways on a phone: " + st.w);
   if (process.env.SALES_SHOT) await page.screenshot({ path: process.env.SALES_SHOT, fullPage: true });
-  want(requests.some(p => p.method === "GET" && p.action === "orders") && requests.some(p => p.method === "GET" && p.action === "customers"), "didn't read orders + customers from the backend");
+  want(requests.some(p => p.method === "POST" && p.action === "orders") && requests.some(p => p.method === "POST" && p.action === "customers"), "didn't read orders + customers through the signed backend client");
   await page.click("[data-sl-period='0']"); await page.waitForTimeout(400);
   want(await page.evaluate(() => document.querySelector("#sl-body .stat b").innerText) === "GH₵53,000", "All time revenue wrong");
   await page.click("[data-sl-rec]"); await page.waitForTimeout(100);
   await page.fill("#sl-rec-form [name=name]", "Walk-in buyer"); await page.selectOption("#sl-rec-form [name=product]", "FAV-014"); await page.fill("#sl-rec-form [name=qty]", "2");
   await page.click("#sl-rec-form [type=submit]"); await page.waitForTimeout(2200);
-  const o = posts.find(p => p.action === "order"), u = posts.find(p => p.action === "update_order");
-  want(o && o.product_id === "FAV-014" && o.quantity === 2 && o.amount_due === 0 && /^FAV-[A-Z0-9]{6,20}$/.test(o.reference), "Record a sale didn't post a valid order: " + JSON.stringify(o));
-  want(u && u.reference === (o || {}).reference && u.progress === "Balance paid" && /Channel: walk-in/.test(u.note), "Record a sale didn't mark it paid with the channel: " + JSON.stringify(u));
+  const o = posts.find(p => p.action === "admin_sale"), u = posts.find(p => p.action === "update_order");
+  want(o && o.product_id === "FAV-014" && o.quantity === 2 && o.plan === "walkin" && /^FAV-[A-Z0-9]{6,20}$/.test(o.reference), "Record a sale didn't post a valid admin sale: " + JSON.stringify(o));
+  want(u && u.reference === (o || {}).reference && u.progress === "Balance paid" && u.paid_amount === 500 && u.payment_method === "cash" && /Channel: walk-in/.test(u.note), "Record a sale didn't record the exact cash payment with the channel: " + JSON.stringify(u));
   want(await page.evaluate(() => window.FAV_SALES._test.channelOf({ PaymentOption: "WhatsApp sale (recorded in admin)", Notes: "" })) === "whatsapp", "channel fallback from the payment label failed");
   (await page.evaluate(() => window.__toasts.filter(t => t.startsWith("✗")))).forEach(t => problems.push("error toast: " + t));
   await page.close();
@@ -1731,6 +1813,12 @@ async function sales(browser) {
   const l = await leads(browser);
   if (l.problems.length) { failed++; console.log("✗ Leads"); l.problems.forEach(p => console.log("    " + p)); }
   else console.log(`✓ Leads: ${l.leads} leads drawn`);
+  const o = await orders(browser);
+  if (o.problems.length) { failed++; console.log("✗ Orders"); o.problems.forEach(p => console.log("    " + p)); }
+  else console.log("✓ Orders: session-authenticated read and audited balance payment");
+  const iv = await invoices(browser);
+  if (iv.problems.length) { failed++; console.log("✗ Invoices"); iv.problems.forEach(p => console.log("    " + p)); }
+  else console.log("✓ Invoices: session-authenticated request read and invoice save");
   const ia = await inboxAutomations(browser);
   if (ia.problems.length) { failed++; console.log("✗ Inbox automations"); ia.problems.forEach(p => console.log("    " + p)); }
   else console.log(`✓ Inbox automations: ${ia.cards} safe setup drafts`);

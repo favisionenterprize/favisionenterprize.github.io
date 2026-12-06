@@ -6,11 +6,28 @@
 //  📚 Scripts: searchable library (extension/scripts.json from the live site) + "Write a new script".
 // Needs "Allow on all sites" once (button in the panel) so it can work on any tab.
 const SITE = "https://favisionenterprize.github.io/";
-const BACKEND = "https://script.google.com/macros/s/AKfycbz1P-CLRGiswKLWYDJMPTaOZNhtwH55qIhhCfqNKJllNRZ5Dpro_wcbR7NAVmDFVdjU2w/exec";
+let BACKEND = "";
 const SOCIAL_REPLY_TASK = `On the currently open public post from one of my own social accounts, review its comments. Draft a concise, helpful public reply for each comment from another person that has not already received a reply from F.A Vision: answer questions or buying-interest using only facts visible in the post or on favisionenterprize.github.io; thank people for genuine positive comments. If the product, price, availability, or answer is unclear, ask me instead of guessing. Skip spam, abuse, complaints, and comments containing private or sensitive information. Do not send DMs, contact people elsewhere, or navigate to another post or account. Before EACH reply is posted, show me the exact reply and wait for my separate approval. Stop immediately if the platform shows a warning.`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function backendEndpoint() {
+  if (BACKEND) return BACKEND;
+  const response = await fetch(SITE + "data/business.json", { cache: "no-store" });
+  if (!response.ok) throw new Error(`Could not load site settings (HTTP ${response.status}).`);
+  const business = await response.json();
+  const endpoint = String(business && business.enquiry_endpoint || "").trim();
+  if (!endpoint) throw new Error("The site has no Apps Script backend URL configured.");
+  let url;
+  try { url = new URL(endpoint); } catch { throw new Error("The site has an invalid Apps Script backend URL."); }
+  if (url.protocol !== "https:" || url.hostname !== "script.google.com" ||
+      !/^\/macros\/s\/[^/]+\/exec$/.test(url.pathname) || url.search || url.hash) {
+    throw new Error("The site has no valid Apps Script backend URL configured.");
+  }
+  BACKEND = url.href;
+  return BACKEND;
+}
 
 // ------------------------------------------------------------------ tabs
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
@@ -34,9 +51,10 @@ async function loadModels() {
   select.innerHTML = '<option value="">Loading configured models…</option>';
   note.textContent = "";
   try {
+    const backend = await backendEndpoint();
     const token = await session();
     if (!token) throw new Error("Sign in to the FA Vision admin to check configured models.");
-    const response = await fetch(BACKEND, { method: "POST", body: JSON.stringify({ action: "ai_status", session: token }) });
+    const response = await fetch(backend, { method: "POST", body: JSON.stringify({ action: "ai_status", session: token }) });
     const result = await response.json().catch(() => ({}));
     if (!result.ok) throw new Error(result.error === "signed_out" ? "Your admin sign-in has expired. Sign in again." : "Could not read configured chat models.");
     const providers = result.providers || {};
@@ -64,7 +82,8 @@ async function ai(messages, mode) {
   if (!s) throw new Error("Open your FA Vision admin and sign in once, so the panel can use your AI.");
   const provider = $("#agent-model").value;
   if (!provider || $("#agent-model").disabled) throw new Error("No chat model is configured. Check the model setup message above.");
-  const r = await fetch(BACKEND, { method: "POST", body: JSON.stringify({ action: "muse", mode: mode || "assistant", session: s, provider, messages }) });
+  const backend = await backendEndpoint();
+  const r = await fetch(backend, { method: "POST", body: JSON.stringify({ action: "muse", mode: mode || "assistant", session: s, provider, messages }) });
   const j = await r.json().catch(() => ({}));
   if (!j.ok) {
     if (j.error === "signed_out") throw new Error("Your admin sign-in has expired. Open the admin and sign in again.");

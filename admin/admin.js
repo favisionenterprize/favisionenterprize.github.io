@@ -16,7 +16,6 @@
   const TOKEN_KEY = "fav_admin_token";       // backup sign-in: GitHub token kept in this browser
   const SESSION_KEY = "fav_admin_session";   // email sign-in: session from the Apps Script backend
   const EMAIL_KEY = "fav_admin_email";
-  const ORDERS_KEY = "fav-orders-key";       // ADMIN_KEY shared with orders.js, customers.js, invoices.js
 
   const C = window.FAV_CONFIG;
   const esc = C.escapeHtml;

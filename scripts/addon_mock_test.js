@@ -529,6 +529,7 @@ async function sidePanelReplySmoke(browser) {
   await page.setContent(html);
   await page.evaluate(() => {
     window.__fetches = [];
+    window.__urls = [];
     window.__museRequests = [];
     window.__actions = [];
     window.__typed = "";
@@ -562,8 +563,12 @@ async function sidePanelReplySmoke(browser) {
         return [{ result: null }];
       } }
     };
-    window.fetch = (...args) => {
-      const request = JSON.parse(args[1].body);
+    window.fetch = (url, options = {}) => {
+      window.__urls.push(String(url));
+      if (!options.body) return Promise.resolve({ ok: true, json: async () => ({
+        enquiry_endpoint: "https://script.google.com/macros/s/test-deployment/exec"
+      }) });
+      const request = JSON.parse(options.body);
       window.__fetches.push(request.action);
       if (request.action === "ai_status") return Promise.resolve({ json: async () => ({ ok: true, primary: "gemini", providers: window.__providers }) });
       window.__museRequests.push(request);
@@ -578,7 +583,8 @@ async function sidePanelReplySmoke(browser) {
     started: document.querySelector("#log").children.length > 0,
     model: document.querySelector("#agent-model").value,
     fetches: window.__museRequests.length,
-    statusChecked: window.__fetches.includes("ai_status")
+    statusChecked: window.__fetches.includes("ai_status"),
+    backendUrls: window.__urls.filter(url => url.includes("script.google.com"))
   }));
   await page.click("#go");
   await page.waitForSelector(".step.ask");
@@ -614,6 +620,8 @@ async function sidePanelReplySmoke(browser) {
   want(/currently open public post/.test(replyHelper.helper.task) && /separate approval/.test(replyHelper.helper.task) && /Do not send DMs/.test(replyHelper.helper.task),
     "helper fills the task with public-post, verified-facts, no-DM and per-reply approval rules");
   want(!replyHelper.helper.started && replyHelper.helper.fetches === 0 && replyHelper.helper.statusChecked && replyHelper.helper.model === "openai", "ChatGPT is selected from configured models, and choosing the helper doesn't start the agent");
+  want(replyHelper.helper.backendUrls.length >= 1 && replyHelper.helper.backendUrls.every(url => url === "https://script.google.com/macros/s/test-deployment/exec"),
+    "the side panel reads its Apps Script endpoint from the public site config");
   want(/Exact draft: Thanks for asking! Please see the product details on our site\./.test(replyHelper.approval.text),
     "the approval prompt shows the exact reply draft");
   want(!replyHelper.approval.actions.includes("click:post") && replyHelper.approval.fetches === 2 && replyHelper.approval.providers.length === 1 && replyHelper.approval.providers[0] === "openai",

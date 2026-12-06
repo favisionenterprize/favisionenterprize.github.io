@@ -156,6 +156,7 @@ test("full payment uses the catalogue total and verifies that exact amount", () 
   });
   const result = response(h.context, order({ total: 1, unit_price: 1, amount_due: 1 }));
   assert.equal(result.ok, true);
+  assert.equal(result.balance_ghs, 0);
   assert.equal(h.verificationCalls[0].expectedAmount, 100);
   assert.equal(h.rows[0][7], 100);
   assert.equal(h.rows[0][8], 100);
@@ -805,6 +806,25 @@ test("admin-created leads require a session while public enquiries still work", 
   assert.deepEqual(enquiries.map(row => row[1]), ["Admin lead", "Public enquiry"]);
 });
 
+test("admin sales require a session and only accept walk-in orders", () => {
+  const h = createHarness();
+  let recorded = null;
+  h.context.sessionValid_ = session => session === "valid-session";
+  h.context.recordOrder_ = data => {
+    recorded = data;
+    return h.context.json_({ ok: true, balance_ghs: 125 });
+  };
+  const post = data => JSON.parse(h.context.handlePost_({ postData: { contents: JSON.stringify(data) } }).getContent());
+  assert.equal(post({ action: "admin_sale", plan: "walkin" }).error, "signed_out");
+  assert.equal(post({ action: "admin_sale", session: "valid-session", plan: "walkin" }).error, "name required");
+  assert.equal(post({ action: "admin_sale", session: "valid-session", plan: "delivery", name: "Walk-in buyer" }).error, "invalid_payment_plan");
+  assert.equal(recorded, null);
+  const result = post({ action: "admin_sale", session: "valid-session", plan: "walkin", name: "Walk-in buyer" });
+  assert.equal(result.ok, true);
+  assert.equal(result.balance_ghs, 125);
+  assert.equal(recorded.name, "Walk-in buyer");
+});
+
 test("invoice retries reuse the same row, invoice number and Drive PDF", () => {
   const h = createHarness();
   const headers = Array.from(vm.runInContext("HEADERS.Invoices", h.context));
@@ -1019,7 +1039,8 @@ test("balance settlement records exact amount, method, reference and actor once"
   assert.equal(payments[1][3], "Mobile Money");
   assert.equal(payments[1][4], "MOMO-123");
   assert.equal(payments[1][5], "owner@example.com");
-  assert.equal(result().error, "balance_payment_details_required");
+  assert.equal(result().already_recorded, true);
+  assert.equal(JSON.parse(h.context.updateOrder_({ ...data, payment_reference: "MOMO-OTHER" }).getContent()).error, "balance_payment_already_recorded");
   assert.equal(payments.length, 2);
   assert.equal(JSON.parse(h.context.updateOrder_({ ...data, session: "invalid" }).getContent()).error, "signed_out");
 });

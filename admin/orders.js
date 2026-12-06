@@ -1,17 +1,12 @@
 // Orders & payments screen for the admin.
 // Reads the "Orders" tab of the backend Google Sheet (backend/README.md) through
 // the Apps Script web app, and lets you move each order along
-// (Confirmed → Delivered → Balance paid …). Needs the backend's ADMIN_KEY once.
+// (Confirmed → Delivered → Balance paid …) using the signed-in admin session.
 (function () {
   const C = window.FAV_CONFIG;
   const esc = C.escapeHtml;
   const money = n => (n === "" || n == null) ? "–" : C.formatPrice(Math.round(Number(n) * 100) / 100);
   const $ = s => document.querySelector(s);
-  const KEY_STORE = "fav-orders-key";
-  const store = {
-    get() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } },
-    set(v) { try { v ? localStorage.setItem(KEY_STORE, v) : localStorage.removeItem(KEY_STORE); } catch (e) { /* private mode */ } }
-  };
 
   let endpoint = "", orders = [], progressList = [], sheetUrl = "", filter = "all", query = "";
 
@@ -42,14 +37,12 @@
       return;
     }
     if (!endpoint) return renderSetup();
-    const key = store.get();
-    if (!key) return renderKey();
     try {
-      const res = await fetch(`${endpoint}?action=orders&key=${encodeURIComponent(key)}`).then(r => r.json());
-      if (!res.ok) {
-        if (res.error === "not allowed") { store.set(""); return renderKey("That admin key didn't work. Paste it again."); }
-        throw new Error(res.error || "error");
-      }
+      const api = window.FAV_ADMIN;
+      if (!api || typeof api.backendSigned !== "function") throw new Error("signed admin client unavailable");
+      const res = await api.backendSigned({ action: "orders" });
+      if (!res.ok && ["no_session", "signed_out"].includes(res.error)) return renderAuth();
+      if (!res.ok) throw new Error(res.error || "error");
       orders = res.orders || [];
       progressList = res.progress || [];
       sheetUrl = res.sheet || "";
@@ -67,27 +60,17 @@
         <ol class="setup-steps">
           <li>Follow <b>backend/README.md</b> in your repository to create the Sheet and deploy the Apps Script web app (about 10 minutes).</li>
           <li>Put the web app URL in <b>data/business.json</b> as <code>"enquiry_endpoint"</code>.</li>
-          <li>Come back here and paste the admin key the setup gives you.</li>
+          <li>Sign in to the admin with the configured email and password.</li>
         </ol>
       </div>`;
   }
 
-  function renderKey(msg) {
+  function renderAuth() {
     $("#orders-body").innerHTML = `
       <div class="card narrow">
-        <h2>Enter your admin key</h2>
-        <p class="muted">In Apps Script, open <b>Project Settings → Script properties</b> and copy <b>ADMIN_KEY</b>. You only do this once on each device.</p>
-        <form id="orders-key-form" class="stack">
-          <label class="field"><span>Admin key</span><input id="orders-key" type="password" autocomplete="off" required></label>
-          ${msg ? `<p class="error">${esc(msg)}</p>` : ""}
-          <button class="btn btn-primary btn-block" type="submit">Show orders</button>
-        </form>
+        <h2>Sign in to view orders</h2>
+        <p class="muted">Orders and payments use your email/password admin session. Return to the admin sign-in screen, sign in, then refresh this page.</p>
       </div>`;
-    $("#orders-key-form").addEventListener("submit", e => {
-      e.preventDefault();
-      store.set($("#orders-key").value.trim());
-      refresh();
-    });
   }
 
   const isPaidOnline = o => Number(o.PaidNowGHS) > 0;
@@ -180,20 +163,52 @@
   }
 
   async function setProgress(ref, progress, select) {
+    const order = orders.find(x => x.Reference === ref);
+    const previous = order ? order.Progress : "";
     select.disabled = true;
     try {
-      await fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "update_order", key: store.get(), reference: ref, progress })
-      });
-      const o = orders.find(x => x.Reference === ref);
-      if (o) { o.Progress = progress; if (progress === "Balance paid") o.BalanceGHS = 0; }
+      const payload = { action: "update_order", reference: ref, progress };
+      if (progress === "Balance paid") {
+        const balance = Number(order && order.BalanceGHS);
+        if (!Number.isFinite(balance) || balance <= 0) throw new Error("This order has no outstanding balance to settle.");
+        const amount = prompt(`Enter the exact balance received (${money(balance)}):`, balance.toFixed(2));
+        if (amount === null) { select.value = previous; select.disabled = false; return; }
+        if (!Number.isFinite(Number(amount)) || Math.round(Number(amount) * 100) !== Math.round(balance * 100)) {
+          alert(`Enter the exact outstanding balance: ${money(balance)}.`);
+          select.value = previous; select.disabled = false; return;
+        }
+        const method = prompt("Payment method: cash, mobile money, bank transfer, card, or other", "cash");
+        if (method === null) { select.value = previous; select.disabled = false; return; }
+        const normalizedMethod = method.trim().toLowerCase();
+        if (!["cash", "mobile money", "bank transfer", "card", "other"].includes(normalizedMethod)) {
+          alert("Choose cash, mobile money, bank transfer, card, or other.");
+          select.value = previous; select.disabled = false; return;
+        }
+        payload.paid_amount = Number(amount);
+        payload.payment_method = normalizedMethod;
+        if (normalizedMethod !== "cash") {
+          const paymentReference = prompt("Enter the payment reference:");
+          if (paymentReference === null) { select.value = previous; select.disabled = false; return; }
+          if (!paymentReference.trim()) {
+            alert("A payment reference is required for non-cash payments.");
+            select.value = previous; select.disabled = false; return;
+          }
+          payload.payment_reference = paymentReference.trim();
+        }
+      }
+      const api = window.FAV_ADMIN;
+      if (!api || typeof api.backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+      const result = await api.backendSigned(payload);
+      if (!result.ok) throw new Error(result.error || "Backend rejected the update.");
+      if (order) {
+        order.Progress = progress;
+        if (progress === "Balance paid") order.BalanceGHS = 0;
+      }
       render();
     } catch (e) {
+      select.value = previous;
       select.disabled = false;
-      alert("Couldn't save. Check your connection and try again.");
+      alert(`Couldn't save order progress: ${e.message || "check your connection and try again."}`);
     }
   }
 
@@ -206,7 +221,6 @@
     if (sel) setProgress(sel.closest(".order").dataset.ref, sel.value, sel);
   });
   $("#orders-refresh").addEventListener("click", refresh);
-  $("#orders-forget").addEventListener("click", () => { store.set(""); refresh(); });
   document.addEventListener("click", e => {
     if (e.target.closest("[data-orders]")) { e.preventDefault(); open(); }
   });

@@ -3,8 +3,8 @@
 // Ghana sellers) and their order. Stored as "tiktok": <position> on each product in
 // data/products.json (1 = first; no number = hidden), saved with FAV_ADMIN.commit like every
 // other product edit, so the page updates about a minute later.
-// There is no visit counter (the backend has no action for it and Code.gs is pinned). "Count
-// TikTok orders" reads the Leads data (?action=customers): orders from the page carry
+// there is no visit counter (the backend has no action for it and Code.gs is pinned). "Count
+// TikTok orders" reads the session-authenticated Leads data action: orders from the page carry
 // "· via TikTok" on the product line. WhatsApp taps are logged as Enquiries rows with Source
 // "tiktok", but the customers feed leaves out rows without a phone, so they're only in the Sheet.
 (function () {
@@ -12,7 +12,6 @@
   if (!C || !A) return;
   const esc = C.escapeHtml;
   const PAGE = "https://favisionenterprize.github.io/tiktok/";
-  const KEY_STORE = "fav-orders-key"; // shared with orders.js / leads.js
   let draft = null;     // ids in order while editing; null = matches the saved data
   let leads = null;     // { orders, people } after "Count TikTok orders"
   let saving = false;
@@ -91,13 +90,15 @@
   }
 
   async function countLeads() {
-    const key = (() => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } })();
-    if (!key) return A.toast("Open 📥 Leads once and enter your admin key first, then count again.", true);
     const biz = A.business() || {};
     if (!biz.enquiry_endpoint) return A.toast("The backend isn't connected (no enquiry_endpoint).", true);
+    if (typeof A.backendSigned !== "function") return A.toast("Sign in to the admin with your email and password, then try again.", true);
     A.busy("Counting TikTok orders…");
     try {
-      const r = await fetch(`${biz.enquiry_endpoint}?action=customers&key=${encodeURIComponent(key)}`).then(x => x.json());
+      const r = await A.backendSigned({ action: "customers" });
+      if (!r.ok && ["no_session", "signed_out"].includes(r.error)) {
+        return A.toast("Your admin session is missing or expired. Sign in again, then retry.", true);
+      }
       if (!r.ok) throw new Error(r.error || "not allowed");
       const people = r.customers || [];
       const orders = people.reduce((n, c) => n + (c.orders || []).filter(o => /via TikTok/i.test(o.product || "")).length, 0);

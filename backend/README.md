@@ -34,6 +34,8 @@ Every website order lands in the **Orders** tab and in your email, and shows on 
 
 The backend fetches product/service prices from the live catalogue; browser-supplied prices are not a fallback. It also derives the expected full/deposit amount, then checks the Paystack reference, GHS currency, exact amount, and order metadata before recording a payment as verified. Missing catalogue/config data, an amount mismatch, or an order/reference mismatch is not marked paid and needs review.
 
+Admin-recorded showroom sales use a session-protected backend action. Full balance payments require the exact outstanding amount, a payment method and (except for cash) a reference; the audited entry is stored in **BalancePayments**. Retrying the same recorded payment is idempotent and does not create a duplicate ledger row.
+
 The checkout sends product IDs, quantities, Room Designer item IDs, and a payment-plan code in Paystack metadata so a webhook that arrives before the checkout POST can rebuild the same server-priced order. `syncPaystack` paginates through the three-day transaction window (up to 100 pages per run) and raises an explicit error if the API fails or that safety limit is reached. Re-running `setup()` updates only the backend-owned Summary cells; it does not clear unrelated notes or formatting. Versioned schema migration appends missing trailing columns and stops on reordered, mismatched, or unknown extra headers rather than risking shifted or ignored data. General migrations for unconfirmed legacy layouts remain intentionally unsupported. Deploy `assets/js/checkout.js` and `backend/apps-script/Code.gs` together; older checkout code does not send this metadata and its payment will require manual review. Run `node scripts/backend_payment_test.js` for the local mocked regression suite covering payments, migration, sessions, invoices, campaigns, reporting, CRM and SMS; it does not validate the live deployment.
 
 One-time setup, after the steps above:
@@ -42,7 +44,7 @@ One-time setup, after the steps above:
 2. **Add your Paystack secret key.** In **Project Settings → Script properties**, add `PAYSTACK_SECRET_KEY` = your `sk_live_…` key (or `sk_test_…` while testing). It only ever lives here, never on the website.
 3. **Point Paystack at the backend.** In Paystack, open **Settings → API Keys & Webhooks** and set **Live Webhook URL** (and Test Webhook URL) to your web app URL.
 4. **Publish the new version.** **Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy**. This keeps the same web app URL.
-5. **Sign in to the website admin** with the configured owner email and password. Orders, Customers, Invoices and other admin actions use that session; do not paste an admin key into the browser.
+5. **Sign in to the website admin** with the configured owner email and password. Orders, Customers, Leads, Sales, Invoices, TikTok order counts and other admin actions use that session; do not paste an admin key into the browser.
 
 Manual MoMo/GhanaPay transfers (without a matching Paystack transaction) are recorded as unpaid orders requiring review. Check the wallet/dashboard and the reference before updating the order in the admin.
 
@@ -86,7 +88,7 @@ Anyone who only tapped a WhatsApp button on the website has no phone number yet,
 
 ## Admin sign-in: email, password and "Forgot password" code
 
-The website admin (`/admin/`) signs in with your email and a password instead of a GitHub token. **Forgot password** emails a 6-digit code (valid 10 minutes) to the admin email only; you type the code and choose a new password. The GitHub token lives only in Apps Script, never on your phone or in any email, and every product save goes through the backend. One sign-in also unlocks Orders, Customers and Invoices, so you no longer paste the ADMIN_KEY.
+The website admin (`/admin/`) signs in with your email and a password instead of a GitHub token. **Forgot password** emails a 6-digit code (valid 10 minutes) to the admin email only; you type the code and choose a new password. The GitHub token lives only in Apps Script, never on your phone or in any email, and every product save goes through the backend. One sign-in also unlocks Orders, Customers, Leads, Sales and Invoices; there is no separate browser-stored admin key. The Edge side panel reads the Apps Script URL from `data/business.json` rather than maintaining a second hard-coded URL.
 
 One-time setup (about 5 minutes):
 

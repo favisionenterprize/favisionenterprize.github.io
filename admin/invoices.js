@@ -8,9 +8,9 @@
 (function () {
   const C = window.FAV_CONFIG;
   const INV = window.FAV_INVOICE;
+  const A = () => window.FAV_ADMIN || {};
   const esc = C.escapeHtml;
   const $ = s => document.querySelector(s);
-  const KEY_STORE = "fav-orders-key"; // same ADMIN_KEY as Orders & payments
   const LOCAL_SEQ = "fav-invoice-seq";
   const safe = {
     get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
@@ -21,6 +21,7 @@
   const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + (Number(n) || 0)); return x.toISOString().slice(0, 10); };
 
   let business = null, products = [], endpoint = "", requests = [], next = null, sheetUrl = "", draft = null, filter = "open", lastHtml = "";
+  let backendAuthorized = false, backendNotice = "";
   const screen = $("#screen-invoices");
 
   async function loadSite() {
@@ -49,13 +50,23 @@
       return;
     }
     requests = []; next = null; sheetUrl = "";
-    const key = safe.get(KEY_STORE);
-    if (endpoint && key) {
+    backendAuthorized = false;
+    backendNotice = "";
+    if (endpoint) {
       try {
-        const res = await fetch(`${endpoint}?action=invoices&key=${encodeURIComponent(key)}`).then(r => r.json());
-        if (res.ok) { requests = res.requests || []; next = res.next || null; sheetUrl = res.sheet || ""; }
-        else if (res.error === "not allowed") safe.set(KEY_STORE, "");
-      } catch (e) { /* offline or backend not updated: still allow manual invoices */ }
+        if (typeof A().backendSigned !== "function") throw new Error("signed admin client unavailable");
+        const res = await A().backendSigned({ action: "invoices" });
+        if (res.ok) {
+          backendAuthorized = true;
+          requests = res.requests || [];
+          next = res.next || null;
+          sheetUrl = res.sheet || "";
+        } else {
+          backendNotice = ["no_session", "signed_out"].includes(res.error)
+            ? "Sign in to the admin with your email and password to load invoice requests and save invoices to Drive."
+            : `The backend could not load invoice requests (${res.error || "error"}).`;
+        }
+      } catch (e) { backendNotice = `Invoice requests are unavailable: ${e.message || "check the backend connection."}`; }
     }
     renderList();
   }
@@ -63,12 +74,11 @@
   // ---------------------------------------------------------------- list
   const isOpen = r => !r.InvoiceNo;
   function renderList() {
-    const connected = !!(endpoint && safe.get(KEY_STORE));
+    const connected = !!(endpoint && backendAuthorized);
     const list = requests.filter(r => filter === "all" || (filter === "open" ? isOpen(r) : !isOpen(r)));
     $("#inv-body").innerHTML = `
       ${!endpoint ? `<div class="card notice"><b>Backend not connected.</b> You can still make invoices here and save them as PDF. To receive customers' invoice requests, keep numbers in one place and email PDFs automatically, connect the backend (backend/README.md).</div>`
-        : !connected ? `<form class="card notice" id="inv-key-form"><b>Enter your admin key</b> to see customers' invoice requests (the same key as Orders &amp; payments).
-            <div class="row-inline"><input id="inv-key" type="password" autocomplete="off" placeholder="ADMIN_KEY" required><button class="btn btn-primary btn-sm" type="submit">Connect</button></div></form>` : ""}
+        : !connected ? `<div class="card notice">${esc(backendNotice || "Sign in to the admin to load invoice requests and save invoices to Drive. Local PDF generation remains available.")}</div>` : ""}
       <div class="stats">
         ${[["open", "Waiting for an invoice", requests.filter(isOpen).length], ["done", "Invoiced", requests.filter(r => !isOpen(r)).length], ["all", "All requests", requests.length]]
           .map(([id, label, n]) => `<button class="stat${id === "open" && n ? " warn" : ""}" data-inv-filter="${id}" aria-pressed="${filter === id}"><b>${n}</b><span>${label}</span></button>`).join("")}
@@ -79,8 +89,6 @@
       </div>
       ${list.length ? `<div class="orders">${list.map(reqCard).join("")}</div>`
         : `<div class="card center"><p class="muted">${requests.length ? "Nothing here." : connected ? "No invoice requests yet. They appear here when customers use “Request an invoice” on the website." : "Tap “+ New invoice” to make one now."}</p></div>`}`;
-    const kf = $("#inv-key-form");
-    if (kf) kf.addEventListener("submit", e => { e.preventDefault(); safe.set(KEY_STORE, $("#inv-key").value.trim()); refresh(); });
   }
 
   function reqCard(r) {
@@ -162,7 +170,7 @@
   function renderEditor() {
     const d = draft;
     const t = INV.totals(d);
-    const connected = !!(endpoint && safe.get(KEY_STORE));
+    const connected = !!(endpoint && backendAuthorized);
     $("#inv-body").innerHTML = `
       <form class="inv-editor" id="inv-editor" novalidate>
         <div class="card">
@@ -320,30 +328,32 @@
     btn.textContent = "Generating…";
 
     let number = draft.number, url = "", saved = false, note = "";
-    const key = safe.get(KEY_STORE);
-    if (endpoint && key) {
-      const payload = JSON.stringify({
-        action: "save_invoice", key, request_id: draft.request_id, email_customer: draft.email_customer, html,
+    if (endpoint) {
+      const payload = {
+        action: "save_invoice", request_id: draft.request_id, email_customer: draft.email_customer, html,
         invoice: {
           number: draft.number, kind_label: (INV.KINDS[draft.kind] || "INVOICE").replace(/(^|\s)(\w)(\w*)/g, (m, s, a, b) => s + a + b.toLowerCase()),
           issue_date: draft.issue_date, order_ref: draft.order_ref, po: draft.po, customer_name: draft.customer.name || draft.customer.organisation,
           organisation: draft.customer.organisation, phone: draft.customer.phone, email: draft.customer.email, address: draft.customer.address,
           tin: draft.customer.tin, total: t.total, balance: t.paid ? t.balance : t.total
         }
-      });
+      };
       try {
-        const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload }).then(x => x.json());
+        const api = A();
+        if (typeof api.backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+        const r = await api.backendSigned(payload);
         if (r.ok) { saved = true; number = r.number || number; url = r.url || ""; }
-        else note = r.error === "not allowed" ? "The admin key didn't work, so it wasn't saved to the backend." : "The backend couldn't save it (" + (r.error || "error") + ").";
+        else {
+          if (["no_session", "signed_out"].includes(r.error)) backendAuthorized = false;
+          note = ["no_session", "signed_out"].includes(r.error)
+            ? "Sign in again; this invoice was not saved to the backend."
+            : "The backend couldn't save it (" + (r.error || "error") + ").";
+        }
       } catch (e) {
-        // The response can't always be read from the browser; send it anyway.
-        try {
-          await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload });
-          saved = true;
-          note = "Sent to the backend. The PDF link will show in the list and in the Sheet in a moment.";
-        } catch (e2) { note = "Couldn't reach the backend. Save the PDF from the invoice window instead."; }
+        note = `Couldn't confirm the backend save (${e.message || "connection error"}). The invoice was not reported as saved; use Print / Save as PDF instead.`;
       }
     }
+    if (saved && !url) note = "The invoice was saved, but the backend did not return a PDF link.";
     const finalHtml = number !== draft.number ? html.split(draft.number).join(number) : html;
     openPreview(finalHtml, win);
 
@@ -421,7 +431,6 @@
     if (e.target.id === "inv-editor") { e.preventDefault(); generate(); }
   });
   $("#inv-refresh").addEventListener("click", () => { draft = null; refresh(); });
-  $("#inv-forget").addEventListener("click", () => { safe.set(KEY_STORE, ""); draft = null; refresh(); });
   document.addEventListener("click", e => {
     if (e.target.closest("[data-invoices]")) { e.preventDefault(); open(); }
   });

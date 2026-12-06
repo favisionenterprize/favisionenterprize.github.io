@@ -2,17 +2,12 @@
 // One card per customer, joined from the backend Sheet's Enquiries, Orders and
 // Invoices tabs by phone number. Move enquiries along (New → Contacted → Quoted →
 // Won / Lost), add a note, set a follow-up date, and answer on WhatsApp with a
-// ready-made reply. Uses the same admin key as the Orders screen.
+// ready-made reply. Uses the signed-in admin session.
 (function () {
   const C = window.FAV_CONFIG;
   const esc = C.escapeHtml;
   const money = n => C.formatPrice(Math.round((Number(n) || 0) * 100) / 100);
   const $ = s => document.querySelector(s);
-  const KEY_STORE = "fav-orders-key"; // shared with orders.js
-  const store = {
-    get() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } },
-    set(v) { try { v ? localStorage.setItem(KEY_STORE, v) : localStorage.removeItem(KEY_STORE); } catch (e) { /* private mode */ } }
-  };
   const screen = $("#screen-customers");
   if (!screen) return;
 
@@ -62,14 +57,12 @@
       body.innerHTML = `<div class="card narrow"><h2>Connect the backend first</h2><p class="muted">Customers come from your Google Sheet backend. Follow <b>backend/README.md</b>, then come back.</p></div>`;
       return;
     }
-    const key = store.get();
-    if (!key) return renderKey();
     try {
-      const res = await fetch(`${endpoint}?action=customers&key=${encodeURIComponent(key)}`).then(r => r.json());
-      if (!res.ok) {
-        if (res.error === "not allowed") { store.set(""); return renderKey("That admin key didn't work. Paste it again."); }
-        throw new Error(res.error || "error");
-      }
+      const api = window.FAV_ADMIN;
+      if (!api || typeof api.backendSigned !== "function") throw new Error("signed admin client unavailable");
+      const res = await api.backendSigned({ action: "customers" });
+      if (!res.ok && ["no_session", "signed_out"].includes(res.error)) return renderAuth();
+      if (!res.ok) throw new Error(res.error || "error");
       if (!res.customers) {
         body.innerHTML = `<div class="card narrow"><h2>Update the backend to turn on Customers</h2>
           <p class="muted">Your Apps Script is still running the older version. Paste the new <b>backend/apps-script/Code.gs</b> into Apps Script, then <b>Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy</b>. The web app URL stays the same.</p></div>`;
@@ -85,18 +78,12 @@
     }
   }
 
-  function renderKey(msg) {
+  function renderAuth() {
     $("#cust-body").innerHTML = `
       <div class="card narrow">
-        <h2>Enter your admin key</h2>
-        <p class="muted">It's the same key as the Orders screen: Apps Script → <b>Project Settings → Script properties → ADMIN_KEY</b>.</p>
-        <form id="cust-key-form" class="stack">
-          <label class="field"><span>Admin key</span><input id="cust-key" type="password" autocomplete="off" required></label>
-          ${msg ? `<p class="error">${esc(msg)}</p>` : ""}
-          <button class="btn btn-primary btn-block" type="submit">Show customers</button>
-        </form>
+        <h2>Sign in to view customers</h2>
+        <p class="muted">Customers uses your email/password admin session. Return to the admin sign-in screen, sign in, then refresh this page.</p>
       </div>`;
-    $("#cust-key-form").addEventListener("submit", e => { e.preventDefault(); store.set($("#cust-key").value.trim()); refresh(); });
   }
 
   const FILTERS = [
@@ -209,12 +196,14 @@
   }
 
   async function save(payload) {
-    await fetch(endpoint, {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(Object.assign({ action: "update_enquiry", key: store.get() }, payload))
-    });
+    const api = window.FAV_ADMIN;
+    if (!api || typeof api.backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+    const result = await api.backendSigned(Object.assign({ action: "update_enquiry" }, payload));
+    if (!result.ok) throw new Error(result.error || "Backend rejected the update.");
   }
+  const saveError = err => ["no_session", "signed_out"].includes(String(err && err.message))
+    ? "Your admin session expired. Sign in again and retry."
+    : `Couldn't save: ${err && err.message || "check your connection and try again."}`;
 
   screen.addEventListener("click", async e => {
     const f = e.target.closest("[data-cfilter]");
@@ -229,7 +218,7 @@
       await save({ row: enq.row, note });
       enq.notes = [enq.notes, new Date().toLocaleDateString([], { day: "numeric", month: "short" }) + ": " + note].filter(Boolean).join(" | ");
       render();
-    } catch (err) { n.disabled = false; alert("Couldn't save. Check your connection and try again."); }
+    } catch (err) { n.disabled = false; alert(saveError(err)); }
   });
 
   screen.addEventListener("change", async e => {
@@ -252,7 +241,7 @@
       if (s) { await save({ row: enq.row, status: s.value }); enq.status = s.value; }
       else { await save({ row: enq.row, followUp: d.value }); enq.followUp = d.value; }
       render();
-    } catch (err) { el.disabled = false; alert("Couldn't save. Check your connection and try again."); }
+    } catch (err) { el.disabled = false; alert(saveError(err)); }
   });
 
   $("#cust-refresh").addEventListener("click", refresh);

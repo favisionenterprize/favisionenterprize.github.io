@@ -1,8 +1,8 @@
 // Leads (admin → 📥 Leads): every lead in one list, an alert the moment a new one lands,
 // and one tap to WhatsApp, text or call. Modelled on lead-inbox apps such as Privyr.
 //  - Sources: website quote form, product enquiries, WhatsApp taps, AI Studio, Room Designer,
-//    checkout orders and invoice requests (all from the backend Sheet, same admin key as
-//    Orders/Customers), plus leads typed in here from Facebook Marketplace, Instagram, TikTok,
+//    checkout orders and invoice requests (all from the backend Sheet via the signed-in admin session),
+//    plus leads typed in here from Facebook Marketplace, Instagram, TikTok,
 //    X, calls, walk-ins and referrals ("+ Add a lead" saves them to the same Enquiries tab).
 //  - Alerts: while the admin is open, it checks every minute. A new lead plays a sound,
 //    shows a browser notification, a toast and a red count on the dashboard button.
@@ -18,13 +18,11 @@
   if (!C || !screen) return;
   const esc = C.escapeHtml;
   const money = n => C.formatPrice(Math.round((Number(n) || 0) * 100) / 100);
-  const KEY_STORE = "fav-orders-key"; // shared with orders.js / customers.js
   const TEAM_STORE = "fa-leads-team", SEEN_STORE = "fa-leads-seen", RR_STORE = "fa-leads-rr";
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   };
-  const key = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } };
   const POLL_MS = 60000;
   const STATUSES = ["New", "Contacted", "Quoted", "Won", "Lost"];
   const SOURCES = {
@@ -79,9 +77,11 @@
 
   async function fetchLeads() {
     await settings();
-    if (!endpoint || !key()) return null;
-    const res = await fetch(`${endpoint}?action=customers&key=${encodeURIComponent(key())}`).then(r => r.json());
-    if (!res.ok) { if (res.error === "not allowed") throw new Error("key"); throw new Error(res.error || "error"); }
+    if (!endpoint) return null;
+    const api = window.FAV_ADMIN;
+    if (!api || typeof api.backendSigned !== "function") throw new Error("signed admin client unavailable");
+    const res = await api.backendSigned({ action: "customers" });
+    if (!res.ok) throw new Error(res.error || "error");
     return flatten(res.customers);
   }
 
@@ -104,7 +104,7 @@
   const unseenNew = () => { const seen = new Set(ls.get(SEEN_STORE, [])); return leads.filter(l => l.status === "New" && !seen.has(l.k)); };
   function markSeen() { ls.set(SEEN_STORE, leads.map(l => l.k).slice(0, 3000)); badge(0); }
 
-  // Throws on a bad key so refresh() can ask again; the timer swallows errors.
+  // Throws on an expired session so refresh() can prompt the admin to sign in again.
   async function poll(fromOpen) {
     const list = await fetchLeads();
     if (!list) return;
@@ -130,15 +130,35 @@
   }
   function startPolling() {
     if (timer) return;
-    timer = setInterval(() => poll(false).catch(() => {}), POLL_MS);
-    setTimeout(() => poll(false).catch(() => {}), 4000);
+    const reportError = error => {
+      if (["no_session", "signed_out"].includes(String(error && error.message))) {
+        clearInterval(timer);
+        timer = null;
+        if (!screen.hidden) renderAuth();
+        return;
+      }
+      if (!screen.hidden) {
+        let notice = $("#leads-poll-error");
+        if (!notice) {
+          notice = document.createElement("p");
+          notice.id = "leads-poll-error";
+          notice.className = "error";
+          $("#leads-body").prepend(notice);
+        }
+        notice.textContent = `Automatic lead refresh failed: ${error && error.message || "backend unavailable"}.`;
+      }
+    };
+    timer = setInterval(() => poll(false).catch(reportError), POLL_MS);
+    setTimeout(() => poll(false).catch(reportError), 4000);
   }
 
   // ---------- distribution ----------
   const team = () => ls.get(TEAM_STORE, { members: [], auto: false });
   async function saveNote(row, payload) {
-    await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(Object.assign({ action: "update_enquiry", key: key(), row }, payload)) });
+    const api = window.FAV_ADMIN;
+    if (!api || typeof api.backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+    const result = await api.backendSigned(Object.assign({ action: "update_enquiry", row }, payload));
+    if (!result.ok) throw new Error(result.error || "Backend rejected the update.");
   }
   async function assign(l, name) {
     if (!l.editable) return;
@@ -183,18 +203,15 @@
     if (!loaded) body.innerHTML = `<p class="muted">Loading leads…</p>`;
     try { await settings(); } catch (e) { body.innerHTML = `<div class="card"><p class="error">Couldn't read the site settings. Check your connection and tap Refresh.</p></div>`; return; }
     if (!endpoint) { body.innerHTML = `<div class="card narrow"><h2>Connect the backend first</h2><p class="muted">Leads come from your Google Sheet backend (backend/README.md).</p></div>`; return; }
-    if (!key()) return renderKey();
     try { await poll(true); render(); markSeen(); startPolling(); } catch (e) {
-      if (String(e.message) === "key") { try { localStorage.removeItem(KEY_STORE); } catch (x) { /* */ } return renderKey("That admin key didn't work. Paste it again."); }
+      if (["no_session", "signed_out"].includes(String(e.message))) return renderAuth();
       body.innerHTML = `<div class="card"><p class="error">Couldn't load leads from the backend. Check your connection and tap Refresh.</p></div>`;
     }
   }
 
-  function renderKey(msg) {
-    $("#leads-body").innerHTML = `<div class="card narrow"><h2>Enter your admin key</h2>
-      <p class="muted">Same key as Orders and Customers: Apps Script → <b>Project Settings → Script properties → ADMIN_KEY</b>.</p>
-      <form id="leads-key-form" class="stack"><label class="field"><span>Admin key</span><input id="leads-key" type="password" autocomplete="off" required></label>
-      ${msg ? `<p class="error">${esc(msg)}</p>` : ""}<button class="btn btn-primary btn-block" type="submit">Show my leads</button></form></div>`;
+  function renderAuth() {
+    $("#leads-body").innerHTML = `<div class="card narrow"><h2>Sign in to view leads</h2>
+      <p class="muted">Leads uses your email/password admin session. Return to the admin sign-in screen, sign in, then refresh this page.</p></div>`;
   }
 
   function render() {
@@ -310,7 +327,7 @@
       if (!note) return;
       const l = leadOf(n); n.disabled = true;
       try { await saveNote(l.row, { note }); l.notes = [l.notes, new Date().toLocaleDateString([], { day: "numeric", month: "short" }) + ": " + note].filter(Boolean).join(" | "); render(); }
-      catch (x) { n.disabled = false; alert("Couldn't save. Check your connection and try again."); }
+      catch (x) { n.disabled = false; alert(["no_session", "signed_out"].includes(String(x.message)) ? "Your admin session expired. Sign in again and retry." : `Couldn't save: ${x.message || "check your connection and try again."}`); }
     }
   });
 
@@ -326,16 +343,11 @@
       else if (el.classList.contains("lead-assign")) await assign(l, el.value);
       else { await saveNote(l.row, { followUp: el.value }); l.followUp = el.value; }
       render();
-    } catch (x) { el.disabled = false; alert("Couldn't save. Check your connection and try again."); }
+    } catch (x) { el.disabled = false; alert(["no_session", "signed_out"].includes(String(x.message)) ? "Your admin session expired. Sign in again and retry." : `Couldn't save: ${x.message || "check your connection and try again."}`); }
   });
 
   screen.addEventListener("submit", async e => {
     const f = e.target;
-    if (f.id === "leads-key-form") {
-      e.preventDefault();
-      try { localStorage.setItem(KEY_STORE, $("#leads-key").value.trim()); } catch (x) { /* */ }
-      return refresh();
-    }
     if (f.id === "leads-team-form") {
       e.preventDefault();
       const tm = team(), name = f.elements.name.value.trim();
@@ -352,7 +364,7 @@
         if (window.FAV_ADMIN && window.FAV_ADMIN.toast) window.FAV_ADMIN.toast("Lead saved ✓");
         render();
         setTimeout(refresh, 2500);
-      } catch (x) { btn.disabled = false; btn.textContent = "Save lead"; alert("Couldn't save. Check your connection and try again."); }
+      } catch (x) { btn.disabled = false; btn.textContent = "Save lead"; alert(["no_session", "signed_out"].includes(String(x.message)) ? "Your admin session expired. Sign in again and retry." : `Couldn't save: ${x.message || "check your connection and try again."}`); }
     }
   });
 
@@ -362,15 +374,16 @@
     await settings();
     if (!endpoint) throw new Error("The backend isn't connected yet");
     if (!l || !String(l.name || "").trim()) throw new Error("A lead needs a name");
-    await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ name: l.name, organisation: l.organisation || "", phone: l.phone || "", product: l.product || "", quantity: l.quantity || "", message: l.message || "", source: l.source || "other" }) });
+    const api = window.FAV_ADMIN;
+    if (!api || typeof api.backendSigned !== "function") throw new Error("Signed admin client unavailable.");
+    const result = await api.backendSigned({ action: "create_enquiry", name: l.name, organisation: l.organisation || "",
+      phone: l.phone || "", product: l.product || "", quantity: l.quantity || "", message: l.message || "", source: l.source || "other" });
+    if (!result.ok) throw new Error(result.error || "Backend rejected the lead.");
     if (loaded) setTimeout(() => poll(false).catch(() => {}), 2500);
   }
 
   const rb = $("#leads-refresh"); if (rb) rb.addEventListener("click", refresh);
   document.addEventListener("click", e => { if (e.target.closest("[data-leads]")) { e.preventDefault(); open(); } });
-  // Check for new leads as soon as the admin has a key (saved once in Orders, Customers or here).
-  if (key()) startPolling();
 
   window.FAV_LEADS = { open, refresh, add: addLead, _test: { flatten, poll, get: () => leads } };
 })();
