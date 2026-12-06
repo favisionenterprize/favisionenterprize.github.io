@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-05T18:31:16Z",
- "mode": "local",
+ "generated": "2026-12-06T10:14:36Z",
+ "mode": "full",
  "score": 96,
- "prev_score": 80,
+ "prev_score": 96,
  "counts": {
   "high": 0,
   "medium": 0,
@@ -85,8 +85,8 @@
     "Service",
     "WebSite"
    ],
-   "bytes": 516504,
-   "requests": 14,
+   "bytes": 800425,
+   "requests": 15,
    "redirect": false,
    "in_sitemap": true
   },
@@ -104,7 +104,7 @@
     "ItemList",
     "ListItem"
    ],
-   "bytes": 263390,
+   "bytes": 265789,
    "requests": 8,
    "redirect": false,
    "in_sitemap": true
@@ -120,7 +120,7 @@
     "Smart help for your home, school and business"
    ],
    "schema": [],
-   "bytes": 360015,
+   "bytes": 362414,
    "requests": 10,
    "redirect": false,
    "in_sitemap": true
@@ -152,7 +152,7 @@
     "Shop our TikTok furniture"
    ],
    "schema": [],
-   "bytes": 291648,
+   "bytes": 294047,
    "requests": 9,
    "redirect": false,
    "in_sitemap": true
@@ -168,7 +168,7 @@
     "See it in action"
    ],
    "schema": [],
-   "bytes": 246899,
+   "bytes": 249298,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -204,7 +204,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 726807,
+   "bytes": 726432,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -226,7 +226,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 385301,
+   "bytes": 384751,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -248,7 +248,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 985365,
+   "bytes": 984706,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -270,7 +270,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 285052,
+   "bytes": 284694,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -292,7 +292,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 341518,
+   "bytes": 341174,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -314,7 +314,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 417238,
+   "bytes": 416407,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -336,7 +336,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 240143,
+   "bytes": 239476,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -358,7 +358,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 154764,
+   "bytes": 154348,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -380,7 +380,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 611648,
+   "bytes": 611274,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -402,7 +402,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 720308,
+   "bytes": 719783,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -424,7 +424,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 731073,
+   "bytes": 730353,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -446,7 +446,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 498249,
+   "bytes": 498863,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -468,7 +468,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 286549,
+   "bytes": 285880,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -490,7 +490,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 208100,
+   "bytes": 207401,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -512,7 +512,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 168536,
+   "bytes": 168034,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -534,7 +534,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 267152,
+   "bytes": 266758,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -556,7 +556,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 148514,
+   "bytes": 148138,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -578,7 +578,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 124489,
+   "bytes": 123801,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -600,7 +600,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 295419,
+   "bytes": 295292,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -622,7 +622,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 303978,
+   "bytes": 303214,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -644,7 +644,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 239948,
+   "bytes": 239307,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -667,7 +667,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 398686,
+   "bytes": 398122,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -690,7 +690,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 660153,
+   "bytes": 660107,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -713,7 +713,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 505252,
+   "bytes": 505095,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -735,7 +735,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 484027,
+   "bytes": 483569,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -757,7 +757,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 283634,
+   "bytes": 283255,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -779,7 +779,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 409749,
+   "bytes": 409080,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -801,7 +801,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 276250,
+   "bytes": 275866,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -823,7 +823,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 232754,
+   "bytes": 232303,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -845,7 +845,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 227214,
+   "bytes": 226560,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -867,7 +867,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 381312,
+   "bytes": 380747,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -889,7 +889,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 297587,
+   "bytes": 297117,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -912,7 +912,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 648585,
+   "bytes": 648163,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -934,7 +934,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 753622,
+   "bytes": 753027,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -956,7 +956,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 760330,
+   "bytes": 759899,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -978,7 +978,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 764632,
+   "bytes": 764314,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1000,7 +1000,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 748259,
+   "bytes": 747520,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1022,7 +1022,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 770443,
+   "bytes": 770787,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1044,7 +1044,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 776902,
+   "bytes": 777466,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1066,7 +1066,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 779890,
+   "bytes": 780221,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1088,7 +1088,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 747335,
+   "bytes": 746853,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1253,7 +1253,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "keywords": []
      },
      {
@@ -1274,7 +1274,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "keywords": []
      },
      {
@@ -1295,7 +1295,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.3,
+      "secs": 0.2,
       "keywords": []
      },
      {
@@ -1350,7 +1350,7 @@
       "kb": 4,
       "requests": 4,
       "img_no_alt": 0,
-      "secs": 0.5,
+      "secs": 0.4,
       "keywords": [
        "furniture shop Accra"
       ]
@@ -1477,7 +1477,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 1.5,
+      "secs": 1.7,
       "keywords": []
      },
      {
@@ -1508,7 +1508,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.4,
+      "secs": 1.5,
       "keywords": []
      },
      {
@@ -1568,7 +1568,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.6,
+      "secs": 1.5,
       "keywords": []
      }
     ],
@@ -1942,6 +1942,11 @@
   },
   {
    "d": "2026-12-05",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-06",
    "score": 96,
    "ai": 0
   }
