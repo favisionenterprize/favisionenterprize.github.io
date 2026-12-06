@@ -2275,15 +2275,15 @@ window.FAV_DATA = {
       "category": "Living Room",
       "type": "Sofa",
       "marketplace_category": "Home & Garden > Furniture > Sofas",
-      "price_ghs": 8500,
+      "price_ghs": 18500,
       "negotiable": true,
       "icon": "🛋️",
       "description": "Premium leather living-room sofa set, designed for elegance and built for comfort. Perfect for homes, offices, lounges and Airbnb setups. Ready stock: order today, enjoy tomorrow.",
       "condition": "Brand New",
-      "custom_order": false,
+      "custom_order": true,
       "in_stock": true,
       "images": [
-        "assets/images/products/fav-016-mp-1.jpg"
+        "assets/images/products/fav-016-mxcfknvn-1.jpg"
       ],
       "highlights": [
         "Premium leather",
@@ -2330,7 +2330,9 @@ window.FAV_DATA = {
           "guess": true
         }
       ],
-      "in_the_box_confirmed": false
+      "in_the_box_confirmed": false,
+      "dimensions": "",
+      "colors": []
     },
     {
       "id": "FAV-017",
