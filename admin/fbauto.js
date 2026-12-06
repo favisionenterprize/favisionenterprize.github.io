@@ -51,6 +51,7 @@
   const MK = () => window.FAV_MKAUTO;            // Marketplace sync: scan, list missing products, buyer messages (admin/mkauto.js + extension/marketplace.js)
   const PRO = () => window.FAV_PROFILES;
   const VIRAL = () => window.FAV_VIRAL;          // Go-viral settings checklist (admin/viral.js), Engagement tab under the Profile check
+  const MONETIZATION = () => window.FAV_MONETIZATION; // Facebook Page monetization tracker (admin/monetization.js), Engagement tab
   const TTC = () => window.FAV_TTCAPS;
   const FX = () => window.FAV_FIXALL;            // Fix all tab: Facebook Page, Instagram, X, Marketplace, website (admin/fixall.js + extension/fixall.js)
   const RLY = () => window.FAV_RELAY;            // Profile relay: profiles take turns joining, then each Page posts (admin/relay.js)
@@ -298,7 +299,7 @@
     } else if (Array.isArray(job.q)) job.q.forEach(it => { if (it.img || it.imgs) it.stamp = it.stamp || "off"; });   // P1 switched off in 🧭 AI Plan
     // First comment under each Facebook group post (where are you seeing this from + like & follow).
     if (job.kind === "post") { job.sw_on = S.settings.switch_on !== false; job.sw_profiles = S.settings.switch_profiles || []; job.sw_max = S.settings.switch_max || 3; brandRoute(job); if (job.q && job.q[0] && job.q[0].url) url = job.q[0].url; }
-    // (another brand's post gets its own name in the ask and no F.A Vision links)
+    // Other-brand posts keep their own identity; Facebook uses their site or the shared F.A Vision site.
     if (job.kind === "post" && Array.isArray(job.q) && window.FAV_CAPTIONS) job.q.forEach(x => { if (!x.comment) x.comment = window.FAV_CAPTIONS.comment("fb", "this post", x.brand && window.FAV_BRANDS ? window.FAV_BRANDS.list().find(b => b.id === x.brand) : null); });
     if (BRAND_NET[job.kind]) {
       brandHold(job);
@@ -1080,7 +1081,7 @@
 
   function render() {
     if (!S) return;
-    const body = tab === "facebook" ? renderFacebook() : tab === "instagram" ? (IG() ? IG().renderTab() : "") : tab === "now" ? renderNow() : tab === "social" ? (SOC() ? SOC().renderTab() : "") : tab === "ttcap" ? (FX() ? FX().renderTab() : TTC() ? TTC().renderCard() : "") : tab === "videos" ? (VID() ? VID().renderTab() : "") : tab === "engage" ? (PRO() ? PRO().renderCard() : "") + (VIRAL() ? VIRAL().renderCard() : "") + (ENG() ? ENG().renderTab() : "") : tab === "market" ? (MK() ? MK().renderTab() : "") : tab === "boost" ? (window.FAV_TRENDVID ? window.FAV_TRENDVID.renderCard() : "") + (BST() ? BST().renderTab() : "") : renderToday();
+    const body = tab === "facebook" ? renderFacebook() : tab === "instagram" ? (IG() ? IG().renderTab() : "") : tab === "now" ? renderNow() : tab === "social" ? (SOC() ? SOC().renderTab() : "") : tab === "ttcap" ? (FX() ? FX().renderTab() : TTC() ? TTC().renderCard() : "") : tab === "videos" ? (VID() ? VID().renderTab() : "") : tab === "engage" ? (PRO() ? PRO().renderCard() : "") + (VIRAL() ? VIRAL().renderCard() : "") + (MONETIZATION() ? MONETIZATION().renderCard() : "") + (ENG() ? ENG().renderTab() : "") : tab === "market" ? (MK() ? MK().renderTab() : "") : tab === "boost" ? (window.FAV_TRENDVID ? window.FAV_TRENDVID.renderCard() : "") + (BST() ? BST().renderTab() : "") : renderToday();
     $("#fa-body").innerHTML = `<nav class="fa-tabs" role="tablist">${TABS.map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-fa-tab="${k}">${t}</button>`).join("")}</nav>` + body;
   }
 
@@ -1210,7 +1211,7 @@
     $("#top-actions").hidden = false;
     window.scrollTo(0, 0);
     if (location.hash !== "#fbauto") history.replaceState(null, "", "#fbauto");
-    if (!S || (IG() && !IG().state()) || (SOC() && !SOC().state()) || (VID() && !VID().state()) || (ENG() && !ENG().state()) || (MK() && !MK().state())) { $("#fa-body").innerHTML = `<p class="muted">Loading…</p>`; await Promise.all([load(), IG() ? IG().load() : null, SOC() ? SOC().load() : null, VID() ? VID().load().catch(() => null) : null, ENG() ? ENG().load().catch(() => null) : null, MK() ? MK().load().catch(() => null) : null, PRO() ? PRO().load().catch(() => null) : null, VIRAL() ? VIRAL().load().catch(() => null) : null, TTC() ? TTC().load().catch(() => null) : null, FX() ? FX().load().catch(() => null) : null, BST() ? BST().load().catch(() => null) : null, STAMP() ? STAMP().load().catch(() => null) : null, window.FAV_BRANDS ? window.FAV_BRANDS.load().catch(() => null) : null, window.FAV_CAPTIONS && window.FAV_CAPTIONS.loadTrends ? window.FAV_CAPTIONS.loadTrends().catch(() => null) : null]).catch(err => A.toast(A.friendly(err), true)); }
+    if (!S || (IG() && !IG().state()) || (SOC() && !SOC().state()) || (VID() && !VID().state()) || (ENG() && !ENG().state()) || (MK() && !MK().state())) { $("#fa-body").innerHTML = `<p class="muted">Loading…</p>`; await Promise.all([load(), IG() ? IG().load() : null, SOC() ? SOC().load() : null, VID() ? VID().load().catch(() => null) : null, ENG() ? ENG().load().catch(() => null) : null, MK() ? MK().load().catch(() => null) : null, PRO() ? PRO().load().catch(() => null) : null, VIRAL() ? VIRAL().load().catch(() => null) : null, MONETIZATION() ? MONETIZATION().load().catch(() => null) : null, TTC() ? TTC().load().catch(() => null) : null, FX() ? FX().load().catch(() => null) : null, BST() ? BST().load().catch(() => null) : null, STAMP() ? STAMP().load().catch(() => null) : null, window.FAV_BRANDS ? window.FAV_BRANDS.load().catch(() => null) : null, window.FAV_CAPTIONS && window.FAV_CAPTIONS.loadTrends ? window.FAV_CAPTIONS.loadTrends().catch(() => null) : null]).catch(err => A.toast(A.friendly(err), true)); }
     render();
   }
   document.addEventListener("click", e => {
@@ -1225,7 +1226,7 @@
   const wait = setInterval(async () => {
     if (!A.signedIn() || !A.products().length) return;
     clearInterval(wait);
-    try { await Promise.all([load(), IG() ? IG().load() : null, SOC() ? SOC().load() : null, VID() ? VID().load().catch(() => null) : null, ENG() ? ENG().load().catch(() => null) : null, MK() ? MK().load().catch(() => null) : null, PRO() ? PRO().load().catch(() => null) : null, VIRAL() ? VIRAL().load().catch(() => null) : null, TTC() ? TTC().load().catch(() => null) : null, FX() ? FX().load().catch(() => null) : null, BST() ? BST().load().catch(() => null) : null, STAMP() ? STAMP().load().catch(() => null) : null, window.FAV_CAPTIONS && window.FAV_CAPTIONS.loadTrends ? window.FAV_CAPTIONS.loadTrends().catch(() => null) : null]); } catch (err) { return; }
+    try { await Promise.all([load(), IG() ? IG().load() : null, SOC() ? SOC().load() : null, VID() ? VID().load().catch(() => null) : null, ENG() ? ENG().load().catch(() => null) : null, MK() ? MK().load().catch(() => null) : null, PRO() ? PRO().load().catch(() => null) : null, VIRAL() ? VIRAL().load().catch(() => null) : null, MONETIZATION() ? MONETIZATION().load().catch(() => null) : null, TTC() ? TTC().load().catch(() => null) : null, FX() ? FX().load().catch(() => null) : null, BST() ? BST().load().catch(() => null) : null, STAMP() ? STAMP().load().catch(() => null) : null, window.FAV_CAPTIONS && window.FAV_CAPTIONS.loadTrends ? window.FAV_CAPTIONS.loadTrends().catch(() => null) : null]); } catch (err) { return; }
     updateBadge();
     const m = hash.match(/^#favauto-done=(.+)$/);
     if (m) {

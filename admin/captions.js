@@ -37,13 +37,25 @@
   }
 
   // o.brand (Profile relay, admin/relay.js): the brand the post goes out as, from data/brands.json. A brand that
-  // isn't F.A Vision gets its own name and contacts and no F.A Vision links (they'd put F.A Vision's name on it).
+  // isn't F.A Vision gets its own name and contacts; Facebook uses its own website when set, otherwise the shared site.
   const otherBrand = o => !!(o && o.brand && !o.brand.default);
+  function httpsWebsite(value) {
+    try {
+      const url = new URL(String(value || "").trim());
+      if (url.protocol !== "https:" || !url.hostname || url.username || url.password || url.search || url.hash) return "";
+      return (url.origin + url.pathname.replace(/\/+$/, "")) + "/";
+    } catch (e) { return ""; }
+  }
   function facts(p, o) {
-    const B = biz(), s = p && p.seller, br = o && o.brand;
+    o = o || {};
+    const B = biz(), s = p && p.seller, br = o.brand, net = o.net || "fb";
     const wa = local((s && s.whatsapp) || (br && br.whatsapp) || B.whatsapp || "+233207473267");
     const calls = [].concat((s && s.phones) || (br && br.phones && br.phones.length ? br.phones : null) || B.phones || []).map(local).filter(Boolean);
-    const link = otherBrand(o) ? "" : p ? `${site()}p/${p.id}.html` : site();
+    const ownWebsite = httpsWebsite(br && br.website);
+    const sharedWebsite = httpsWebsite(B.website) || site();
+    const link = otherBrand(o)
+      ? (net === "fb" || net === "share" ? (ownWebsite || (p ? `${sharedWebsite}p/${p.id}.html` : sharedWebsite)) : "")
+      : p ? `${sharedWebsite}p/${p.id}.html` : sharedWebsite;
     return { B, s, wa, calls, link, br };
   }
 
@@ -68,7 +80,7 @@
     ];
     if (!f.s && !otherBrand(o)) list.push(`Visit our showroom at Odorkor (Tarazzo Road, opposite Pacific) or WhatsApp ${f.wa}.`, `Follow us for more and WhatsApp ${f.wa} to order 🛋️`);
     if (otherBrand(o)) list.push(`Follow ${f.br.name} for more and WhatsApp ${f.wa} to order.`);
-    return pick(link ? list : list.filter(x => !/\btap\s/i.test(x)));   // no link (another brand): drop the "tap <link>" lines
+    return pick(link ? list : list.filter(x => !/\btap\s/i.test(x)));   // without a site link, drop the "tap <link>" lines
   }
 
   // ---------------------------------------------------------------- hashtags
@@ -172,7 +184,7 @@
   // ---------------------------------------------------------------- one product
   // "What's in the box?" posts (box ads, scripts/make_box_ads.py): contents, size, price, packaging, call to action.
   function box(p, o) {
-    const f = facts(p), net = o.net || "fb", name = short(p);
+    const f = facts(p, o), net = o.net || "fb", name = short(p);
     const items = (p.in_the_box || []).filter(x => x && x.item);
     const word = /bag/i.test(p.box_title || "") ? "bag" : /carton/i.test(p.box_title || "") ? "carton" : /pack/i.test(p.box_title || "") ? "pack" : "box";
     let price = money(p.price_ghs);

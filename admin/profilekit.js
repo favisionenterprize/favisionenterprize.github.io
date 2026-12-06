@@ -1,5 +1,6 @@
 // "🪪 Profile kit" screen (dashboard button, deep link #profilekit, data data/profile-kits.json).
 // The 8 "profile rebuild" prompts, run per brand (data/brands.json) × platform with that brand's own facts only:
+// Facebook uses the brand's website when configured, otherwise the shared F.A Vision frontend.
 //   rebuild (full profile rebuild plan), bio (bio lab: 10 options, top 3 ranked, each = promise + proof + reason
 //   to follow + CTA, within the platform's limit: IG 150, TikTok 80, X 160, Facebook 101, YouTube 1000),
 //   highlights (IG highlights / YouTube playlists / TikTok playlists map), pinned (pinned trio: authority anchor,
@@ -66,13 +67,27 @@
   function facts(pr) {
     const b = pr.brand, lp = n => (window.FAV_CONFIG && window.FAV_CONFIG.localPhone && n ? window.FAV_CONFIG.localPhone(n) : n || "");
     const prods = ((A().products && A().products()) || []).filter(p => !p.placeholder && (b.default ? !p.seller : p.seller && new RegExp((b.short || b.name).split(" ")[0], "i").test(p.seller.name)));
+    let facebookWebsite = "";
+    if (sel.net === "facebook") {
+      const business = A().business ? A().business() : {};
+      const candidate = String(b.website || business.website || SITE).trim();
+      try {
+        const url = new URL(candidate);
+        if (url.protocol === "https:" && url.hostname && !url.username && !url.password && !url.search && !url.hash) facebookWebsite = url.href;
+      } catch (e) { /* the shared website below remains the safe fallback */ }
+      if (!facebookWebsite) facebookWebsite = SITE;
+    }
     const lines = [
       `Brand: ${pr.name}${pr.name !== b.name ? ` (a profile of ${b.name})` : ""}`,
       `Sells: ${b.sells || b.category || ""}`, `Place: ${b.place || ""}`, b.tagline ? `Tagline: ${b.tagline}` : "",
       b.voice ? `Voice: ${b.voice}` : "", b.whatsapp ? `WhatsApp: ${lp(b.whatsapp)}` : "", b.email ? `Email: ${b.email}` : "",
       pr.handles[sel.net] ? `Handle on ${NETS[sel.net].label}: ${pr.handles[sel.net]}` : `No ${NETS[sel.net].label} account yet`,
       b.colors ? `Brand colours: ${Object.entries(b.colors).map(([k, v]) => k + " " + v).join(", ")}` : "",
-      b.default ? `Website: ${SITE} · free Room Designer: ${SITE}/studio/ · TikTok shop page: ${SITE}/tiktok/ · showroom Tarazzo Road, opposite Pacific, Odorkor` : "Website: none of its own (do not use F.A Vision's links)",
+      sel.net === "facebook"
+        ? b.default
+          ? `Website: ${facebookWebsite} · free Room Designer: ${SITE}/studio/ · TikTok shop page: ${SITE}/tiktok/ · showroom Tarazzo Road, opposite Pacific, Odorkor`
+          : `Website: ${facebookWebsite}${!b.website ? " (shared F.A Vision frontend until this profile's own site is ready)" : ""}`
+        : b.default ? `Website: ${SITE} · free Room Designer: ${SITE}/studio/ · TikTok shop page: ${SITE}/tiktok/ · showroom Tarazzo Road, opposite Pacific, Odorkor` : "Website: none of its own (do not use F.A Vision's links)",
       prods.length ? `Products (name, price): ${prods.slice(0, 12).map(p => `${String(p.name).split(" — ")[0]} GH₵${p.price_ghs}${p.id === "FAV-014" ? " a set, GH₵640 each from 50" : ""}`).join("; ")}` : "",
       (b.hashtags || []).length ? `Own hashtags: ${b.hashtags.join(" ")}` : ""
     ];

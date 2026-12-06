@@ -5,6 +5,7 @@
 // admin only prepares them and records the handle + status.
 // FAV_BRANDS.detect(text) → the brand a post belongs to: a post that names another brand (its `match` words
 // or contacts) and does NOT carry F.A Vision's name or contacts belongs to that brand; otherwise F.A Vision.
+// Facebook posts keep using the shared F.A Vision website until a brand's own website is saved here.
 (function () {
   "use strict";
   const $ = s => document.querySelector(s);
@@ -37,9 +38,17 @@
   }
   async function load(force) { if (!B || force) { try { B = norm(await A().readJsonFile(FILE, { brands: [] })); } catch (e) { B = B || norm(null); } } return B; }
   function signals(b) {
-    const words = (b.match || []).map(w => String(w).toLowerCase()).filter(w => w && !/^\+?\d[\d ]+$/.test(w));
+    const isHost = w => /^(?:https?:\/\/)?(?:www\.)?[\w-]+(?:\.[\w-]+)+(?:\/.*)?$/i.test(w);
+    const words = (b.match || []).map(w => String(w).toLowerCase()).filter(w => w && !/^\+?\d[\d ]+$/.test(w) && !isHost(w));
     const nums = [...(b.phones || []), b.whatsapp, ...(b.match || []).filter(w => /^\+?\d[\d ]+$/.test(w))].map(digits).filter(x => x.length >= 9);
     return { words, nums };
+  }
+  function validWebsite(value) {
+    if (!String(value || "").trim()) return true;
+    try {
+      const url = new URL(String(value).trim());
+      return url.protocol === "https:" && !!url.hostname && !url.username && !url.password && !url.search && !url.hash;
+    } catch (e) { return false; }
   }
   function detect(text, list) {
     const all = list ? norm({ brands: JSON.parse(JSON.stringify(list)) }).brands : (B ? B.brands : []);
@@ -65,7 +74,7 @@
     screen = document.createElement("main");
     screen.className = "screen"; screen.id = "screen-brands"; screen.hidden = true;
     screen.innerHTML = `<div class="dash-head"><div><h1>🏷 Brands</h1>
-      <p class="muted">Each of your businesses, its brand kit and its social accounts. Posting is brand-specific: a post that names another brand and doesn't carry F.A Vision's contacts goes out on that brand's own Page and accounts. You create new accounts yourself; each one below has everything ready to copy.</p></div>
+      <p class="muted">Each business has its own identity, brand kit and social accounts. Facebook posts use the selected brand's name, contacts, colours and stamped visuals; its website can be set below, or the shared F.A Vision website is used until its own frontend is ready.</p></div>
       <div class="dash-head-actions"><button class="btn btn-ghost btn-sm" data-go="dash">← My products</button></div></div>
       <div id="br-body"><p class="muted">Loading…</p></div>`;
     const last = [...document.querySelectorAll("main.screen")].pop();
@@ -127,7 +136,9 @@
         <div class="br-sec"><h3>Contacts and how its posts are recognised</h3><div class="br-row">
           <label>Phones (comma-separated)<input data-f="phones" value="${esc((b.phones || []).join(", "))}" placeholder="e.g. 024 000 0000"></label>
           <label>WhatsApp<input data-f="whatsapp" value="${esc(b.whatsapp || "")}" placeholder="e.g. +233240000000"></label>
+          <label>Website for this brand (optional)<input data-f="website" type="url" value="${esc(b.website || "")}" placeholder="https://example.com/"></label>
           <label>Words that mark a post as ${esc(b.short || b.name)}'s<input data-f="match" value="${esc((b.match || []).join(", "))}"></label></div>
+          <p class="muted fa-small">Facebook uses the F.A Vision website when this is blank. Enter a public HTTPS website here when this brand's own frontend is ready.</p>
           ${!b.default && !b.whatsapp ? `<div class="br-warn">${esc(b.name)} has no phone/WhatsApp yet, so its posts can't carry its own contact. Add it here.</div>` : ""}</div>
         <div class="br-sec"><h3>Social accounts</h3>${Object.keys(NETS).map(n => { const a = b.accounts[n]; return `<div class="br-acc" data-net="${n}">
           <span>${esc(NETS[n].label)}</span><input data-a="handle" value="${esc(a.handle || "")}" placeholder="handle or Page name">
@@ -147,6 +158,8 @@
     if (e.target.closest("[data-br-pack]")) { const b = brandOf(e.target), n = e.target.closest("[data-net]").dataset.net; B.brands.forEach(x => { if (x !== b) delete x.__open; }); b.__open = b.__open === n ? null : n; render(); return; }
     if (e.target.closest("[data-br-save]")) {
       const mine = JSON.parse(JSON.stringify(B.brands, (k, v) => k === "__open" ? undefined : v));
+      const invalid = mine.find(b => !validWebsite(b.website));
+      if (invalid) { toast(`Enter a valid HTTPS website for ${invalid.name}.`, true); return; }
       if (A().busy) A().busy("Saving brands…");
       try {
         B = norm(await A().saveJson(FILE, cur => { cur = norm(cur); const by = Object.fromEntries(mine.map(b => [b.id, b])); cur.brands = cur.brands.map(b => by[b.id] ? Object.assign(b, by[b.id]) : b); return cur; }, "Brands: updated by Alexander", { brands: [] }));
@@ -161,6 +174,7 @@
     const f = e.target.dataset.f, a = e.target.dataset.a;
     if (f === "phones" || f === "match") b[f] = e.target.value.split(",").map(x => x.trim()).filter(Boolean);
     else if (f === "whatsapp") { b.whatsapp = e.target.value.trim(); if (b.whatsapp) delete b.contacts_pending; }
+    else if (f === "website") b.website = e.target.value.trim();
     else if (a) { const n = e.target.closest("[data-net]").dataset.net; b.accounts[n][a] = e.target.value.trim(); if (a === "status") { e.target.className = "st-" + e.target.value; if (e.type === "change") { mark(); return render(); } } }
     else return;
     mark();

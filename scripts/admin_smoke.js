@@ -17,7 +17,7 @@ try { ({ chromium } = require("playwright")); } catch (e) {
   }
 }
 const ROOT = path.resolve(__dirname, "..") + "/";
-const SCRIPTS = ["admin/captions.js", "admin/igauto.js", "admin/ttshop.js", "admin/socauto.js", "admin/vidauto.js", "admin/trendvideo.js", "admin/engage.js", "admin/mkauto.js", "admin/profiles.js", "admin/viral.js", "admin/ttcaptions.js", "admin/boost.js", "admin/fixall.js", "admin/brands.js", "admin/aiplan.js", "admin/brandstamp.js", "admin/relay.js", "admin/fbauto.js", "admin/openitems.js", "admin/prime.js"];
+const SCRIPTS = ["admin/captions.js", "admin/igauto.js", "admin/ttshop.js", "admin/socauto.js", "admin/vidauto.js", "admin/trendvideo.js", "admin/engage.js", "admin/mkauto.js", "admin/profiles.js", "admin/viral.js", "admin/monetization.js", "admin/ttcaptions.js", "admin/boost.js", "admin/fixall.js", "admin/brands.js", "admin/aiplan.js", "admin/brandstamp.js", "admin/relay.js", "admin/fbauto.js", "admin/openitems.js", "admin/prime.js"];
 const MIN_TEXT = 150; // a tab with less text than this counts as blank
 
 function extensionRecoverySmoke(startFailures, failureMessage) {
@@ -586,7 +586,7 @@ async function autopilot(browser, day) {
     // captions per brand
     const br = id => window.FAV_BRANDS.list().find(b => b.id === id);
     const fav = RL._test.captionFor(desk, br("fa-vision"), "Fa Vision Furnitures"), ot = RL._test.captionFor(desk, br("oteng-furniture"), "Oteng Furniture"), ag = RL._test.captionFor(wc, br("agoodmann-ventures"), "Agoodmann Ventures");
-    out.cap = { favSign: fav.includes(RL.SIGNOFF), favOk: CAP.check(fav, { net: "fb" }).ok, otOk: CAP.check(ot, { net: "fb" }).ok, otNoFav: !/F\.?A Vision|favision/i.test(ot), otNum: /057 264 6176|\+233572646176/.test(ot), agOk: CAP.check(ag, { net: "fb" }).ok, agNoFav: !/F\.?A Vision|favision|057 264 6176|020 747 3267|\+233572646176|\+233207473267/i.test(ag), agNum: /027 747 7752|\+233277477752/.test(ag), agName: /AGOODMANN/i.test(ag) };
+    out.cap = { favSign: fav.includes(RL.SIGNOFF), favOk: CAP.check(fav, { net: "fb" }).ok, otOk: CAP.check(ot, { net: "fb" }).ok, otNoFavName: !/F\.?A Vision Enterprise/i.test(ot), otWebsite: /favisionenterprize\.github\.io/i.test(ot), otNum: /057 264 6176|\+233572646176/.test(ot), agOk: CAP.check(ag, { net: "fb" }).ok, agNoFavName: !/F\.?A Vision Enterprise|057 264 6176|020 747 3267|\+233572646176|\+233207473267/i.test(ag), agWebsite: /favisionenterprize\.github\.io/i.test(ag), agNum: /027 747 7752|\+233277477752/.test(ag), agName: /AGOODMANN/i.test(ag) };
     const many = Array.from({ length: 12 }, () => RL._test.captionFor(desk, br("fa-vision"), "F.A Vision Enterprise"));
     out.cap.unique = new Set(many).size;
     // the relay job: begin → grow job with relay, profiles ticked by default, membership answers per Page
@@ -612,7 +612,7 @@ async function autopilot(browser, day) {
   if (!rel.card || rel.card.brands !== 4 || rel.card.profs !== 8 || rel.card.on !== 6 || rel.card.thumbs < 4 || rel.card.agoodWarn) problems.push("Profile relay card: expected 4 brands with stamped previews, 8 profiles (6 ticked), no AGOODMANN warning (its Page is set): " + JSON.stringify(rel.card));
   if (!rel.rulesNote) problems.push("Posting rules note missing on the Facebook tab");
   const cp = rel.cap || {};
-  if (!cp.favSign || !cp.favOk || !cp.otOk || !cp.otNoFav || !cp.otNum || !cp.agOk || !cp.agNoFav || !cp.agNum || !cp.agName || cp.unique < 12) problems.push("Profile relay captions: FA Vision sign-off, gate ok, Oteng without F.A Vision's name but with its numbers, AGOODMANN with only its own name and contacts, all different: " + JSON.stringify(cp));
+  if (!cp.favSign || !cp.favOk || !cp.otOk || !cp.otNoFavName || !cp.otWebsite || !cp.otNum || !cp.agOk || !cp.agNoFavName || !cp.agWebsite || !cp.agNum || !cp.agName || cp.unique < 12) problems.push("Profile relay captions: each Facebook brand has its own identity and contacts plus the shared website fallback, all different: " + JSON.stringify(cp));
   const gr = rel.grow;
   if (!gr || gr.profiles.join() !== "Alexander Awuku,F.A Vision Enterprise,Fa Vision Furnitures,Oteng Furniture,Agoodmann Ventures,Manye Oye Rehoboth" || gr.limit !== 40 || !gr.dry || !gr.qaKeys.includes("Agoodmann Ventures") || !/TWYFORD/.test(gr.agoodWhat || "") || gr.manyeWa !== "+233535700722") problems.push("Profile relay join job wrong: " + JSON.stringify(gr));
   const pl = rel.plans || [];
@@ -1562,11 +1562,17 @@ async function brands(browser, shot) {
   const pk = await page.evaluate(i => (document.querySelector(`.br-card[data-bi="${i}"] .br-pack`) || {}).innerText || "", ot);
   if (!/Setup pack: Instagram/.test(pk) || !/instagram\.com\/accounts\/emailsignup|Open Instagram signup/.test(pk)) problems.push("Instagram setup pack didn't open: " + pk.slice(0, 120));
   await page.fill(`.br-card[data-bi="${ot}"] input[data-f="whatsapp"]`, "+233240000000");
+  await page.fill(`.br-card[data-bi="${ot}"] input[data-f="website"]`, "http://insecure.example/");
+  await page.click("[data-br-save]"); await page.waitForTimeout(100);
+  const rejectedSite = await page.evaluate(() => ({ website: window.__disk().brands.find(b => b.id === "oteng-furniture").website, errors: window.__toasts.filter(t => t.startsWith("✗")) }));
+  if (rejectedSite.website || !rejectedSite.errors.some(t => /valid HTTPS website/.test(t))) problems.push("insecure brand website was not rejected: " + JSON.stringify(rejectedSite));
+  await page.evaluate(() => { const i = window.__toasts.findIndex(t => /valid HTTPS website/.test(t)); if (i >= 0) window.__toasts.splice(i, 1); });
+  await page.fill(`.br-card[data-bi="${ot}"] input[data-f="website"]`, "https://oteng.example/");
   await page.fill(`.br-card[data-bi="${ot}"] [data-net="instagram"] input[data-a="handle"]`, "otengfurniture");
   await page.selectOption(`.br-card[data-bi="${ot}"] [data-net="instagram"] select[data-a="status"]`, "live");
   await page.click("[data-br-save]"); await page.waitForTimeout(200);
   const sv = await page.evaluate(() => window.__disk().brands.find(b => b.id === "oteng-furniture"));
-  if (sv.whatsapp !== "+233240000000" || sv.accounts.instagram.status !== "live" || sv.accounts.instagram.handle !== "otengfurniture" || "__open" in sv) problems.push("brand edits didn't save: " + JSON.stringify([sv.whatsapp, sv.accounts.instagram]));
+  if (sv.whatsapp !== "+233240000000" || sv.website !== "https://oteng.example/" || sv.accounts.instagram.status !== "live" || sv.accounts.instagram.handle !== "otengfurniture" || "__open" in sv) problems.push("brand edits didn't save: " + JSON.stringify([sv.whatsapp, sv.website, sv.accounts.instagram]));
   const det = await page.evaluate(() => { const d = t => (window.FAV_BRANDS.detect(t) || {}).id; return {
     ot: d("Oteng Furniture: 3-seater sofa GH₵5,000. WhatsApp 024 000 0000 to order."),
     otNum: d("3-seater sofa GH₵5,000. Order on WhatsApp +233 24 000 0000"),
@@ -1729,6 +1735,18 @@ async function profilekit(browser) {
   await page.click("[data-pk-prompt=bio]"); await page.waitForTimeout(50);
   const pr = await page.evaluate(() => window.__clip.slice(-1)[0] || "");
   want(/80 characters/.test(pr) && /Oteng Furniture/.test(pr) && !/favisionenterprize|F\.A Vision Enterprise\b(?! \()/.test(pr.replace("do not use F.A Vision's links", "")), "Oteng TikTok prompt wrong (limit 80, own facts only): " + pr.slice(0, 300));
+  await page.evaluate(() => window.FAV_PROFILEKIT._test.sel({ brand: "oteng-furniture", net: "facebook" }));
+  await page.click("[data-pk-prompt=bio]"); await page.waitForTimeout(50);
+  const fbpr = await page.evaluate(() => window.__clip.slice(-1)[0] || "");
+  want(/Facebook Page/.test(fbpr) && /favisionenterprize\.github\.io/i.test(fbpr) && /shared F\.A Vision frontend/.test(fbpr), "Oteng Facebook profile prompt should include the shared website fallback: " + fbpr.slice(0, 300));
+  await page.evaluate(() => { const brand = window.FAV_PROFILEKIT._test.brands().brands.find(b => b.id === "oteng-furniture"); brand.website = "https://oteng.example/"; });
+  await page.click("[data-pk-prompt=bio]"); await page.waitForTimeout(50);
+  const customFbpr = await page.evaluate(() => window.__clip.slice(-1)[0] || "");
+  want(/https:\/\/oteng\.example\//.test(customFbpr) && !/shared F\.A Vision frontend/.test(customFbpr), "Oteng Facebook profile prompt should prefer its configured website: " + customFbpr.slice(0, 300));
+  await page.evaluate(() => window.FAV_PROFILEKIT._test.sel({ net: "tiktok" }));
+  await page.click("[data-pk-prompt=bio]"); await page.waitForTimeout(50);
+  const customTtpr = await page.evaluate(() => window.__clip.slice(-1)[0] || "");
+  want(!/oteng\.example/.test(customTtpr) && /do not use F\.A Vision's links/.test(customTtpr), "Facebook website setting should not leak into TikTok profile prompts: " + customTtpr.slice(0, 300));
   // approve M6, write bios (one too long), save #1 to brand
   await page.evaluate(() => { window.FAV_AIPLAN._test.state().rules.find(r => r.id === "M6").status = "approved";
     window.__museReply = () => ({ ok: true, text: JSON.stringify({ options: [{ text: "x".repeat(200), why: "too long" }, { text: "Fresh student desks for every classroom 📚 Delivered in Accra. WhatsApp to order", why: "promise + CTA" }, { text: "Furniture you can trust. WhatsApp us", why: "short" }] }) }); });

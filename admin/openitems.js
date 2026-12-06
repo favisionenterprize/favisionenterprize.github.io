@@ -76,7 +76,7 @@
   function items() {
     const out = [], L = learn();
     const add = o => out.push(Object.assign({ act: o.you ? "you" : "auto" }, o));
-    const FX = window.FAV_FIXALL, TTC = window.FAV_TTCAPS, MK = window.FAV_MKAUTO, PRO = window.FAV_PROFILES, VIR = window.FAV_VIRAL, BR = window.FAV_BRANDS;
+    const FX = window.FAV_FIXALL, TTC = window.FAV_TTCAPS, MK = window.FAV_MKAUTO, PRO = window.FAV_PROFILES, VIR = window.FAV_VIRAL, MON = window.FAV_MONETIZATION, BR = window.FAV_BRANDS;
     const NET = { fb: "Facebook Page", ig: "Instagram", x: "X" };
     if (FX && FX.state && FX.state()) {
       const c = FX.counts();
@@ -114,6 +114,7 @@
     const box = prods.filter(p => (p.in_the_box || []).length && !p.in_the_box_confirmed);
     if (box.length) add({ id: "box", src: "What's in the box", what: `${box.length} product${box.length === 1 ? "'s" : "s'"} box contents are guesses, not confirmed.`, fix: "Check each list against a real carton, fix it, tick ✓ Confirmed.", you: "Only you know what's really in the carton", link: "#boxads" });
     if (VIR && VIR.due) { const n = VIR.due(); if (n) add({ id: "viral", src: "Go-viral settings", what: `${n} account setting check${n === 1 ? " is" : "s are"} due.`, fix: "Open each setting and tick it (shadow-ban check too).", you: "Account settings are yours", link: "#fbauto", tab: "engage" }); }
+    if (MON && MON.due) { const n = MON.due(); if (n) add({ id: "monetization", src: "Monetization", what: `${n} Facebook Page monetization status check${n === 1 ? " is" : "s are"} incomplete.`, fix: "Open Professional dashboard, check enrollment/payout, policies and posting status.", you: "Meta decides eligibility; complete your Page checks and keep original, consistent posting.", link: "#fbauto", tab: "engage" }); }
     if (BR && BR.list) {
       const todo = BR.list().flatMap(b => Object.entries(b.accounts || {}).filter(([, a]) => a && a.status === "to_create").map(([n]) => `${b.short || b.name} ${n}`));
       if (todo.length) add({ id: "brands", src: "Brands", what: `${todo.length} brand account${todo.length === 1 ? "" : "s"} still to create.`, fix: "Each has a setup pack (name, handle, bio, picture, signup link) in 🏷 Brands.", you: "You create accounts yourself", link: "#brands", learned: [L.liveBrands.length ? `brands already live: ${L.liveBrands.join(", ")}` : ""].filter(Boolean) });
