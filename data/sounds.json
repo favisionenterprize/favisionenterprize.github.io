@@ -1,6 +1,6 @@
 {
- "d": "2026-12-05",
- "t": "2026-12-05T04:43:21.712Z",
+ "d": "2026-12-06",
+ "t": "2026-12-06T09:19:40.226Z",
  "settings": {
   "artists_first": true,
   "artists": [
@@ -13,18 +13,18 @@
  },
  "sounds": [
   {
-   "name": "silent nights",
-   "artist": "ByErik ヵ",
+   "name": "two faced",
+   "artist": "purc",
    "platform": "ig",
    "rank": 1,
-   "d": "2026-12-04"
+   "d": "2026-12-06"
   },
   {
-   "name": "Runaway (feat. Pusha T) Kanye West",
-   "artist": "Kanye West",
+   "name": "Outro",
+   "artist": "M83",
    "platform": "ig",
    "rank": 2,
-   "d": "2026-12-04"
+   "d": "2026-12-06"
   }
  ],
  "manual": [],
@@ -2433,14 +2433,6 @@
  "notes": [
   {
    "d": "2026-11-24",
-   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
-  },
-  {
-   "d": "2026-11-24",
-   "text": "couldn't read the Creative Center song list"
-  },
-  {
-   "d": "2026-11-24",
    "platform": "tiktok",
    "text": "3 posts went out without a sound"
   },
@@ -2640,6 +2632,14 @@
    "d": "2026-12-05",
    "platform": "tiktok",
    "text": "2 posts went out without a sound"
+  },
+  {
+   "d": "2026-12-06",
+   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
+  },
+  {
+   "d": "2026-12-06",
+   "text": "couldn't read the Creative Center song list"
   }
  ]
 }
