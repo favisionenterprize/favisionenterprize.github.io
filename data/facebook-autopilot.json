@@ -1140,7 +1140,7 @@
   },
   {
    "id": "963693663767065",
-   "name": "NAKURU  furniture limited",
+   "name": "NAKURU furniture limited",
    "url": "https://www.facebook.com/groups/963693663767065/",
    "active": false,
    "added": "2026-10-26"
@@ -12680,6 +12680,20 @@
    "url": "https://www.facebook.com/groups/2516190868746541/",
    "active": true,
    "added": "2026-12-05"
+  },
+  {
+   "id": "198480334246025",
+   "name": "GH ROOMS ,HOUSES, FLATS, APARTMENTS, LANDS AND STORES FOR RENTS AND SALE",
+   "url": "https://www.facebook.com/groups/198480334246025/",
+   "active": true,
+   "added": "2026-12-06"
+  },
+  {
+   "id": "1750129798371885",
+   "name": "ACCRA TO RENT - Houses, Appartments, Rooms...",
+   "url": "https://www.facebook.com/groups/1750129798371885/",
+   "active": true,
+   "added": "2026-12-06"
   }
  ],
  "posts": [
@@ -23139,7 +23153,7 @@
  ],
  "checks": {
   "grow": "2026-10-26",
-  "sync": "2026-12-05",
+  "sync": "2026-12-06",
   "declines": "2026-10-26"
  },
  "rounds": {
