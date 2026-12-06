@@ -13090,16 +13090,49 @@
    "ok": false,
    "now": true,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:30:15.084Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-002",
+   "p": "FAV-002",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:33:34.312Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-023",
+   "p": "FAV-023",
+   "ok": true,
+   "now": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:37:01.686Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-038",
+   "p": "FAV-038",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:39:41.636Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-032",
+   "p": "FAV-032",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: don meon · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-03",
-   "t": "2026-11-03T17:04:03.444Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-03",
    "t": "2026-11-03T17:04:20.232Z",
@@ -14516,6 +14549,13 @@
    "kind": "x",
    "tried": 4,
    "ok": 0
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:40:01.482Z",
+   "kind": "tiktok",
+   "tried": 4,
+   "ok": 4
   }
  ]
 }
