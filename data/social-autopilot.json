@@ -13050,16 +13050,49 @@
    "p": "FAV-031",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:26:05.339Z",
+   "net": "x",
+   "k": "christmas:box:FAV-037",
+   "p": "FAV-037",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:26:44.044Z",
+   "net": "x",
+   "k": "christmas:box:FAV-038",
+   "p": "FAV-038",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:27:20.269Z",
+   "net": "x",
+   "k": "christmas:box:FAV-039",
+   "p": "FAV-039",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:27:57.659Z",
+   "net": "x",
+   "k": "christmas:box:FAV-041",
+   "p": "FAV-041",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-03",
-   "t": "2026-11-03T16:04:59.791Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-03",
    "t": "2026-11-03T17:04:03.444Z",
@@ -14476,6 +14509,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NBA ”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T09:28:14.418Z",
+   "kind": "x",
+   "tried": 4,
+   "ok": 0
   }
  ]
 }
