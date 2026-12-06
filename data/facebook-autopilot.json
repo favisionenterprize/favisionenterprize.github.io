@@ -1355,8 +1355,9 @@
    "id": "1022710021077310",
    "name": "योगा मार्गी Yoga Margie",
    "url": "https://www.facebook.com/groups/1022710021077310/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "globalyogacommunity",
@@ -1383,8 +1384,9 @@
    "id": "970472610006374",
    "name": "Yoga",
    "url": "https://www.facebook.com/groups/970472610006374/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Not a member of this group"
   },
   {
    "id": "yogaforbeginner",
@@ -1509,8 +1511,9 @@
    "id": "554754680575159",
    "name": "Hong Kong Expats",
    "url": "https://www.facebook.com/groups/554754680575159/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Not a member of this group"
   },
   {
    "id": "1815408142089205",
@@ -23023,6 +23026,276 @@
    "ok": true,
    "now": true,
    "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:15:34.039Z",
+   "p": "FAV-025",
+   "g": "516679296673025",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:16:30.549Z",
+   "p": "FAV-025",
+   "g": "1166899307145476",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:17:03.949Z",
+   "p": "FAV-025",
+   "g": "328463177191460",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:17:40.150Z",
+   "p": "FAV-025",
+   "g": "341270703617649",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:18:06.785Z",
+   "p": "FAV-025",
+   "g": "1022710021077310",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:18:44.405Z",
+   "p": "FAV-025",
+   "g": "globalyogacommunity",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:19:12.856Z",
+   "p": "FAV-025",
+   "g": "646472056138824",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:19:45.009Z",
+   "p": "FAV-025",
+   "g": "881782805675703",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:20:24.985Z",
+   "p": "FAV-025",
+   "g": "970472610006374",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:20:48.586Z",
+   "p": "FAV-025",
+   "g": "yogaforbeginner",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:21:10.887Z",
+   "p": "FAV-025",
+   "g": "543018068696925",
+   "ok": false,
+   "now": true,
+   "why": "Post box didn't open"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:21:40.887Z",
+   "p": "FAV-025",
+   "g": "470515769653849",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:22:31.799Z",
+   "p": "FAV-025",
+   "g": "542555641831285",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:23:37.946Z",
+   "p": "FAV-025",
+   "g": "yogameditationsworld",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:24:11.883Z",
+   "p": "FAV-025",
+   "g": "658778803622704",
+   "ok": false,
+   "now": true,
+   "why": "Post box didn't open"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:25:53.831Z",
+   "p": "FAV-025",
+   "g": "2030712660770111",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:27:28.030Z",
+   "p": "FAV-025",
+   "g": "38047408226",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:28:24.497Z",
+   "p": "FAV-025",
+   "g": "806815676701287",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:28:46.879Z",
+   "p": "FAV-025",
+   "g": "yogameditations",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:29:11.252Z",
+   "p": "FAV-025",
+   "g": "815644013693086",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:29:33.308Z",
+   "p": "FAV-025",
+   "g": "535225393675102",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:29:58.506Z",
+   "p": "FAV-025",
+   "g": "yogacentre",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:30:21.661Z",
+   "p": "FAV-025",
+   "g": "YogaWithMasterAvi",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:30:45.710Z",
+   "p": "FAV-025",
+   "g": "hongkongfoodies",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:31:32.268Z",
+   "p": "FAV-025",
+   "g": "774721909803495",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:31:57.559Z",
+   "p": "FAV-025",
+   "g": "expathongkong",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:32:25.546Z",
+   "p": "FAV-025",
+   "g": "554754680575159",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:32:51.304Z",
+   "p": "FAV-025",
+   "g": "1815408142089205",
+   "ok": false,
+   "now": true,
+   "why": "Post box didn't open"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:33:12.389Z",
+   "p": "FAV-025",
+   "g": "382413244540323",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:34:22.208Z",
+   "p": "FAV-025",
+   "g": "344868140476885",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
   }
  ],
  "resets": {},
@@ -23464,13 +23737,6 @@
   "FAV-036": "2026-12-05T05:18:58.089Z"
  },
  "runs": [
-  {
-   "d": "2026-10-24",
-   "t": "2026-10-24T10:20:07.339Z",
-   "kind": "post",
-   "tried": 10,
-   "ok": 7
-  },
   {
    "d": "2026-10-24",
    "t": "2026-10-24T13:15:40.658Z",
@@ -24922,6 +25188,14 @@
    "tried": 6,
    "ok": 5,
    "stopped": "Stopped by you."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "2026-12-06T22:34:53.438Z",
+   "kind": "post",
+   "tried": 30,
+   "ok": 22,
+   "stopped": "Facebook showed \"an unexpected confirmation (“Agoodmann Ventures Alexander Awuku Fa Vision Furnitures See all profiles Meta Business Suite Setting”) that wasn't started by our step\". Nothing more was posted."
   }
  ],
  "renewLog": [
