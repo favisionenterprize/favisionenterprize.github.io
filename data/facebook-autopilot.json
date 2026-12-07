@@ -13210,6 +13210,62 @@
    "url": "https://www.facebook.com/groups/367547917832940/",
    "active": true,
    "added": "2026-12-06"
+  },
+  {
+   "id": "student.ghana",
+   "name": "I AM A STUDENT IN GHANA",
+   "url": "https://www.facebook.com/groups/student.ghana/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "1419814088199736",
+   "name": "FRIENDS OF NDC 2024",
+   "url": "https://www.facebook.com/groups/1419814088199736/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "180664186199691",
+   "name": "Nana Ama McBrown Fans Yard",
+   "url": "https://www.facebook.com/groups/180664186199691/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "140540104269514",
+   "name": "Ghana Civil Engineers & Architects",
+   "url": "https://www.facebook.com/groups/140540104269514/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "n8ncommunitybangladesh",
+   "name": "n8n & AI Automation Experts",
+   "url": "https://www.facebook.com/groups/n8ncommunitybangladesh/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "1025166646935100",
+   "name": "Grok / Grok Bot For Business (SpaceXAI)",
+   "url": "https://www.facebook.com/groups/1025166646935100/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "2696284633803103",
+   "name": "Despite Media",
+   "url": "https://www.facebook.com/groups/2696284633803103/",
+   "active": true,
+   "added": "2026-12-07"
+  },
+  {
+   "id": "178847038871468",
+   "name": "Diana Hamilton Ministries",
+   "url": "https://www.facebook.com/groups/178847038871468/",
+   "active": true,
+   "added": "2026-12-07"
   }
  ],
  "posts": [
@@ -24252,7 +24308,7 @@
  ],
  "checks": {
   "grow": "2026-10-26",
-  "sync": "2026-12-06",
+  "sync": "2026-12-07",
   "declines": "2026-10-26"
  },
  "rounds": {
