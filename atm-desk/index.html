@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b282b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ATM Desk · Token Reconciliation</title>
+  <meta name="description" content="Private, in-browser ATM token and bank statement reconciliation. Workbooks stay on this device.">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/jszip.min.js"></script>
+  <script defer src="./vendor/exceljs.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ATM Desk home">
+      <span class="brand-mark">AV</span>
+      <span>ATM <b>DESK</b><small>F.A. Vision · Reconciliation</small></span>
+    </a>
+    <span class="privacy-chip"><span></span> Processed in this browser</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">PRIVATE WORKSPACE · NO BANK DATA UPLOAD</p>
+      <h1>Token reconciliation,<br><em>sheet by sheet.</em></h1>
+      <p class="intro-copy">Compare Report 1 against Customer Statement by Request Id and RRN, work the outstanding items, and download an annotated workbook bundle.</p>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <div><span class="step">01</span><h2 id="upload-title">Choose your workbooks</h2></div>
+        <span class="local-note">Files never leave this browser</span>
+      </div>
+      <label id="drop-zone" class="drop-zone" for="workbooks">
+        <input id="workbooks" type="file" accept=".zip,.xlsx,application/zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Drop the token project ZIP here</strong>
+        <span>or select the ZIP, or choose the three Excel workbooks</span>
+        <span class="file-types">ZIP · XLSX</span>
+      </label>
+      <ul id="file-list" class="file-list" aria-live="polite"></ul>
+      <div class="source-warning">
+        <b>Mapping workbook needed for Column AE.</b>
+        <span>Include the “OUTSTANDING ITEMS SUMMARY” workbook/sheet with Terminal Id and Account Number columns. Without it, the tool leaves account numbers blank and reports why; it never guesses.</span>
+      </div>
+      <button id="run-button" class="primary-button" type="button" disabled>
+        <span>Run reconciliation</span><span aria-hidden="true">→</span>
+      </button>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      <p class="security-note">Your selected files are read locally by this page. Reconciliation results and the downloadable workbook bundle are not sent to a server.</p>
+    </section>
+
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <div class="results-heading">
+        <div><span class="step">02</span><h2 id="results-title">Reconciliation results</h2></div>
+        <button id="download-button" class="download-button" type="button">Download worked sheets <span aria-hidden="true">↓</span></button>
+      </div>
+      <div id="mapping-alert" class="mapping-alert" hidden></div>
+      <div id="summary-cards" class="summary-cards"></div>
+      <div class="results-grid">
+        <article class="card result-card">
+          <h3>Report 1 · status totals</h3>
+          <div id="status-table"></div>
+        </article>
+        <article class="card result-card">
+          <h3>Customer Statement matching</h3>
+          <p>Request Id and RRN matches are shown separately. Unique rows count a statement row once even when both keys match it.</p>
+          <div id="match-table"></div>
+        </article>
+        <article class="card result-card">
+          <h3>OUT_ITEMS · Request Id check</h3>
+          <p>The Request Id is derived from EXTERNAL_REF with the leading QCG removed.</p>
+          <div id="out-items-table"></div>
+        </article>
+      </div>
+      <p class="interpretation-note"><b>Important:</b> the ATM account statement/ledger is not part of this match. “Likely received” and “possible reversal missing” are general indicators only—not proof that money reached the ATM account or that the customer received a reversal.</p>
+    </section>
+
+    <footer>
+      <span>ATM DESK <span class="dot">·</span> F.A. VISION ENTERPRISE</span>
+      <span>Bank workbooks stay on your device</span>
+    </footer>
+  </main>
+</body>
+</html>
