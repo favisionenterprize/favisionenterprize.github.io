@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-06T10:14:36Z",
- "mode": "full",
+ "generated": "2026-12-07T04:10:11Z",
+ "mode": "local",
  "score": 96,
  "prev_score": 96,
  "counts": {
@@ -11,10 +11,10 @@
  "site": {
   "robots": true,
   "robots_sitemap": true,
-  "sitemap_urls": 47,
+  "sitemap_urls": 48,
   "llms": true,
-  "product_pages": 41,
-  "product_pages_indexable": 41
+  "product_pages": 42,
+  "product_pages_indexable": 42
  },
  "issues": [
   {
@@ -85,7 +85,7 @@
     "Service",
     "WebSite"
    ],
-   "bytes": 800425,
+   "bytes": 803568,
    "requests": 15,
    "redirect": false,
    "in_sitemap": true
@@ -104,7 +104,7 @@
     "ItemList",
     "ListItem"
    ],
-   "bytes": 265789,
+   "bytes": 268830,
    "requests": 8,
    "redirect": false,
    "in_sitemap": true
@@ -120,7 +120,7 @@
     "Smart help for your home, school and business"
    ],
    "schema": [],
-   "bytes": 362414,
+   "bytes": 365455,
    "requests": 10,
    "redirect": false,
    "in_sitemap": true
@@ -152,7 +152,7 @@
     "Shop our TikTok furniture"
    ],
    "schema": [],
-   "bytes": 294047,
+   "bytes": 297088,
    "requests": 9,
    "redirect": false,
    "in_sitemap": true
@@ -168,7 +168,7 @@
     "See it in action"
    ],
    "schema": [],
-   "bytes": 249298,
+   "bytes": 252339,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -204,7 +204,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 726432,
+   "bytes": 727086,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -213,8 +213,8 @@
    "page": "p/FAV-002.html",
    "label": "/p/FAV-002.html",
    "url": "https://favisionenterprize.github.io/p/FAV-002.html",
-   "title": "Black Glass Dining Set · GH₵4,900 in Accra | F.A Vision Enterprise",
-   "title_len": 66,
+   "title": "Black Glass Dining Set · GH₵14,900 in Accra | F.A Vision Enterprise",
+   "title_len": 67,
    "description": "Sleek, modern and made for entertaining. A black tempered-glass table on a chrome base with six tall, padded high-back chairs in black leatherette. It looks p",
    "h1": [
     "Black Glass Dining Set"
@@ -226,7 +226,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 384751,
+   "bytes": 385415,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -248,7 +248,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 984706,
+   "bytes": 985364,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -270,7 +270,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 284694,
+   "bytes": 285340,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -292,7 +292,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 341174,
+   "bytes": 341830,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -314,7 +314,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 416407,
+   "bytes": 417067,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -336,7 +336,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 239476,
+   "bytes": 240130,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -358,7 +358,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 154348,
+   "bytes": 154995,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -380,7 +380,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 611274,
+   "bytes": 611927,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -402,7 +402,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 719783,
+   "bytes": 720433,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -424,7 +424,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 730353,
+   "bytes": 731005,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -446,7 +446,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 498863,
+   "bytes": 499530,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -455,8 +455,8 @@
    "page": "p/FAV-015.html",
    "label": "/p/FAV-015.html",
    "url": "https://favisionenterprize.github.io/p/FAV-015.html",
-   "title": "L-Shaped Sofa Set · GH₵5,500 in Accra | F.A Vision Enterprise",
-   "title_len": 61,
+   "title": "L-Shaped Sofa Set · GH₵15,500 in Accra | F.A Vision Enterprise",
+   "title_len": 62,
    "description": "Modern L-shaped sofa set in fabric and leather, roomy enough for the whole family. Ready stock at our Odorkor showroom, with delivery across Accra.",
    "h1": [
     "L-Shaped Sofa Set"
@@ -468,7 +468,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 285880,
+   "bytes": 286537,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -477,8 +477,8 @@
    "page": "p/FAV-016.html",
    "label": "/p/FAV-016.html",
    "url": "https://favisionenterprize.github.io/p/FAV-016.html",
-   "title": "Luxury Leather Sofa Set · GH₵8,500 in Accra | F.A Vision Enterprise",
-   "title_len": 67,
+   "title": "Luxury Leather Sofa Set · GH₵18,500 in Accra | F.A Vision Enterprise",
+   "title_len": 68,
    "description": "Premium leather living-room sofa set, designed for elegance and built for comfort. Perfect for homes, offices, lounges and Airbnb setups. Ready stock: order t",
    "h1": [
     "Luxury Leather Sofa Set"
@@ -490,7 +490,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 207401,
+   "bytes": 348182,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -512,7 +512,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 168034,
+   "bytes": 168689,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -534,7 +534,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 266758,
+   "bytes": 267396,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -556,7 +556,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 148138,
+   "bytes": 148780,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -578,7 +578,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 123801,
+   "bytes": 124450,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -600,7 +600,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 295292,
+   "bytes": 295956,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -622,7 +622,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 303214,
+   "bytes": 303875,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -644,7 +644,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 239307,
+   "bytes": 239969,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -667,7 +667,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 398122,
+   "bytes": 398778,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -690,7 +690,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 660107,
+   "bytes": 660753,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -713,7 +713,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 505095,
+   "bytes": 505750,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -735,7 +735,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 483569,
+   "bytes": 484232,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -757,7 +757,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 283255,
+   "bytes": 283918,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -779,7 +779,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 409080,
+   "bytes": 409732,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -801,7 +801,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 275866,
+   "bytes": 276520,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -823,7 +823,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 232303,
+   "bytes": 232958,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -845,7 +845,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 226560,
+   "bytes": 227214,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -867,7 +867,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 380747,
+   "bytes": 381402,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -889,7 +889,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 297117,
+   "bytes": 297758,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -912,7 +912,7 @@
     "Organization",
     "Product"
    ],
-   "bytes": 648163,
+   "bytes": 648817,
    "requests": 4,
    "redirect": false,
    "in_sitemap": true
@@ -934,7 +934,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 753027,
+   "bytes": 753692,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -956,7 +956,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 759899,
+   "bytes": 760564,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -978,7 +978,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 764314,
+   "bytes": 764979,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1000,7 +1000,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 747520,
+   "bytes": 748182,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1022,7 +1022,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 770787,
+   "bytes": 771452,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1044,7 +1044,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 777466,
+   "bytes": 778131,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1066,7 +1066,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 780221,
+   "bytes": 780886,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1088,8 +1088,30 @@
     "Offer",
     "Product"
    ],
-   "bytes": 746853,
+   "bytes": 747516,
    "requests": 5,
+   "redirect": false,
+   "in_sitemap": true
+  },
+  {
+   "page": "p/FAV-044.html",
+   "label": "/p/FAV-044.html",
+   "url": "https://favisionenterprize.github.io/p/FAV-044.html",
+   "title": "Dell 15 DC15255 Laptop · GH₵8,999 in Accra | F.A Vision Enterprise",
+   "title_len": 66,
+   "description": "Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512G",
+   "h1": [
+    "Dell 15 DC15255 Laptop"
+   ],
+   "schema": [
+    "Brand",
+    "BreadcrumbList",
+    "ListItem",
+    "Offer",
+    "Product"
+   ],
+   "bytes": 125618,
+   "requests": 2,
    "redirect": false,
    "in_sitemap": true
   }
@@ -1163,7 +1185,7 @@
     "kind": "intro",
     "page": "index.html",
     "label": "Add keyword intro line",
-    "value": "Looking for sofa Odorkor? F.A Vision Enterprise sells furniture such as L-Shaped Sectional Sofa GH₵15,500, L-Shaped Sofa Set GH₵5,500 from our showroom at Tarazzo Road, Odorkor, with delivery across Accra, Tema & Kasoa. WhatsApp 020 747 3267.",
+    "value": "Looking for sofa Odorkor? F.A Vision Enterprise sells furniture such as L-Shaped Sectional Sofa GH₵15,500, L-Shaped Sofa Set GH₵15,500 from our showroom at Tarazzo Road, Odorkor, with delivery across Accra, Tema & Kasoa. WhatsApp 020 747 3267.",
     "keyword": "sofa Odorkor",
     "id": "intro:sofa-odorkor",
     "applied": true
@@ -1947,6 +1969,11 @@
   },
   {
    "d": "2026-12-06",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-07",
    "score": 96,
    "ai": 0
   }
