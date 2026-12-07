@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T04:10:11Z",
+ "generated": "2026-12-07T06:10:54Z",
  "mode": "local",
  "score": 96,
  "prev_score": 96,
@@ -85,7 +85,7 @@
     "Service",
     "WebSite"
    ],
-   "bytes": 803568,
+   "bytes": 804248,
    "requests": 15,
    "redirect": false,
    "in_sitemap": true
@@ -104,7 +104,7 @@
     "ItemList",
     "ListItem"
    ],
-   "bytes": 268830,
+   "bytes": 269185,
    "requests": 8,
    "redirect": false,
    "in_sitemap": true
@@ -120,7 +120,7 @@
     "Smart help for your home, school and business"
    ],
    "schema": [],
-   "bytes": 365455,
+   "bytes": 365810,
    "requests": 10,
    "redirect": false,
    "in_sitemap": true
@@ -152,7 +152,7 @@
     "Shop our TikTok furniture"
    ],
    "schema": [],
-   "bytes": 297088,
+   "bytes": 297443,
    "requests": 9,
    "redirect": false,
    "in_sitemap": true
@@ -168,7 +168,7 @@
     "See it in action"
    ],
    "schema": [],
-   "bytes": 252339,
+   "bytes": 252694,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -226,7 +226,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 385415,
+   "bytes": 385581,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -468,7 +468,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 286537,
+   "bytes": 286674,
    "requests": 6,
    "redirect": false,
    "in_sitemap": true
@@ -490,7 +490,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 348182,
+   "bytes": 346543,
    "requests": 3,
    "redirect": false,
    "in_sitemap": true
@@ -1097,11 +1097,11 @@
    "page": "p/FAV-044.html",
    "label": "/p/FAV-044.html",
    "url": "https://favisionenterprize.github.io/p/FAV-044.html",
-   "title": "Dell 15 DC15255 Laptop · GH₵8,999 in Accra | F.A Vision Enterprise",
-   "title_len": 66,
-   "description": "Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512G",
+   "title": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop · GH₵8,999 in Accra | F.A Vision Enterprise",
+   "title_len": 84,
+   "description": "ASUS Vivobook 14 X1404VAP_X1404VA laptop listed at the requested price of GH₵8,999. The Windows Settings screenshot identifies an Intel Core 5 120U (1.40GHz),",
    "h1": [
-    "Dell 15 DC15255 Laptop"
+    "ASUS Vivobook 14 X1404VAP_X1404VA Laptop"
    ],
    "schema": [
     "Brand",
@@ -1110,7 +1110,7 @@
     "Offer",
     "Product"
    ],
-   "bytes": 125618,
+   "bytes": 126007,
    "requests": 2,
    "redirect": false,
    "in_sitemap": true
