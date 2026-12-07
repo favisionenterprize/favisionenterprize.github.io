@@ -3205,13 +3205,13 @@ GH₵ 2,425
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20White%20Foldable%20Chairs%20%E2%80%94%20Pack%20of%2010%20%28Black%20Frame%29%20%28FAV-043%29.
 ```
 
-## FAV-044 · Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+## FAV-044 · ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM
 
 > ⚠️ Draft only: confirm stock, condition, accessories and warranty before posting.
 
 ### Facebook Marketplace
 
-- **Title:** Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+- **Title:** ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM
 - **Price:** 8999
 - **Category:** Electronics > Computers & Accessories > Laptops
 - **Condition:** ⚠️ confirm before posting
@@ -3221,19 +3221,19 @@ Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interes
 **Description:**
 
 ```
-Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD by F.A Vision Enterprise.
+ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM by F.A Vision Enterprise.
 
-Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, Windows 11. The image is an original concept illustration, not a photograph of the unit. Please confirm current stock, unit condition, included accessories, and warranty before payment.
+ASUS Vivobook 14 X1404VAP_X1404VA laptop listed at the requested price of GH₵8,999. The Windows Settings screenshot identifies an Intel Core 5 120U (1.40GHz), 8GB RAM (7.63GB usable), Intel Graphics (128MB shown), and 238GB total storage (132GB used when captured). A concept illustration, not a photo of the actual laptop, is shown. Please confirm current stock, physical condition, exact storage configuration, included accessories, and warranty before payment.
 
 👉 See all photos, price and order online: https://favisionenterprize.github.io/#product/FAV-044
 
-✔ AMD Ryzen 7 7730U
-✔ 16GB RAM · 512GB SSD
-✔ 15.6-inch touchscreen
-✔ Windows 11
+✔ Intel Core 5 120U · 1.40GHz
+✔ 8GB RAM · 7.63GB usable
+✔ 238GB total storage · 132GB used in screenshot
+✔ Intel Graphics · 128MB shown
 
 
-⚠️ Please confirm current stock, unit condition, included accessories, and warranty before payment.
+⚠️ Please confirm current stock, physical condition, exact storage configuration, included accessories, and warranty before payment.
 🚚 Ask us to confirm delivery options and fees.
 📍 Showroom: Tarazzo Road, opposite Pacific, Odorkor, Accra, Greater Accra, Ghana (also Omanjor and Kasoa)
 📞 Call: 057 264 6176 / 020 747 3267
@@ -3247,39 +3247,39 @@ Ref: FAV-044
 **Variant 1**
 
 ```
-💻 Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD · Ask us to confirm current availability before payment.
-• AMD Ryzen 7 7730U
-• 16GB RAM · 512GB SSD
-• 15.6-inch touchscreen
-• Windows 11
+💻 ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM · Ask us to confirm current availability before payment.
+• Intel Core 5 120U · 1.40GHz
+• 8GB RAM · 7.63GB usable
+• 238GB total storage · 132GB used in screenshot
+• Intel Graphics · 128MB shown
 💰 GH₵ 8,999
 📍 Odorkor, Accra · Ask us to confirm delivery options and fees.
 📞 WhatsApp 020 747 3267
-#DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+#ASUSLaptopGhana #Vivobook14 #LaptopDealsAccra #TechGhana #FAVisionEnterprise
 ```
 
 **Variant 2**
 
 ```
-Looking for a quality dell 15 dc15255 laptop — ryzen 7, 16gb ram, 512gb ssd? AMD Ryzen 7 7730U.
+Looking for a quality asus vivobook 14 x1404vap_x1404va laptop — intel core 5 120u, 8gb ram? Intel Core 5 120U · 1.40GHz.
 Ask us to confirm current availability before payment. Odorkor, Accra. Ask us to confirm delivery options and fees. GH₵ 8,999.
-Send us a message or WhatsApp 020 747 3267 to check availability. #DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+Send us a message or WhatsApp 020 747 3267 to check availability. #ASUSLaptopGhana #Vivobook14 #LaptopDealsAccra #TechGhana #FAVisionEnterprise
 ```
 
 **Variant 3**
 
 ```
-FEATURED BY F.A VISION Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+FEATURED BY F.A VISION ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM
 GH₵ 8,999 | Ask us to confirm current availability before payment.
 Homes • Offices • Schools
-DM or call 020 747 3267 #DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+DM or call 020 747 3267 #ASUSLaptopGhana #Vivobook14 #LaptopDealsAccra #TechGhana #FAVisionEnterprise
 ```
 
 ### WhatsApp status
 
 ```
-Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD 🔥
+ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM 🔥
 GH₵ 8,999
 Ask to confirm current availability before payment.
-Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Dell%2015%20DC15255%20Laptop%20%E2%80%94%20Ryzen%207%2C%2016GB%20RAM%2C%20512GB%20SSD%20%28FAV-044%29.
+Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20ASUS%20Vivobook%2014%20X1404VAP_X1404VA%20Laptop%20%E2%80%94%20Intel%20Core%205%20120U%2C%208GB%20RAM%20%28FAV-044%29.
 ```

@@ -72,6 +72,11 @@ def availability(p):
 
 def product_jsonld(p, biz):
     seller = p.get("seller") or {}
+    condition = {
+        "Brand New": "https://schema.org/NewCondition",
+        "Used": "https://schema.org/UsedCondition",
+        "Refurbished": "https://schema.org/RefurbishedCondition",
+    }.get(p.get("condition"))
     d = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -82,7 +87,7 @@ def product_jsonld(p, biz):
         "image": [abs_url(i) for i in (p.get("images") or [])[:5]],
         "brand": {"@type": "Brand", "name": seller.get("name") or biz.get("name", "F.A Vision Enterprise")},
         "category": p.get("category") or p.get("type") or "Furniture",
-        "itemCondition": "https://schema.org/NewCondition",
+        **({"itemCondition": condition} if condition and not p.get("availability_pending") else {}),
         "url": f"{SITE}p/{p['id']}.html",
     }
     if p.get("material"):
@@ -285,8 +290,14 @@ def llms_txt(biz, products):
         if p.get("placeholder") or not p.get("price_ghs") or not (ROOT / f"p/{p['id']}.html").exists():
             continue
         who = f" (sold by {p['seller']['name']})" if p.get("seller") else ""
+        availability_text = (
+            "availability unconfirmed" if p.get("availability_pending") else
+            "in stock" if p.get("in_stock") else
+            "made to order" if p.get("custom_order") else
+            "out of stock"
+        )
         lines.append(f"- [{short(p['name'])}]({SITE}p/{p['id']}.html): {cedis(p['price_ghs'])}, "
-                     f"{'in stock' if p.get('in_stock') else 'made to order'}{who}")
+                     f"{availability_text}{who}")
     return "\n".join(lines) + "\n"
 
 

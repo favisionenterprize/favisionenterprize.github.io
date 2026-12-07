@@ -721,35 +721,35 @@ window.FAV_DATA = {
         {
           "id": "fav-044-laptop",
           "product": "FAV-044",
-          "kicker": "Laptop · 15.6-inch touchscreen",
-          "headline": "Work, study and create",
-          "accent": "with Ryzen 7 power",
-          "sub": "Dell 15 DC15255 · confirm stock, condition and warranty before payment. Original concept visual, not a unit photo.",
+          "kicker": "ASUS Vivobook 14 · Laptop",
+          "headline": "Study, work and create",
+          "accent": "with Intel Core 5",
+          "sub": "X1404VAP_X1404VA · 8GB RAM · 238GB reported storage. Concept visual, not a photo of the unit.",
           "facts": [
             [
               "GH₵8,999",
               "requested price"
             ],
             [
-              "Ryzen 7",
-              "7730U"
+              "Intel Core 5",
+              "120U · 1.40GHz"
             ],
             [
-              "16GB + 512GB",
-              "RAM + SSD"
+              "8GB RAM",
+              "7.63GB usable"
             ],
             [
-              "15.6-inch",
-              "touchscreen · Windows 11"
+              "238GB storage",
+              "132GB used in screenshot"
             ]
           ],
           "cta": "Ask about availability",
           "tag": "CHECK STOCK",
           "footer": "Ask us to confirm delivery options and fees",
-          "tile_title": "DELL 15 LAPTOP",
+          "tile_title": "ASUS VIVOBOOK 14",
           "tile_sub": "GHS 8,999",
-          "tile_line": "Confirm stock, condition and warranty before payment.",
-          "presence_line": "Confirm stock, condition and warranty before payment.",
+          "tile_line": "Intel Core 5 120U · 8GB RAM · confirm stock before payment.",
+          "presence_line": "ASUS Vivobook 14 · Intel Core 5 120U · check stock.",
           "reassure": "Call 057 264 6176 or WhatsApp 020 747 3267",
           "seal": [
             "{price}",
@@ -4076,31 +4076,32 @@ window.FAV_DATA = {
     {
       "id": "FAV-044",
       "icon": "💻",
-      "condition": "Brand New",
+      "condition": "Used",
       "custom_order": false,
       "in_stock": false,
       "availability_pending": true,
-      "availability_note": "Please confirm current stock, unit condition, included accessories, and warranty before payment.",
+      "availability_note": "Please confirm current stock, physical condition, exact storage configuration, included accessories, and warranty before payment.",
       "placeholder": false,
       "category": "Electronics",
       "type": "Laptop",
       "delivery_note": "Ask us to confirm delivery options and fees.",
       "image_fit": "contain",
       "hashtags": [
-        "#DellLaptopGhana",
+        "#ASUSLaptopGhana",
+        "#Vivobook14",
         "#LaptopDealsAccra",
         "#TechGhana",
         "#FAVisionEnterprise"
       ],
       "negotiable": false,
-      "name": "Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD",
+      "name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop — Intel Core 5 120U, 8GB RAM",
       "price_ghs": 8999,
-      "description": "Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, Windows 11. The image is an original concept illustration, not a photograph of the unit. Please confirm current stock, unit condition, included accessories, and warranty before payment.",
+      "description": "ASUS Vivobook 14 X1404VAP_X1404VA laptop listed at the requested price of GH₵8,999. The Windows Settings screenshot identifies an Intel Core 5 120U (1.40GHz), 8GB RAM (7.63GB usable), Intel Graphics (128MB shown), and 238GB total storage (132GB used when captured). A concept illustration, not a photo of the actual laptop, is shown. Please confirm current stock, physical condition, exact storage configuration, included accessories, and warranty before payment.",
       "highlights": [
-        "AMD Ryzen 7 7730U",
-        "16GB RAM · 512GB SSD",
-        "15.6-inch touchscreen",
-        "Windows 11"
+        "Intel Core 5 120U · 1.40GHz",
+        "8GB RAM · 7.63GB usable",
+        "238GB total storage · 132GB used in screenshot",
+        "Intel Graphics · 128MB shown"
       ],
       "marketplace_category": "Electronics > Computers & Accessories > Laptops",
       "contact_phones": [
@@ -4108,7 +4109,7 @@ window.FAV_DATA = {
         "+233207473267"
       ],
       "whatsapp": "+233207473267",
-      "image_alt": "Original concept illustration of a laptop; not a photograph of the Dell unit.",
+      "image_alt": "Original concept illustration of a laptop; not a photograph of the ASUS Vivobook 14 unit.",
       "images": [
         "assets/images/products/fav-044-concept.png"
       ]

@@ -719,35 +719,35 @@
       {
         "id": "fav-044-laptop",
         "product": "FAV-044",
-        "kicker": "Laptop · 15.6-inch touchscreen",
-        "headline": "Work, study and create",
-        "accent": "with Ryzen 7 power",
-        "sub": "Dell 15 DC15255 · confirm stock, condition and warranty before payment. Original concept visual, not a unit photo.",
+        "kicker": "ASUS Vivobook 14 · Laptop",
+        "headline": "Study, work and create",
+        "accent": "with Intel Core 5",
+        "sub": "X1404VAP_X1404VA · 8GB RAM · 238GB reported storage. Concept visual, not a photo of the unit.",
         "facts": [
           [
             "GH₵8,999",
             "requested price"
           ],
           [
-            "Ryzen 7",
-            "7730U"
+            "Intel Core 5",
+            "120U · 1.40GHz"
           ],
           [
-            "16GB + 512GB",
-            "RAM + SSD"
+            "8GB RAM",
+            "7.63GB usable"
           ],
           [
-            "15.6-inch",
-            "touchscreen · Windows 11"
+            "238GB storage",
+            "132GB used in screenshot"
           ]
         ],
         "cta": "Ask about availability",
         "tag": "CHECK STOCK",
         "footer": "Ask us to confirm delivery options and fees",
-        "tile_title": "DELL 15 LAPTOP",
+        "tile_title": "ASUS VIVOBOOK 14",
         "tile_sub": "GHS 8,999",
-        "tile_line": "Confirm stock, condition and warranty before payment.",
-        "presence_line": "Confirm stock, condition and warranty before payment.",
+        "tile_line": "Intel Core 5 120U · 8GB RAM · confirm stock before payment.",
+        "presence_line": "ASUS Vivobook 14 · Intel Core 5 120U · check stock.",
         "reassure": "Call 057 264 6176 or WhatsApp 020 747 3267",
         "seal": [
           "{price}",
