@@ -17,7 +17,7 @@
    "assets/images/products/fav-014-muk5690f-3.jpg": "assets/images/stamped/fa-vision/fav-014-muk5690f-3.jpg",
    "assets/images/products/fav-014-muk5690f-5.jpg": "assets/images/stamped/fa-vision/fav-014-muk5690f-5.jpg",
    "assets/images/products/fav-015-mp-1.jpg": "assets/images/stamped/fa-vision/fav-015-mp-1.jpg",
-   "assets/images/products/fav-016-mp-1.jpg": "assets/images/stamped/fa-vision/fav-016-mp-1.jpg",
+   "assets/images/products/fav-016-mxcfknvn-1.jpg": "assets/images/stamped/fa-vision/fav-016-mxcfknvn-1.jpg",
    "assets/images/products/fav-017-mp-1.jpg": "assets/images/stamped/fa-vision/fav-017-mp-1.jpg",
    "assets/images/products/fav-018-mp-1.jpg": "assets/images/stamped/fa-vision/fav-018-mp-1.jpg",
    "assets/images/products/fav-019-mp-1.jpg": "assets/images/stamped/fa-vision/fav-019-mp-1.jpg",
@@ -40,7 +40,8 @@
    "assets/images/products/fav-040-plan.jpg": "assets/images/stamped/fa-vision/fav-040-plan.jpg",
    "assets/images/products/fav-041-plan.jpg": "assets/images/stamped/fa-vision/fav-041-plan.jpg",
    "assets/images/products/fav-042-plan.jpg": "assets/images/stamped/fa-vision/fav-042-plan.jpg",
-   "assets/images/products/fav-043-plan.jpg": "assets/images/stamped/fa-vision/fav-043-plan.jpg"
+   "assets/images/products/fav-043-plan.jpg": "assets/images/stamped/fa-vision/fav-043-plan.jpg",
+   "assets/images/products/fav-044-concept.png": "assets/images/stamped/fa-vision/fav-044-concept.jpg"
   },
   "oteng-furniture": {
    "assets/images/products/fav-001-1.jpg": "assets/images/stamped/oteng-furniture/fav-001-1.jpg",
@@ -58,7 +59,7 @@
    "assets/images/products/fav-014-muk5690f-3.jpg": "assets/images/stamped/oteng-furniture/fav-014-muk5690f-3.jpg",
    "assets/images/products/fav-014-muk5690f-5.jpg": "assets/images/stamped/oteng-furniture/fav-014-muk5690f-5.jpg",
    "assets/images/products/fav-015-mp-1.jpg": "assets/images/stamped/oteng-furniture/fav-015-mp-1.jpg",
-   "assets/images/products/fav-016-mp-1.jpg": "assets/images/stamped/oteng-furniture/fav-016-mp-1.jpg",
+   "assets/images/products/fav-016-mxcfknvn-1.jpg": "assets/images/stamped/oteng-furniture/fav-016-mxcfknvn-1.jpg",
    "assets/images/products/fav-017-mp-1.jpg": "assets/images/stamped/oteng-furniture/fav-017-mp-1.jpg",
    "assets/images/products/fav-018-mp-1.jpg": "assets/images/stamped/oteng-furniture/fav-018-mp-1.jpg",
    "assets/images/products/fav-019-mp-1.jpg": "assets/images/stamped/oteng-furniture/fav-019-mp-1.jpg",
@@ -81,7 +82,8 @@
    "assets/images/products/fav-040-plan.jpg": "assets/images/stamped/oteng-furniture/fav-040-plan.jpg",
    "assets/images/products/fav-041-plan.jpg": "assets/images/stamped/oteng-furniture/fav-041-plan.jpg",
    "assets/images/products/fav-042-plan.jpg": "assets/images/stamped/oteng-furniture/fav-042-plan.jpg",
-   "assets/images/products/fav-043-plan.jpg": "assets/images/stamped/oteng-furniture/fav-043-plan.jpg"
+   "assets/images/products/fav-043-plan.jpg": "assets/images/stamped/oteng-furniture/fav-043-plan.jpg",
+   "assets/images/products/fav-044-concept.png": "assets/images/stamped/oteng-furniture/fav-044-concept.jpg"
   },
   "agoodmann-ventures": {
    "assets/images/products/fav-024-mp-1.jpg": "assets/images/stamped/agoodmann-ventures/fav-024-mp-1.jpg",
@@ -158,6 +160,7 @@
    "assets/images/ads/fav-014-classroom-features.jpg",
    "assets/images/ads/fav-014-classroom.jpg",
    "assets/images/ads/fav-014.jpg",
+   "assets/images/ads/fav-044-laptop.jpg",
    "assets/images/ads/models/presence-fav-001.jpg",
    "assets/images/ads/models/presence-fav-002.jpg",
    "assets/images/ads/models/presence-fav-003.jpg",
@@ -173,6 +176,7 @@
    "assets/images/ads/models/presence-fav-014-classroom-features.jpg",
    "assets/images/ads/models/presence-fav-014-classroom.jpg",
    "assets/images/ads/models/presence-fav-014.jpg",
+   "assets/images/ads/models/presence-fav-044-laptop.jpg",
    "assets/images/ads/models/tile-fav-001.jpg",
    "assets/images/ads/models/tile-fav-002.jpg",
    "assets/images/ads/models/tile-fav-003.jpg",
@@ -188,6 +192,7 @@
    "assets/images/ads/models/tile-fav-014-classroom-features.jpg",
    "assets/images/ads/models/tile-fav-014-classroom.jpg",
    "assets/images/ads/models/tile-fav-014.jpg",
+   "assets/images/ads/models/tile-fav-044-laptop.jpg",
    "assets/images/share/fav-001.jpg",
    "assets/images/share/fav-002.jpg",
    "assets/images/share/fav-003.jpg",
@@ -224,7 +229,8 @@
    "assets/images/share/fav-040.jpg",
    "assets/images/share/fav-041.jpg",
    "assets/images/share/fav-042.jpg",
-   "assets/images/share/fav-043.jpg"
+   "assets/images/share/fav-043.jpg",
+   "assets/images/share/fav-044.jpg"
   ],
   "oteng-furniture": [],
   "agoodmann-ventures": [],

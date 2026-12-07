@@ -4157,6 +4157,7 @@ window.FAV_DATA = {
     "assets/images/products/fav-015-mp-2.jpg",
     "assets/images/products/fav-015-mp-3.jpg",
     "assets/images/products/fav-015-mp-4.jpg",
+    "assets/images/products/fav-016-mxcfknvn-1.jpg",
     "assets/images/products/fav-017-mp-1.jpg",
     "assets/images/products/fav-017-mp-2.jpg",
     "assets/images/products/fav-018-mp-1.jpg",
@@ -4221,6 +4222,7 @@ window.FAV_DATA = {
     "assets/images/products/fav-042-plan.jpg",
     "assets/images/products/fav-043-1.jpg",
     "assets/images/products/fav-043-plan.jpg",
+    "assets/images/products/fav-044-concept.png",
     "assets/images/products/foldable-price-table.jpg"
   ]
 };
