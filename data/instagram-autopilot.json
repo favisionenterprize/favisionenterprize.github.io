@@ -4934,6 +4934,70 @@
    "p": "FAV-007",
    "ok": true,
    "now": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:00:33.387Z",
+   "k": "christmas:ad:fav-001",
+   "p": "FAV-001",
+   "ok": true,
+   "spot": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:01:27.578Z",
+   "k": "christmas:tile:fav-014-classroom",
+   "p": "FAV-014",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:02:13.380Z",
+   "k": "christmas:box:FAV-021",
+   "p": "FAV-021",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:03:00.631Z",
+   "k": "christmas:box:FAV-023",
+   "p": "FAV-023",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:03:46.505Z",
+   "k": "christmas:presence:fav-011",
+   "p": "FAV-011",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:04:33.868Z",
+   "k": "christmas:box:FAV-027",
+   "p": "FAV-027",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:05:20.075Z",
+   "k": "christmas:box:FAV-029",
+   "p": "FAV-029",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:06:08.862Z",
+   "k": "christmas:box:FAV-010",
+   "p": "FAV-010",
+   "ok": true
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:06:57.384Z",
+   "k": "christmas:tile:fav-007",
+   "p": "FAV-007",
+   "ok": true
   }
  ],
  "profile": [
@@ -5224,17 +5288,15 @@
    "followers": 899,
    "following": 2030,
    "posts": 748
+  },
+  {
+   "d": "2026-12-07",
+   "followers": 899,
+   "following": 2030,
+   "posts": 752
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T09:00:47.249Z",
-   "kind": "ig",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T09:00:58.281Z",
@@ -6707,6 +6769,13 @@
    "kind": "ig",
    "tried": 4,
    "ok": 4
+  },
+  {
+   "d": "2026-12-07",
+   "t": "2026-12-07T06:07:17.571Z",
+   "kind": "ig",
+   "tried": 9,
+   "ok": 9
   }
  ]
 }
