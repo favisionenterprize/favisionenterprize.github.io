@@ -7,7 +7,7 @@
     "auto_render": false,
     "auto_publish": false
   },
-  "generated_at": "2026-12-07T04:11:18.489202+00:00",
+  "generated_at": "2026-12-07T06:11:49.708056+00:00",
   "target_count": 1000,
   "format_counts": {
     "image": 500,
@@ -1136,14 +1136,14 @@
     {
       "id": "FAV-CMP-0042",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 1,
       "angle": "product_spotlight",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "Take a closer look at Dell 15 DC15255 Laptop.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "Take a closer look at Dell 15 DC15255 Laptop. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -1160,7 +1160,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -2291,14 +2291,14 @@
     {
       "id": "FAV-CMP-0084",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 2,
       "angle": "space_planning",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "Planning a refresh? Explore Dell 15 DC15255 Laptop.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "Planning a refresh? Explore Dell 15 DC15255 Laptop. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -2315,7 +2315,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -3446,14 +3446,14 @@
     {
       "id": "FAV-CMP-0126",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 3,
       "angle": "feature_review",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "Review the listed details for Dell 15 DC15255 Laptop.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "Review the listed details for Dell 15 DC15255 Laptop. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -3470,7 +3470,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
@@ -4601,14 +4601,14 @@
     {
       "id": "FAV-CMP-0168",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 4,
       "angle": "shopping_checklist",
       "format": "short_video",
       "platform": "facebook_reels",
-      "hook": "Comparing options? Add Dell 15 DC15255 Laptop to your shortlist.",
-      "proof_point": "Windows 11",
-      "caption": "Comparing options? Add Dell 15 DC15255 Laptop to your shortlist. Windows 11 Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Comparing options? Add ASUS Vivobook 14 X1404VAP_X1404VA Laptop to your shortlist.",
+      "proof_point": "Intel Graphics · 128MB shown",
+      "caption": "Comparing options? Add ASUS Vivobook 14 X1404VAP_X1404VA Laptop to your shortlist. Intel Graphics · 128MB shown Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -4625,7 +4625,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: Windows 11"
+            "direction": "Show the product detail: Intel Graphics · 128MB shown"
           },
           {
             "seconds": "9-12",
@@ -5756,14 +5756,14 @@
     {
       "id": "FAV-CMP-0210",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 5,
       "angle": "availability_question",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "Interested in Dell 15 DC15255 Laptop? Ask us about current availability.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "Interested in Dell 15 DC15255 Laptop? Ask us about current availability. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Interested in ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Ask us about current availability.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "Interested in ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Ask us about current availability. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -5780,7 +5780,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -6911,14 +6911,14 @@
     {
       "id": "FAV-CMP-0252",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 6,
       "angle": "delivery_question",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "Ask us about delivery options for Dell 15 DC15255 Laptop and your location.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "Ask us about delivery options for Dell 15 DC15255 Laptop and your location. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Ask us about delivery options for ASUS Vivobook 14 X1404VAP_X1404VA Laptop and your location.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "Ask us about delivery options for ASUS Vivobook 14 X1404VAP_X1404VA Laptop and your location. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -6935,7 +6935,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -8066,14 +8066,14 @@
     {
       "id": "FAV-CMP-0294",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 7,
       "angle": "product_detail",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "One detail worth checking before choosing Dell 15 DC15255 Laptop.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "One detail worth checking before choosing Dell 15 DC15255 Laptop. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "One detail worth checking before choosing ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "One detail worth checking before choosing ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -8090,7 +8090,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
@@ -9221,14 +9221,14 @@
     {
       "id": "FAV-CMP-0336",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 8,
       "angle": "price_check",
       "format": "short_video",
       "platform": "facebook_reels",
-      "hook": "Check the current listed price for Dell 15 DC15255 Laptop.",
-      "proof_point": "Windows 11",
-      "caption": "Check the current listed price for Dell 15 DC15255 Laptop. Windows 11 Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Check the current listed price for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Graphics · 128MB shown",
+      "caption": "Check the current listed price for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Graphics · 128MB shown Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -9245,7 +9245,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: Windows 11"
+            "direction": "Show the product detail: Intel Graphics · 128MB shown"
           },
           {
             "seconds": "9-12",
@@ -10376,14 +10376,14 @@
     {
       "id": "FAV-CMP-0378",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 9,
       "angle": "buyer_question",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "Have a question about Dell 15 DC15255 Laptop? Contact our team.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "Have a question about Dell 15 DC15255 Laptop? Contact our team. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Have a question about ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Contact our team.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "Have a question about ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Contact our team. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -10400,7 +10400,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -11531,14 +11531,14 @@
     {
       "id": "FAV-CMP-0420",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 10,
       "angle": "catalog_browse",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "See the product details and images for Dell 15 DC15255 Laptop.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "See the product details and images for Dell 15 DC15255 Laptop. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "See the product details and images for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "See the product details and images for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -11555,7 +11555,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -12686,14 +12686,14 @@
     {
       "id": "FAV-CMP-0462",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 11,
       "angle": "product_spotlight",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "Take a closer look at Dell 15 DC15255 Laptop.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "Take a closer look at Dell 15 DC15255 Laptop. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -12710,7 +12710,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
@@ -13841,14 +13841,14 @@
     {
       "id": "FAV-CMP-0504",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 12,
       "angle": "space_planning",
       "format": "short_video",
       "platform": "facebook_reels",
-      "hook": "Planning a refresh? Explore Dell 15 DC15255 Laptop.",
-      "proof_point": "Windows 11",
-      "caption": "Planning a refresh? Explore Dell 15 DC15255 Laptop. Windows 11 Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Graphics · 128MB shown",
+      "caption": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Graphics · 128MB shown Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -13865,7 +13865,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: Windows 11"
+            "direction": "Show the product detail: Intel Graphics · 128MB shown"
           },
           {
             "seconds": "9-12",
@@ -14996,14 +14996,14 @@
     {
       "id": "FAV-CMP-0546",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 13,
       "angle": "feature_review",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "Review the listed details for Dell 15 DC15255 Laptop.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "Review the listed details for Dell 15 DC15255 Laptop. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -15020,7 +15020,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -16151,14 +16151,14 @@
     {
       "id": "FAV-CMP-0588",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 14,
       "angle": "shopping_checklist",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "Comparing options? Add Dell 15 DC15255 Laptop to your shortlist.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "Comparing options? Add Dell 15 DC15255 Laptop to your shortlist. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Comparing options? Add ASUS Vivobook 14 X1404VAP_X1404VA Laptop to your shortlist.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "Comparing options? Add ASUS Vivobook 14 X1404VAP_X1404VA Laptop to your shortlist. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -16175,7 +16175,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -17306,14 +17306,14 @@
     {
       "id": "FAV-CMP-0630",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 15,
       "angle": "availability_question",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "Interested in Dell 15 DC15255 Laptop? Ask us about current availability.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "Interested in Dell 15 DC15255 Laptop? Ask us about current availability. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Interested in ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Ask us about current availability.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "Interested in ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Ask us about current availability. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -17330,7 +17330,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
@@ -18461,14 +18461,14 @@
     {
       "id": "FAV-CMP-0672",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 16,
       "angle": "delivery_question",
       "format": "short_video",
       "platform": "facebook_reels",
-      "hook": "Ask us about delivery options for Dell 15 DC15255 Laptop and your location.",
-      "proof_point": "Windows 11",
-      "caption": "Ask us about delivery options for Dell 15 DC15255 Laptop and your location. Windows 11 Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Ask us about delivery options for ASUS Vivobook 14 X1404VAP_X1404VA Laptop and your location.",
+      "proof_point": "Intel Graphics · 128MB shown",
+      "caption": "Ask us about delivery options for ASUS Vivobook 14 X1404VAP_X1404VA Laptop and your location. Intel Graphics · 128MB shown Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -18485,7 +18485,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: Windows 11"
+            "direction": "Show the product detail: Intel Graphics · 128MB shown"
           },
           {
             "seconds": "9-12",
@@ -19616,14 +19616,14 @@
     {
       "id": "FAV-CMP-0714",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 17,
       "angle": "product_detail",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "One detail worth checking before choosing Dell 15 DC15255 Laptop.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "One detail worth checking before choosing Dell 15 DC15255 Laptop. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "One detail worth checking before choosing ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "One detail worth checking before choosing ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -19640,7 +19640,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -20771,14 +20771,14 @@
     {
       "id": "FAV-CMP-0756",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 18,
       "angle": "price_check",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "Check the current listed price for Dell 15 DC15255 Laptop.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "Check the current listed price for Dell 15 DC15255 Laptop. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Check the current listed price for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "Check the current listed price for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -20795,7 +20795,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -21926,14 +21926,14 @@
     {
       "id": "FAV-CMP-0798",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 19,
       "angle": "buyer_question",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "Have a question about Dell 15 DC15255 Laptop? Contact our team.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "Have a question about Dell 15 DC15255 Laptop? Contact our team. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Have a question about ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Contact our team.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "Have a question about ASUS Vivobook 14 X1404VAP_X1404VA Laptop? Contact our team. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -21950,7 +21950,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
@@ -23081,14 +23081,14 @@
     {
       "id": "FAV-CMP-0840",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 20,
       "angle": "catalog_browse",
       "format": "short_video",
       "platform": "facebook_reels",
-      "hook": "See the product details and images for Dell 15 DC15255 Laptop.",
-      "proof_point": "Windows 11",
-      "caption": "See the product details and images for Dell 15 DC15255 Laptop. Windows 11 Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "See the product details and images for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Graphics · 128MB shown",
+      "caption": "See the product details and images for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Graphics · 128MB shown Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -23105,7 +23105,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: Windows 11"
+            "direction": "Show the product detail: Intel Graphics · 128MB shown"
           },
           {
             "seconds": "9-12",
@@ -24236,14 +24236,14 @@
     {
       "id": "FAV-CMP-0882",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 21,
       "angle": "product_spotlight",
       "format": "short_video",
       "platform": "instagram_reels",
-      "hook": "Take a closer look at Dell 15 DC15255 Laptop.",
-      "proof_point": "AMD Ryzen 7 7730U",
-      "caption": "Take a closer look at Dell 15 DC15255 Laptop. AMD Ryzen 7 7730U Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "Intel Core 5 120U · 1.40GHz",
+      "caption": "Take a closer look at ASUS Vivobook 14 X1404VAP_X1404VA Laptop. Intel Core 5 120U · 1.40GHz Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -24260,7 +24260,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: AMD Ryzen 7 7730U"
+            "direction": "Show the product detail: Intel Core 5 120U · 1.40GHz"
           },
           {
             "seconds": "9-12",
@@ -25391,14 +25391,14 @@
     {
       "id": "FAV-CMP-0924",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 22,
       "angle": "space_planning",
       "format": "short_video",
       "platform": "tiktok",
-      "hook": "Planning a refresh? Explore Dell 15 DC15255 Laptop.",
-      "proof_point": "16GB RAM · 512GB SSD",
-      "caption": "Planning a refresh? Explore Dell 15 DC15255 Laptop. 16GB RAM · 512GB SSD Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "8GB RAM · 7.63GB usable",
+      "caption": "Planning a refresh? Explore ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 8GB RAM · 7.63GB usable Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -25415,7 +25415,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 16GB RAM · 512GB SSD"
+            "direction": "Show the product detail: 8GB RAM · 7.63GB usable"
           },
           {
             "seconds": "9-12",
@@ -26546,14 +26546,14 @@
     {
       "id": "FAV-CMP-0966",
       "product_id": "FAV-044",
-      "product_name": "Dell 15 DC15255 Laptop",
+      "product_name": "ASUS Vivobook 14 X1404VAP_X1404VA Laptop",
       "variant": 23,
       "angle": "feature_review",
       "format": "short_video",
       "platform": "youtube_shorts",
-      "hook": "Review the listed details for Dell 15 DC15255 Laptop.",
-      "proof_point": "15.6-inch touchscreen",
-      "caption": "Review the listed details for Dell 15 DC15255 Laptop. 15.6-inch touchscreen Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
+      "hook": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop.",
+      "proof_point": "238GB total storage · 132GB used in screenshot",
+      "caption": "Review the listed details for ASUS Vivobook 14 X1404VAP_X1404VA Laptop. 238GB total storage · 132GB used in screenshot Listed price: GH₵8,999. See product details: https://favisionenterprize.github.io/p/FAV-044.html WhatsApp +233207473267 to confirm current price, availability and delivery.",
       "cta": "Check current price and availability",
       "destination": "https://favisionenterprize.github.io/p/FAV-044.html",
       "source_image": "assets/images/products/fav-044-concept.png",
@@ -26570,7 +26570,7 @@
           },
           {
             "seconds": "2-9",
-            "direction": "Show the product detail: 15.6-inch touchscreen"
+            "direction": "Show the product detail: 238GB total storage · 132GB used in screenshot"
           },
           {
             "seconds": "9-12",
