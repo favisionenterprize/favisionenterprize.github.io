@@ -1,6 +1,6 @@
 # F.A Vision Enterprise: ready-to-paste listings
 
-Generated 2026-12-06. Regenerate after editing `data/products.json`.
+Generated 2026-12-07. Regenerate after editing `data/products.json`.
 
 ## FAV-001 · Rainbow Glass-Top Dining Set — 6 Chairs
 
@@ -46,13 +46,13 @@ Ref: FAV-001
 **Variant 1**
 
 ```
-🍽️ Rainbow Glass-Top Dining Set — 6 Chairs available now!
+🍽️ Rainbow Glass-Top Dining Set — 6 Chairs · Available now.
 • Tempered-glass top, easy to wipe clean
 • 6 padded, fully upholstered chairs
 • Chrome steel legs — stable and rust-resistant
 • Great for homes, restaurants and lounges
 💰 GH₵ 12,600
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -61,7 +61,7 @@ Ref: FAV-001
 
 ```
 Looking for a quality rainbow glass-top dining set — 6 chairs? Tempered-glass top, easy to wipe clean.
-Available at Odorkor, Accra. GH₵ 12,600.
+Available now. Odorkor, Accra. Delivery available. GH₵ 12,600.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -87,7 +87,7 @@ Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interes
 ### Facebook Marketplace
 
 - **Title:** Black Glass Dining Set — 6 High-Back Chairs
-- **Price:** 4900
+- **Price:** 14900
 - **Category:** Home & Garden > Furniture > Dining Sets
 - **Condition:** Brand New
 - **Location:** Odorkor, Accra
@@ -126,13 +126,13 @@ Ref: FAV-002
 **Variant 1**
 
 ```
-🍽️ Black Glass Dining Set — 6 High-Back Chairs available now!
+🍽️ Black Glass Dining Set — 6 High-Back Chairs · Available now.
 • Black tempered-glass top
 • 6 padded high-back chairs
 • Wipe-clean leatherette
 • Modern look for homes and offices
-💰 GH₵ 4,900
-📍 Odorkor, Accra, delivery available
+💰 GH₵ 14,900
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -141,7 +141,7 @@ Ref: FAV-002
 
 ```
 Looking for a quality black glass dining set — 6 high-back chairs? Black tempered-glass top.
-Available at Odorkor, Accra. GH₵ 4,900.
+Available now. Odorkor, Accra. Delivery available. GH₵ 14,900.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -149,7 +149,7 @@ Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #Furnit
 
 ```
 NEW FROM F.A VISION ✨ Black Glass Dining Set — 6 High-Back Chairs
-GH₵ 4,900 | Ready for pickup
+GH₵ 14,900 | Ready for pickup
 Homes • Offices • Schools
 DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -158,7 +158,7 @@ DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #Who
 
 ```
 Black Glass Dining Set — 6 High-Back Chairs 🔥
-GH₵ 4,900
+GH₵ 14,900
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Black%20Glass%20Dining%20Set%20%E2%80%94%206%20High-Back%20Chairs%20%28FAV-002%29.
 ```
 
@@ -207,13 +207,13 @@ Ref: FAV-003
 **Variant 1**
 
 ```
-🍽️ Dining Set Collection — 5 Designs, 6 Chairs available now!
+🍽️ Dining Set Collection — 5 Designs, 6 Chairs · Available now.
 • 5 designs in the showroom
 • Seat 4 to 6
 • Glass and marble-effect tops
 • Delivery and assembly in Accra
 💰 GH₵ 12,600
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -222,7 +222,7 @@ Ref: FAV-003
 
 ```
 Looking for a quality dining set collection — 5 designs, 6 chairs? 5 designs in the showroom.
-Available at Odorkor, Accra. GH₵ 12,600.
+Available now. Odorkor, Accra. Delivery available. GH₵ 12,600.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -287,13 +287,13 @@ Ref: FAV-004
 **Variant 1**
 
 ```
-🍽️ Red Glass Dining Set — 6 Chairs available now!
+🍽️ Red Glass Dining Set — 6 Chairs · Available now.
 • Glossy red-brown glass top
 • 6 curved high-back chairs
 • Sturdy steel frame
 • Stands out in any dining room
 💰 GH₵ 12,600
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -302,7 +302,7 @@ Ref: FAV-004
 
 ```
 Looking for a quality red glass dining set — 6 chairs? Glossy red-brown glass top.
-Available at Odorkor, Accra. GH₵ 12,600.
+Available now. Odorkor, Accra. Delivery available. GH₵ 12,600.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -367,13 +367,13 @@ Ref: FAV-005
 **Variant 1**
 
 ```
-🍽️ Foldable Wood-Grain Dining Set — 6 Chairs available now!
+🍽️ Foldable Wood-Grain Dining Set — 6 Chairs · Available now.
 • Folds away to save space
 • 6 cushioned chairs included
 • Strong steel frame
 • Perfect for apartments and events
 💰 GH₵ 11,900
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -382,7 +382,7 @@ Ref: FAV-005
 
 ```
 Looking for a quality foldable wood-grain dining set — 6 chairs? Folds away to save space.
-Available at Odorkor, Accra. GH₵ 11,900.
+Available now. Odorkor, Accra. Delivery available. GH₵ 11,900.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -447,13 +447,13 @@ Ref: FAV-006
 **Variant 1**
 
 ```
-🪑 Executive Director Chair — Leather, High Back available now!
+🪑 Executive Director Chair — Leather, High Back · Available now.
 • High back with thick padding
 • Gas-lift height adjustment, tilt and 360° swivel
 • Chrome base with smooth castors
 • Bulk prices for offices
 💰 GH₵ 9,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -462,7 +462,7 @@ Ref: FAV-006
 
 ```
 Looking for a quality executive director chair — leather, high back? High back with thick padding.
-Available at Odorkor, Accra. GH₵ 9,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 9,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -527,13 +527,13 @@ Ref: FAV-007
 **Variant 1**
 
 ```
-🪑 Mesh Secretary Chair — Ergonomic Swivel available now!
+🪑 Mesh Secretary Chair — Ergonomic Swivel · Available now.
 • Breathable mesh back with lumbar support
 • Height adjustable, 360° swivel
 • Blue or green seat
 • Bulk discounts for offices and schools
 💰 GH₵ 9,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -542,7 +542,7 @@ Ref: FAV-007
 
 ```
 Looking for a quality mesh secretary chair — ergonomic swivel? Breathable mesh back with lumbar support.
-Available at Odorkor, Accra. GH₵ 9,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 9,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -607,13 +607,13 @@ Ref: FAV-008
 **Variant 1**
 
 ```
-🗄️ 1.2 m Office Desk with Drawer Unit available now!
+🗄️ 1.2 m Office Desk with Drawer Unit · Available now.
 • 1.2 m work surface
 • Detachable 3-drawer unit
 • Flat-packed for easy delivery
 • Ideal for home offices and workstations
 💰 GH₵ 4,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -622,7 +622,7 @@ Ref: FAV-008
 
 ```
 Looking for a quality 1.2 m office desk with drawer unit? 1.2 m work surface.
-Available at Odorkor, Accra. GH₵ 4,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 4,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -687,13 +687,13 @@ Ref: FAV-009
 **Variant 1**
 
 ```
-🪞 White Dressing Table with Mirror & Stool available now!
+🪞 White Dressing Table with Mirror & Stool · Available now.
 • Arched mirror with side shelves
 • Drawers plus storage cabinet
 • Matching padded stool included
 • Perfect for bedrooms and campus rooms
 💰 GH₵ 7,450
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -702,7 +702,7 @@ Ref: FAV-009
 
 ```
 Looking for a quality white dressing table with mirror & stool? Arched mirror with side shelves.
-Available at Odorkor, Accra. GH₵ 7,450.
+Available now. Odorkor, Accra. Delivery available. GH₵ 7,450.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -768,13 +768,13 @@ Ref: FAV-010
 **Variant 1**
 
 ```
-🚪 Wardrobe — 4-Door with Top Cabinets available now!
+🚪 Wardrobe — 4-Door with Top Cabinets · Available now.
 • 4 doors plus top cabinets
 • Hanging space and shelves
 • Several colours and designs
 • Delivered and assembled
 💰 GH₵ 9,800
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -783,7 +783,7 @@ Ref: FAV-010
 
 ```
 Looking for a quality wardrobe — 4-door with top cabinets? 4 doors plus top cabinets.
-Available at Odorkor, Accra. GH₵ 9,800.
+Available now. Odorkor, Accra. Delivery available. GH₵ 9,800.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -849,13 +849,13 @@ Ref: FAV-011
 **Variant 1**
 
 ```
-🛋️ L-Shaped Sectional Sofa — Grey Fabric available now!
+🛋️ L-Shaped Sectional Sofa — Grey Fabric · Available now.
 • Seats 5–6 comfortably
 • Deep, high-density foam cushions
 • Chaise end plus scatter pillows
 • Wholesale prices for bulk orders
 💰 GH₵ 15,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -864,7 +864,7 @@ Ref: FAV-011
 
 ```
 Looking for a quality l-shaped sectional sofa — grey fabric? Seats 5–6 comfortably.
-Available at Odorkor, Accra. GH₵ 15,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 15,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -929,13 +929,13 @@ Ref: FAV-014
 **Variant 1**
 
 ```
-🏫 Student Desk & Chair Set for SHS and Tertiary Students available now!
+🏫 Student Desk & Chair Set for SHS and Tertiary Students · Available now.
 • Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H)
 • Powder-coated carbon steel frame with MDF/melamine top
 • Anti-slip floor caps — no sliding, less noise
 • For SHS, university and tertiary students
 💰 GH₵ 650
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -944,7 +944,7 @@ Ref: FAV-014
 
 ```
 Looking for a quality student desk & chair set for shs and tertiary students? Desk 60.5 × 40 × 75.5 cm and chair 38.5 × 40 × 76 cm (L × W × H).
-Available at Odorkor, Accra. GH₵ 650.
+Available now. Odorkor, Accra. Delivery available. GH₵ 650.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -970,7 +970,7 @@ Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interes
 ### Facebook Marketplace
 
 - **Title:** L-Shaped Sofa Set — Fabric & Leather
-- **Price:** 5500
+- **Price:** 15500
 - **Category:** Home & Garden > Furniture > Sofas
 - **Condition:** Brand New
 - **Location:** Odorkor, Accra
@@ -1006,13 +1006,13 @@ Ref: FAV-015
 **Variant 1**
 
 ```
-🛋️ L-Shaped Sofa Set — Fabric & Leather available now!
+🛋️ L-Shaped Sofa Set — Fabric & Leather · Available now.
 • Modern L-shaped design
 • Fabric & leather finish
 • Seats the whole family
 • Bulk prices for hotels, lounges & Airbnbs
-💰 GH₵ 5,500
-📍 Odorkor, Accra, delivery available
+💰 GH₵ 15,500
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1021,7 +1021,7 @@ Ref: FAV-015
 
 ```
 Looking for a quality l-shaped sofa set — fabric & leather? Modern L-shaped design.
-Available at Odorkor, Accra. GH₵ 5,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 15,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1029,7 +1029,7 @@ Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #Furnit
 
 ```
 NEW FROM F.A VISION ✨ L-Shaped Sofa Set — Fabric & Leather
-GH₵ 5,500 | Ready for pickup
+GH₵ 15,500 | Ready for pickup
 Homes • Offices • Schools
 DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1038,7 +1038,7 @@ DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #Who
 
 ```
 L-Shaped Sofa Set — Fabric & Leather 🔥
-GH₵ 5,500
+GH₵ 15,500
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20L-Shaped%20Sofa%20Set%20%E2%80%94%20Fabric%20%26%20Leather%20%28FAV-015%29.
 ```
 
@@ -1046,12 +1046,12 @@ Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interes
 
 ### Facebook Marketplace
 
-- **Title:** Luxury Leather Sofa Set
-- **Price:** 8500
+- **Title:** Luxury Leather Sofa Set - Made to Order
+- **Price:** 18500
 - **Category:** Home & Garden > Furniture > Sofas
 - **Condition:** Brand New
 - **Location:** Odorkor, Accra
-- **Photos:** assets/images/products/fav-016-mp-1.jpg
+- **Photos:** assets/images/products/fav-016-mxcfknvn-1.jpg
 
 **Description:**
 
@@ -1068,6 +1068,7 @@ Premium leather living-room sofa set, designed for elegance and built for comfor
 ✔ Wholesale & bulk deals for resellers
 
 Material: Leather
+Custom sizes, colours and finishes available.
 
 Price negotiable for bulk orders.
 💳 Pay in full, pay 50% now and the rest on delivery, pay on delivery in Accra, or walk in and pay at the showroom.
@@ -1084,13 +1085,13 @@ Ref: FAV-016
 **Variant 1**
 
 ```
-🛋️ Luxury Leather Sofa Set available now!
+🛋️ Luxury Leather Sofa Set · Available now.
 • Premium leather
 • Modern design that elevates your home
 • Durable & cozy for everyday use
 • Wholesale & bulk deals for resellers
-💰 GH₵ 8,500
-📍 Odorkor, Accra, delivery available
+💰 GH₵ 18,500
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1099,7 +1100,7 @@ Ref: FAV-016
 
 ```
 Looking for a quality luxury leather sofa set? Premium leather.
-Available at Odorkor, Accra. GH₵ 8,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 18,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1107,7 +1108,7 @@ Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #Furnit
 
 ```
 NEW FROM F.A VISION ✨ Luxury Leather Sofa Set
-GH₵ 8,500 | Ready for pickup
+GH₵ 18,500 | Made to order in your size and colour
 Homes • Offices • Schools
 DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1116,7 +1117,7 @@ DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #Who
 
 ```
 Luxury Leather Sofa Set 🔥
-GH₵ 8,500
+GH₵ 18,500
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Luxury%20Leather%20Sofa%20Set%20%28FAV-016%29.
 ```
 
@@ -1162,13 +1163,13 @@ Ref: FAV-017
 **Variant 1**
 
 ```
-💺 Mesh Secretary Chair — Swivel, Arm Rests available now!
+💺 Mesh Secretary Chair — Swivel, Arm Rests · Available now.
 • Breathable mesh back
 • 360° swivel with castor wheels
 • Padded seat and arm rests
 • Bulk prices for offices
 💰 GH₵ 4,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1177,7 +1178,7 @@ Ref: FAV-017
 
 ```
 Looking for a quality mesh secretary chair — swivel, arm rests? Breathable mesh back.
-Available at Odorkor, Accra. GH₵ 4,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 4,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1238,12 +1239,12 @@ Ref: FAV-018
 **Variant 1**
 
 ```
-🪑 Strong Glass Centre Table available now!
+🪑 Strong Glass Centre Table · Available now.
 • Tempered glass top
 • Strong, durable base
 • Fits any living room
 💰 GH₵ 800
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1252,7 +1253,7 @@ Ref: FAV-018
 
 ```
 Looking for a quality strong glass centre table? Tempered glass top.
-Available at Odorkor, Accra. GH₵ 800.
+Available now. Odorkor, Accra. Delivery available. GH₵ 800.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1314,13 +1315,13 @@ Ref: FAV-019
 **Variant 1**
 
 ```
-💺 Auditorium / Conference Chair available now!
+💺 Auditorium / Conference Chair · Available now.
 • Stackable steel frame
 • Padded seat and back
 • Churches, schools, halls & events
 • Buy 100, get 2 free or free delivery
 💰 GH₵ 405
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1329,7 +1330,7 @@ Ref: FAV-019
 
 ```
 Looking for a quality auditorium / conference chair? Stackable steel frame.
-Available at Odorkor, Accra. GH₵ 405.
+Available now. Odorkor, Accra. Delivery available. GH₵ 405.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1389,11 +1390,11 @@ Ref: FAV-020
 **Variant 1**
 
 ```
-🪪 Business Cards — 100 or 200 Pieces available now!
+🪪 Business Cards — 100 or 200 Pieces · Available now.
 • Design included
 • Printed at Omanjor
 💰 GH₵ 450
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1402,7 +1403,7 @@ Ref: FAV-020
 
 ```
 Looking for a quality business cards — 100 or 200 pieces? Design included.
-Available at Odorkor, Accra. GH₵ 450.
+Available now. Odorkor, Accra. Delivery available. GH₵ 450.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1464,13 +1465,13 @@ Ref: FAV-021
 **Variant 1**
 
 ```
-📄 A4 & A3 Copy Paper — Rotatrim, PaperOne, Double A available now!
+📄 A4 & A3 Copy Paper — Rotatrim, PaperOne, Double A · Available now.
 • A4 & A3 sizes
 • 70 / 75 / 80gsm
 • Rotatrim, PaperOne, Double A, Chamex
 • Wholesale & retail, fast delivery
 💰 GH₵ 450
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1479,7 +1480,7 @@ Ref: FAV-021
 
 ```
 Looking for a quality a4 & a3 copy paper — rotatrim, paperone, double a? A4 & A3 sizes.
-Available at Odorkor, Accra. GH₵ 450.
+Available now. Odorkor, Accra. Delivery available. GH₵ 450.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1540,13 +1541,13 @@ Ref: FAV-022
 **Variant 1**
 
 ```
-📺 TCL 43" Smart Android TV — Full HD (43S5400A) available now!
+📺 TCL 43" Smart Android TV — Full HD (43S5400A) · Available now.
 • 43" Full HD LED
 • Android TV + Google Play
 • Voice remote with Google Assistant
 • Built-in Wi-Fi
 💰 GH₵ 6,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1555,7 +1556,7 @@ Ref: FAV-022
 
 ```
 Looking for a quality tcl 43" smart android tv — full hd (43s5400a)? 43" Full HD LED.
-Available at Odorkor, Accra. GH₵ 6,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 6,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1616,13 +1617,13 @@ Ref: FAV-023
 **Variant 1**
 
 ```
-❄️ Sigma 1.5HP Split Air Conditioner (BREEZE-HY12SB) available now!
+❄️ Sigma 1.5HP Split Air Conditioner (BREEZE-HY12SB) · Available now.
 • 1.5HP split unit
 • R410A refrigerant
 • Energy-efficient cooling
 • Delivery available
 💰 GH₵ 6,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1631,7 +1632,7 @@ Ref: FAV-023
 
 ```
 Looking for a quality sigma 1.5hp split air conditioner (breeze-hy12sb)? 1.5HP split unit.
-Available at Odorkor, Accra. GH₵ 6,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 6,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1694,13 +1695,13 @@ Ref: FAV-024
 **Variant 1**
 
 ```
-🚽 TWYFORD Water Closet — Two-Piece, Premium available now!
+🚽 TWYFORD Water Closet — Two-Piece, Premium · Available now.
 • High-quality ceramic
 • Powerful straight-inlet flush
 • Easy to clean
 • Bulk discounts available
 💰 GH₵ 750
-📍 Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra, delivery available
+📍 Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra · Delivery available.
 📞 WhatsApp 027 747 7752
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1709,7 +1710,7 @@ Ref: FAV-024
 
 ```
 Looking for a quality twyford water closet — two-piece, premium? High-quality ceramic.
-Available at Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra. GH₵ 750.
+Available now. Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra. Delivery available. GH₵ 750.
 Send us a message or WhatsApp 027 747 7752 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1772,13 +1773,13 @@ Ref: FAV-025
 **Variant 1**
 
 ```
-🏠 Tiles & Finishes — Floor & Wall available now!
+🏠 Tiles & Finishes — Floor & Wall · Available now.
 • Floor tiles (anti-skid)
 • Wall tiles: glossy or matte
 • Grout & adhesive
 • Wholesale & retail
 💰 GH₵ 1,000
-📍 Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra, delivery available
+📍 Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra · Delivery available.
 📞 WhatsApp 027 747 7752
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1787,7 +1788,7 @@ Ref: FAV-025
 
 ```
 Looking for a quality tiles & finishes — floor & wall? Floor tiles (anti-skid).
-Available at Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra. GH₵ 1,000.
+Available now. Kantamanto, near Grandview Hotel, UTC, close to Barclays Bank, Mamleshie Rd, Accra. Delivery available. GH₵ 1,000.
 Send us a message or WhatsApp 027 747 7752 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1849,13 +1850,13 @@ Ref: FAV-026
 **Variant 1**
 
 ```
-🌾 Kavukçu Wheat Flour — 50kg Baking Flour available now!
+🌾 Kavukçu Wheat Flour — 50kg Baking Flour · Available now.
 • 50kg professional pack
 • Strong dough, reliable yield
 • Bread, buns, doughnuts & pizza
 • Made in Turkey, est. 1920
 💰 GH₵ 640
-📍 Accra, Ghana, delivery available
+📍 Accra, Ghana · Delivery available.
 📞 WhatsApp 055 543 4994
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1864,7 +1865,7 @@ Ref: FAV-026
 
 ```
 Looking for a quality kavukçu wheat flour — 50kg baking flour? 50kg professional pack.
-Available at Accra, Ghana. GH₵ 640.
+Available now. Accra, Ghana. Delivery available. GH₵ 640.
 Send us a message or WhatsApp 055 543 4994 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -1926,12 +1927,12 @@ Ref: FAV-027
 **Variant 1**
 
 ```
-🧱 3D Wallpaper — Brick, Stone & Pattern (per roll) available now!
+🧱 3D Wallpaper — Brick, Stone & Pattern (per roll) · Available now.
 • Brick, stone & pattern designs
 • Living rooms, offices, shops
 • Rolls worked out free in AI Studio
 💰 GH₵ 650
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -1940,7 +1941,7 @@ Ref: FAV-027
 
 ```
 Looking for a quality 3d wallpaper — brick, stone & pattern (per roll)? Brick, stone & pattern designs.
-Available at Odorkor, Accra. GH₵ 650.
+Available now. Odorkor, Accra. Delivery available. GH₵ 650.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2001,12 +2002,12 @@ Ref: FAV-028
 **Variant 1**
 
 ```
-🛋️ Kids Plastic Chair — Stackable, Assorted Colours available now!
+🛋️ Kids Plastic Chair — Stackable, Assorted Colours · Available now.
 • Stackable, saves space
 • Bright assorted colours
 • Bulk orders welcome
 💰 GH₵ 550
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2015,7 +2016,7 @@ Ref: FAV-028
 
 ```
 Looking for a quality kids plastic chair — stackable, assorted colours? Stackable, saves space.
-Available at Odorkor, Accra. GH₵ 550.
+Available now. Odorkor, Accra. Delivery available. GH₵ 550.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2077,12 +2078,12 @@ Ref: FAV-029
 **Variant 1**
 
 ```
-🛋️ Salon Chair — Hydraulic, Red or Black available now!
+🛋️ Salon Chair — Hydraulic, Red or Black · Available now.
 • Hydraulic height adjustment
 • Swivel base with chrome footrest
 • Red or black finish
 💰 GH₵ 12,500
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2091,7 +2092,7 @@ Ref: FAV-029
 
 ```
 Looking for a quality salon chair — hydraulic, red or black? Hydraulic height adjustment.
-Available at Odorkor, Accra. GH₵ 12,500.
+Available now. Odorkor, Accra. Delivery available. GH₵ 12,500.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2152,12 +2153,12 @@ Ref: FAV-030
 **Variant 1**
 
 ```
-🛋️ Hair Dressers Washing Bowl with Bar Chair available now!
+🛋️ Hair Dressers Washing Bowl with Bar Chair · Available now.
 • Washing bowl with attached chair
 • From GH₵9,300 to GH₵10,950
 • For salons and barbering shops
 💰 GH₵ 10,950
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2166,7 +2167,7 @@ Ref: FAV-030
 
 ```
 Looking for a quality hair dressers washing bowl with bar chair? Washing bowl with attached chair.
-Available at Odorkor, Accra. GH₵ 10,950.
+Available now. Odorkor, Accra. Delivery available. GH₵ 10,950.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2227,12 +2228,12 @@ Ref: FAV-031
 **Variant 1**
 
 ```
-🛋️ 10 Seater Foldable Round Table with Chairs available now!
+🛋️ 10 Seater Foldable Round Table with Chairs · Available now.
 • Seats 10 people
 • Folds flat for storage
 • Great for events
 💰 GH₵ 9,650
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2241,7 +2242,7 @@ Ref: FAV-031
 
 ```
 Looking for a quality 10 seater foldable round table with chairs? Seats 10 people.
-Available at Odorkor, Accra. GH₵ 9,650.
+Available now. Odorkor, Accra. Delivery available. GH₵ 9,650.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2302,12 +2303,12 @@ Ref: FAV-032
 **Variant 1**
 
 ```
-🛋️ TV Stand — Black Marble Top with Drawer available now!
+🛋️ TV Stand — Black Marble Top with Drawer · Available now.
 • Marble-effect top
 • Pull-out storage drawer
 • Side cabinet
 💰 GH₵ 6,950
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2316,7 +2317,7 @@ Ref: FAV-032
 
 ```
 Looking for a quality tv stand — black marble top with drawer? Marble-effect top.
-Available at Odorkor, Accra. GH₵ 6,950.
+Available now. Odorkor, Accra. Delivery available. GH₵ 6,950.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2377,12 +2378,12 @@ Ref: FAV-033
 **Variant 1**
 
 ```
-🛋️ TV Stand + Centre Table Set — Marble Top available now!
+🛋️ TV Stand + Centre Table Set — Marble Top · Available now.
 • TV stand and centre table set
 • Marble-effect tops
 • Storage drawers
 💰 GH₵ 16,800
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2391,7 +2392,7 @@ Ref: FAV-033
 
 ```
 Looking for a quality tv stand + centre table set — marble top? TV stand and centre table set.
-Available at Odorkor, Accra. GH₵ 16,800.
+Available now. Odorkor, Accra. Delivery available. GH₵ 16,800.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2452,12 +2453,12 @@ Ref: FAV-034
 **Variant 1**
 
 ```
-🛋️ Student Mattress — 2 Sizes available now!
+🛋️ Student Mattress — 2 Sizes · Available now.
 • GH₵1,200 – GH₵1,300 by size
 • Ideal for boarding schools & hostels
 • Bulk orders welcome
 💰 GH₵ 1,200
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2466,7 +2467,7 @@ Ref: FAV-034
 
 ```
 Looking for a quality student mattress — 2 sizes? GH₵1,200 – GH₵1,300 by size.
-Available at Odorkor, Accra. GH₵ 1,200.
+Available now. Odorkor, Accra. Delivery available. GH₵ 1,200.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2528,13 +2529,13 @@ Ref: FAV-035
 **Variant 1**
 
 ```
-🍚 Jasmine Rice — Long Grain Fragrant Rice available now!
+🍚 Jasmine Rice — Long Grain Fragrant Rice · Available now.
 • Fragrant long-grain Thai Hom Mali rice
 • 25 lb bags
 • Wholesale and retail
 • Kasoa, near Amanfrom Taxi Rank
 💰 GH₵ 400
-📍 Kasoa, near Amanfrom Taxi Rank, delivery available
+📍 Kasoa, near Amanfrom Taxi Rank · Delivery available.
 📞 WhatsApp 053 570 0722
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2543,7 +2544,7 @@ Ref: FAV-035
 
 ```
 Looking for a quality jasmine rice — long grain fragrant rice? Fragrant long-grain Thai Hom Mali rice.
-Available at Kasoa, near Amanfrom Taxi Rank. GH₵ 400.
+Available now. Kasoa, near Amanfrom Taxi Rank. Delivery available. GH₵ 400.
 Send us a message or WhatsApp 053 570 0722 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2608,13 +2609,13 @@ Ref: FAV-036
 **Variant 1**
 
 ```
-🪑 White Foldable Table — 4-Seater (4ft, Black Frame) available now!
+🪑 White Foldable Table — 4-Seater (4ft, Black Frame) · Available now.
 • Seats 4 — 2 per side
 • Folds flat to ~3 inches
 • Great for small meetings
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 670
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2623,7 +2624,7 @@ Ref: FAV-036
 
 ```
 Looking for a quality white foldable table — 4-seater (4ft, black frame)? Seats 4 — 2 per side.
-Available at Odorkor, Accra. GH₵ 670.
+Available now. Odorkor, Accra. Delivery available. GH₵ 670.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2688,13 +2689,13 @@ Ref: FAV-037
 **Variant 1**
 
 ```
-🪑 White Foldable Table — 6-Seater (6ft, Black Frame) available now!
+🪑 White Foldable Table — 6-Seater (6ft, Black Frame) · Available now.
 • Seats 6 — 3 per side
 • Folds flat to ~3 inches
 • Great for events
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 950
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2703,7 +2704,7 @@ Ref: FAV-037
 
 ```
 Looking for a quality white foldable table — 6-seater (6ft, black frame)? Seats 6 — 3 per side.
-Available at Odorkor, Accra. GH₵ 950.
+Available now. Odorkor, Accra. Delivery available. GH₵ 950.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2768,13 +2769,13 @@ Ref: FAV-038
 **Variant 1**
 
 ```
-🪑 White Foldable Table — 8-Seater (8ft, Black Frame) available now!
+🪑 White Foldable Table — 8-Seater (8ft, Black Frame) · Available now.
 • Seats 8 — 4 per side
 • Folds flat to ~3 inches
 • Great for weddings
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 1,200
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2783,7 +2784,7 @@ Ref: FAV-038
 
 ```
 Looking for a quality white foldable table — 8-seater (8ft, black frame)? Seats 8 — 4 per side.
-Available at Odorkor, Accra. GH₵ 1,200.
+Available now. Odorkor, Accra. Delivery available. GH₵ 1,200.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2848,13 +2849,13 @@ Ref: FAV-039
 **Variant 1**
 
 ```
-🪑 White Foldable Chair — Black Frame, Handle Slot available now!
+🪑 White Foldable Chair — Black Frame, Handle Slot · Available now.
 • Handle slot for easy carrying
 • Folds to ~6 inches
 • Matches our white foldable tables
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 250
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2863,7 +2864,7 @@ Ref: FAV-039
 
 ```
 Looking for a quality white foldable chair — black frame, handle slot? Handle slot for easy carrying.
-Available at Odorkor, Accra. GH₵ 250.
+Available now. Odorkor, Accra. Delivery available. GH₵ 250.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -2928,13 +2929,13 @@ Ref: FAV-040
 **Variant 1**
 
 ```
-🪑 White Foldable 4-Seater Set — 4ft Table + 4 Chairs available now!
+🪑 White Foldable 4-Seater Set — 4ft Table + 4 Chairs · Available now.
 • 4ft table + 4 chairs
 • Chairs 2% off in the set
 • Seats 4 — 2 per side
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 1,650
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -2943,7 +2944,7 @@ Ref: FAV-040
 
 ```
 Looking for a quality white foldable 4-seater set — 4ft table + 4 chairs? 4ft table + 4 chairs.
-Available at Odorkor, Accra. GH₵ 1,650.
+Available now. Odorkor, Accra. Delivery available. GH₵ 1,650.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -3008,13 +3009,13 @@ Ref: FAV-041
 **Variant 1**
 
 ```
-🪑 White Foldable 6-Seater Set — 6ft Table + 6 Chairs available now!
+🪑 White Foldable 6-Seater Set — 6ft Table + 6 Chairs · Available now.
 • 6ft table + 6 chairs
 • Chairs 2% off in the set
 • Seats 6 — 3 per side
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 2,420
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -3023,7 +3024,7 @@ Ref: FAV-041
 
 ```
 Looking for a quality white foldable 6-seater set — 6ft table + 6 chairs? 6ft table + 6 chairs.
-Available at Odorkor, Accra. GH₵ 2,420.
+Available now. Odorkor, Accra. Delivery available. GH₵ 2,420.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -3088,13 +3089,13 @@ Ref: FAV-042
 **Variant 1**
 
 ```
-🪑 White Foldable 8-Seater Set — 8ft Table + 8 Chairs available now!
+🪑 White Foldable 8-Seater Set — 8ft Table + 8 Chairs · Available now.
 • 8ft table + 8 chairs
 • Chairs 2% off in the set
 • Seats 8 — 4 per side
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 3,160
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -3103,7 +3104,7 @@ Ref: FAV-042
 
 ```
 Looking for a quality white foldable 8-seater set — 8ft table + 8 chairs? 8ft table + 8 chairs.
-Available at Odorkor, Accra. GH₵ 3,160.
+Available now. Odorkor, Accra. Delivery available. GH₵ 3,160.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -3168,13 +3169,13 @@ Ref: FAV-043
 **Variant 1**
 
 ```
-🪑 White Foldable Chairs — Pack of 10 (Black Frame) available now!
+🪑 White Foldable Chairs — Pack of 10 (Black Frame) · Available now.
 • 10 chairs in a pack
 • 3% off — GH₵242.50 each
 • Folds to ~6 inches
 • Bulk: 10% off 50+, 15% off 100+
 💰 GH₵ 2,425
-📍 Odorkor, Accra, delivery available
+📍 Odorkor, Accra · Delivery available.
 📞 WhatsApp 020 747 3267
 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
@@ -3183,7 +3184,7 @@ Ref: FAV-043
 
 ```
 Looking for a quality white foldable chairs — pack of 10 (black frame)? 10 chairs in a pack.
-Available at Odorkor, Accra. GH₵ 2,425.
+Available now. Odorkor, Accra. Delivery available. GH₵ 2,425.
 Send us a message or WhatsApp 020 747 3267 to order. #FAVisionEnterprise #FurnitureGhana #AccraFurniture #WholesaleFurnitureGhana
 ```
 
@@ -3202,4 +3203,83 @@ DM or call 020 747 3267 #FAVisionEnterprise #FurnitureGhana #AccraFurniture #Who
 White Foldable Chairs — Pack of 10 (Black Frame) 🔥
 GH₵ 2,425
 Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20White%20Foldable%20Chairs%20%E2%80%94%20Pack%20of%2010%20%28Black%20Frame%29%20%28FAV-043%29.
+```
+
+## FAV-044 · Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+
+> ⚠️ Draft only: confirm stock, condition, accessories and warranty before posting.
+
+### Facebook Marketplace
+
+- **Title:** Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+- **Price:** 8999
+- **Category:** Electronics > Computers & Accessories > Laptops
+- **Condition:** ⚠️ confirm before posting
+- **Location:** Odorkor, Accra
+- **Photos:** assets/images/products/fav-044-concept.png
+
+**Description:**
+
+```
+Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD by F.A Vision Enterprise.
+
+Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, Windows 11. The image is an original concept illustration, not a photograph of the unit. Please confirm current stock, unit condition, included accessories, and warranty before payment.
+
+👉 See all photos, price and order online: https://favisionenterprize.github.io/#product/FAV-044
+
+✔ AMD Ryzen 7 7730U
+✔ 16GB RAM · 512GB SSD
+✔ 15.6-inch touchscreen
+✔ Windows 11
+
+
+⚠️ Please confirm current stock, unit condition, included accessories, and warranty before payment.
+🚚 Ask us to confirm delivery options and fees.
+📍 Showroom: Tarazzo Road, opposite Pacific, Odorkor, Accra, Greater Accra, Ghana (also Omanjor and Kasoa)
+📞 Call: 057 264 6176 / 020 747 3267
+📲 WhatsApp: 020 747 3267
+🌐 https://favisionenterprize.github.io/
+Ref: FAV-044
+```
+
+### Group posts (use a different variant in each group)
+
+**Variant 1**
+
+```
+💻 Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD · Ask us to confirm current availability before payment.
+• AMD Ryzen 7 7730U
+• 16GB RAM · 512GB SSD
+• 15.6-inch touchscreen
+• Windows 11
+💰 GH₵ 8,999
+📍 Odorkor, Accra · Ask us to confirm delivery options and fees.
+📞 WhatsApp 020 747 3267
+#DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+```
+
+**Variant 2**
+
+```
+Looking for a quality dell 15 dc15255 laptop — ryzen 7, 16gb ram, 512gb ssd? AMD Ryzen 7 7730U.
+Ask us to confirm current availability before payment. Odorkor, Accra. Ask us to confirm delivery options and fees. GH₵ 8,999.
+Send us a message or WhatsApp 020 747 3267 to check availability. #DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+```
+
+**Variant 3**
+
+```
+FEATURED BY F.A VISION Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD
+GH₵ 8,999 | Ask us to confirm current availability before payment.
+Homes • Offices • Schools
+DM or call 020 747 3267 #DellLaptopGhana #LaptopDealsAccra #TechGhana #FAVisionEnterprise
+```
+
+### WhatsApp status
+
+```
+Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD 🔥
+GH₵ 8,999
+Ask to confirm current availability before payment.
+Order: https://wa.me/233207473267?text=Hello%20F.A%20Vision%2C%20I%27m%20interested%20in%20the%20Dell%2015%20DC15255%20Laptop%20%E2%80%94%20Ryzen%207%2C%2016GB%20RAM%2C%20512GB%20SSD%20%28FAV-044%29.
 ```

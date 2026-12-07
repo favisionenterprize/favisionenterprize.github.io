@@ -8,6 +8,7 @@
 const SITE = "https://favisionenterprize.github.io/";
 let BACKEND = "";
 const SOCIAL_REPLY_TASK = `On the currently open public post from one of my own social accounts, review its comments. Draft a concise, helpful public reply for each comment from another person that has not already received a reply from F.A Vision: answer questions or buying-interest using only facts visible in the post or on favisionenterprize.github.io; thank people for genuine positive comments. If the product, price, availability, or answer is unclear, ask me instead of guessing. Skip spam, abuse, complaints, and comments containing private or sensitive information. Do not send DMs, contact people elsewhere, or navigate to another post or account. Before EACH reply is posted, show me the exact reply and wait for my separate approval. Stop immediately if the platform shows a warning.`;
+const NUXIVA_TASK = `Plan and use the local Nuxiva/OpenJarvis integration safely. Prefer Nuxiva's local MCP/API endpoints on 127.0.0.1 and OpenJarvis skills on D:\\OpenJarvis. Use local-first modules and approval gates; do not claim to have started services, installed hardware dependencies, connected cloud providers, or performed risky actions. If Nuxiva is not reachable, report its status and give the exact next step rather than guessing.`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -39,6 +40,10 @@ document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",
 $("#open-auto").addEventListener("click", () => chrome.tabs.create({ url: SITE + "admin/#fbauto" }));
 $("#reply-comments").addEventListener("click", () => {
   $("#task").value = SOCIAL_REPLY_TASK;
+  $("#task").focus();
+});
+$("#nuxiva-local").addEventListener("click", () => {
+  $("#task").value = NUXIVA_TASK;
   $("#task").focus();
 });
 
@@ -200,6 +205,7 @@ const RISKY = /\b(post|publish|send|submit|reply|comment|respond|pay|buy|purchas
 const INSTRUCTIONS = `You are FA Vision Agent. You control the user's own web browser (Microsoft Edge) to finish their task, one step at a time, like a careful human assistant.
 Each turn you get the current page: URL, title, a numbered list of the buttons, links and boxes you can use, and some page text.
 For social comment replies, work only on the user's own public post, never send DMs, and use only verified business facts. Do not invent prices, stock, delivery promises, discounts, or order status. Skip spam, abuse, complaints, and sensitive personal information. Show the exact reply and get separate user approval before posting each one; never batch-post replies. Stop on any platform warning.
+For Nuxiva/OpenJarvis tasks, prefer local loopback endpoints (127.0.0.1:8080 or 127.0.0.1:8443), do not run Linux installers or system services from native Windows, do not connect cloud providers or expose credentials, and never claim a local service is active unless the status was verified. Give exact next steps and preserve all approval gates.
 Reply with ONLY one JSON object, no markdown: {"thought":"short reasoning about what you see and what to do next","action":{...}}
 Actions:
 {"type":"search","query":"words"}            search the web (opens Bing results; then read and click them)

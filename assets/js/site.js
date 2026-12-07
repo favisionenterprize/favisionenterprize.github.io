@@ -387,7 +387,7 @@
       const top = p.id === topId;
       const badges = [
         top ? `<span class="badge top">★ Top pick</span>` : "",
-        !p.in_stock ? `<span class="badge sold">Sold out</span>` : "",
+        !p.in_stock ? `<span class="badge sold">${p.availability_pending ? "Check availability" : "Sold out"}</span>` : "",
         p.custom_order ? `<span class="badge">Made to order</span>` : "",
         p.negotiable && p.price_ghs ? `<span class="badge gold">Negotiable</span>` : "",
         p.seller ? `<span class="badge partner">By ${esc(p.seller.name)}</span>` : ""
@@ -484,7 +484,7 @@
       ["Material", p.material],
       ["Size", p.dimensions],
       ["Colours", (p.colors || []).join(", ")],
-      ["Availability", p.in_stock ? (p.custom_order ? "Made to order" : "In stock") : "Sold out"],
+      ["Availability", p.availability_pending ? "Check current stock" : p.in_stock ? (p.custom_order ? "Made to order" : "In stock") : "Sold out"],
       ["Sold by", sellerName(p)],
       ["Ref", p.id]
     ].filter(([, v]) => v);

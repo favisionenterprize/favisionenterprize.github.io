@@ -3216,5 +3216,45 @@
         "synced": "2026-10-31"
       }
     ]
+  },
+  {
+    "id": "FAV-044",
+    "icon": "💻",
+    "condition": "Brand New",
+    "custom_order": false,
+    "in_stock": false,
+    "availability_pending": true,
+    "availability_note": "Please confirm current stock, unit condition, included accessories, and warranty before payment.",
+    "placeholder": false,
+    "category": "Electronics",
+    "type": "Laptop",
+    "delivery_note": "Ask us to confirm delivery options and fees.",
+    "image_fit": "contain",
+    "hashtags": [
+      "#DellLaptopGhana",
+      "#LaptopDealsAccra",
+      "#TechGhana",
+      "#FAVisionEnterprise"
+    ],
+    "negotiable": false,
+    "name": "Dell 15 DC15255 Laptop — Ryzen 7, 16GB RAM, 512GB SSD",
+    "price_ghs": 8999,
+    "description": "Dell 15 DC15255 laptop listing at the requested price of GH₵8,999. Specs supplied with the reference: 15.6-inch touchscreen, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, Windows 11. The image is an original concept illustration, not a photograph of the unit. Please confirm current stock, unit condition, included accessories, and warranty before payment.",
+    "highlights": [
+      "AMD Ryzen 7 7730U",
+      "16GB RAM · 512GB SSD",
+      "15.6-inch touchscreen",
+      "Windows 11"
+    ],
+    "marketplace_category": "Electronics > Computers & Accessories > Laptops",
+    "contact_phones": [
+      "+233572646176",
+      "+233207473267"
+    ],
+    "whatsapp": "+233207473267",
+    "image_alt": "Original concept illustration of a laptop; not a photograph of the Dell unit.",
+    "images": [
+      "assets/images/products/fav-044-concept.png"
+    ]
   }
 ]

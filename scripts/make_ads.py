@@ -79,27 +79,13 @@ def headline(draw, x, y, main, accent, maxw):
     return y + len(lines) * lh
 
 
-def _symbol_font(size, bold=False):
-    for candidate in (Path(r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf"), Path(r"C:\Windows\Fonts\seguisym.ttf")):
-        if candidate.exists():
-            return ImageFont.truetype(str(candidate), size)
-    return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
-
-
-def _fallback(fnt):
-    """Use a symbol font because Poppins has no ₵ (U+20B5) glyph."""
-    bold = "Bold" in (fnt.getname()[1] or "") or "Medium" in (fnt.getname()[1] or "")
-    return _symbol_font(int(fnt.size * 0.92), bold)
-
-
 def _parts(text, fnt):
-    fb, out, cur = None, [], ""
+    out, cur = [], ""
     for ch in text:
         if ch == "₵":
             if cur:
                 out.append((cur, fnt))
-            fb = fb or _fallback(fnt)
-            out.append((ch, fb))
+            out.append((ch, fnt))
             cur = ""
         else:
             cur += ch
@@ -109,11 +95,11 @@ def _parts(text, fnt):
 
 
 def tlen(draw, text, fnt):
-    return sum(draw.textlength(t, font=f) for t, f in _parts(text, fnt))
+    return sum(draw.textlength("C" if t == "₵" else t, font=f) for t, f in _parts(text, fnt))
 
 
 def txt(draw, xy, text, fnt, fill, anchor="la"):
-    """draw.text that swaps in a fallback font for ₵. Anchors: la, ls, lm, mm, ms."""
+    """Draw text with a vector Cedi sign because local image fonts lack U+20B5."""
     x, y = xy
     if anchor[0] == "m":
         x -= tlen(draw, text, fnt) / 2
@@ -123,8 +109,17 @@ def txt(draw, xy, text, fnt, fill, anchor="la"):
     elif anchor[1] == "m":
         y += (asc - desc) / 2
     for t, f in _parts(text, fnt):
-        draw.text((x, y), t, font=f, fill=fill, anchor="ls")
-        x += draw.textlength(t, font=f)
+        if t == "₵":
+            width = draw.textlength("C", font=f)
+            draw.text((x, y), "C", font=f, fill=fill, anchor="ls")
+            stroke = max(2, round(f.size * 0.045))
+            for position in (0.46, 0.56):
+                xx = x + width * position
+                draw.line((xx, y - asc * 0.82, xx, y + desc * 0.12), fill=fill, width=stroke)
+            x += width
+        else:
+            draw.text((x, y), t, font=f, fill=fill, anchor="ls")
+            x += draw.textlength(t, font=f)
 
 
 def fact_row(draw, y, facts):
@@ -291,10 +286,14 @@ def make(ad, products, business):
     txt(d, (W / 2, by + 31), cta, fc, "white", "mm")
 
     d.rectangle((0, 1256, W, H), fill=(27, 107, 58) if seller else BLUE)
-    phones = " · ".join(local_phone(n) for n in (seller["phones"] if seller else business["phones"]))
+    phones = " · ".join(local_phone(n) for n in (
+        seller["phones"] if seller else ad.get("phones") or p.get("contact_phones") or business["phones"]
+    ))
     d.text((56, 1272), "Call / WhatsApp  " + phones, font=font("Bold", 27), fill="white")
-    foot = (f"Sold by {seller['name']}" + (f"  ·  {seller['address'].split(',')[0]}" if seller.get("address") else "")) if seller \
+    foot = ad.get("footer") or (
+        (f"Sold by {seller['name']}" + (f"  ·  {seller['address'].split(',')[0]}" if seller.get("address") else "")) if seller
         else "Odorkor · Omanjor · Kasoa  —  delivery across Ghana"
+    )
     d.text((56, 1312), foot, font=font("Medium", 20), fill=(220, 240, 228) if seller else (220, 230, 250))
 
     out = ROOT / "assets/images/ads" / f"{ad['id']}.jpg"

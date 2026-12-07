@@ -5,7 +5,8 @@
   const skills = [
     { id: "customer-reply", name: "Customer reply draft", prompt: "Draft a warm, concise reply to a general product enquiry. Ask which product and area. Do not invent prices, stock, delivery times, or order status. Do not send the reply." },
     { id: "content-ideas", name: "Content ideas", prompt: "Suggest three practical social content ideas for F.A Vision Enterprise aimed at customers in Ghana. Use only the verified business facts below. Avoid unsupported claims. Do not publish anything." },
-    { id: "business-brief", name: "Business brief", prompt: "Turn the business question below into a concise brief with known facts, unknowns to confirm, and three safe next steps. Do not create or change records." }
+    { id: "business-brief", name: "Business brief", prompt: "Turn the business question below into a concise brief with known facts, unknowns to confirm, and three safe next steps. Do not create or change records." },
+    { id: "nuxiva-local", name: "Nuxiva local bridge", prompt: "Turn this request into a safe Nuxiva/OpenJarvis integration plan. Use local-first services, Nuxiva modules, MCP tools and approval gates. Do not claim to have started Linux services, connected a cloud model, changed hardware, or performed an action. Keep execution on local loopback endpoints unless the user explicitly approves another host." }
   ];
   const facts = "Verified business facts: F.A Vision Enterprise. WhatsApp: 020 747 3267. Showroom: Odorkor. Printing press: Omanjor. Service areas include Accra, Tema, and Kasoa. Do not invent business hours, product prices, stock, delivery dates, or order status.";
   const $ = selector => screen.querySelector(selector);
@@ -40,10 +41,48 @@
       modelSelect.disabled = !modelAvailable;
       run.disabled = !modelAvailable;
       if (!configured.length) status("No chat model is configured. Add GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in Apps Script Script Properties, then refresh models.");
+      return configured.length
+        ? { ok: true, count: configured.length }
+        : { ok: false, error: "No chat model is configured." };
     } catch (error) {
       modelSelect.innerHTML = '<option value="">Models unavailable</option>';
       run.disabled = true;
       status("Could not load chat models: " + error.message);
+      return { ok: false, error: "Could not load chat models: " + error.message };
+    }
+  }
+
+  async function refreshUpdates(button) {
+    button.disabled = true;
+    status("Checking for updated extension scripts and refreshing configured AI models…");
+    try {
+      const requestId = `agent-refresh-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const addon = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          window.removeEventListener("message", receive);
+          reject(new Error("No FA Vision Edge extension responded. Open this admin page in Edge with the add-on enabled."));
+        }, 12000);
+        function receive(event) {
+          if (event.source !== window || event.origin !== location.origin ||
+              !event.data || event.data.type !== "favauto-status" || event.data.requestId !== requestId) return;
+          clearTimeout(timer);
+          window.removeEventListener("message", receive);
+          resolve(event.data.status || {});
+        }
+        window.addEventListener("message", receive);
+        window.postMessage({ type: "favauto-recheck", requestId }, location.origin);
+      });
+      const models = await loadModels();
+      const results = [];
+      if (addon.error) results.push("Extension refresh reported: " + addon.error);
+      else results.push(`Hosted extension scripts checked (${addon.mode || "unknown"}${addon.version ? " v" + addon.version : ""}).`);
+      if (models.ok) results.push(`Configured AI model list refreshed (${models.count} available).`);
+      else results.push(models.error);
+      status(results.join(" ") + " This does not update the Edge extension package or download/upgrade a local model.");
+    } catch (error) {
+      status("Could not complete the update check: " + error.message);
+    } finally {
+      button.disabled = false;
     }
   }
 
@@ -81,6 +120,11 @@
     }
     if (event.target.closest("#agent-model-refresh")) {
       loadModels();
+      return;
+    }
+    const updateButton = event.target.closest("#agent-updates-refresh");
+    if (updateButton && screen.contains(updateButton)) {
+      refreshUpdates(updateButton);
     }
   });
 

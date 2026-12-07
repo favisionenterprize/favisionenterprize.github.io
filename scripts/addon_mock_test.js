@@ -586,6 +586,9 @@ async function sidePanelReplySmoke(browser) {
     statusChecked: window.__fetches.includes("ai_status"),
     backendUrls: window.__urls.filter(url => url.includes("script.google.com"))
   }));
+  await page.click("#nuxiva-local");
+  const nuxivaTask = await page.evaluate(() => document.querySelector("#task").value);
+  if (!/Nuxiva|127\.0\.0\.1|approval gates/i.test(nuxivaTask)) errors.push("Nuxiva local task preset is missing or unsafe");
   await page.click("#go");
   await page.waitForSelector(".step.ask");
   const approval = await page.evaluate(() => ({
@@ -608,7 +611,7 @@ async function sidePanelReplySmoke(browser) {
     };
   });
   await page.close();
-  return { helper, approval, posted, unavailable, errors };
+  return { helper, approval, posted, unavailable, nuxivaTask, errors };
 }
 
 (async () => {
@@ -622,6 +625,8 @@ async function sidePanelReplySmoke(browser) {
   want(!replyHelper.helper.started && replyHelper.helper.fetches === 0 && replyHelper.helper.statusChecked && replyHelper.helper.model === "openai", "ChatGPT is selected from configured models, and choosing the helper doesn't start the agent");
   want(replyHelper.helper.backendUrls.length >= 1 && replyHelper.helper.backendUrls.every(url => url === "https://script.google.com/macros/s/test-deployment/exec"),
     "the side panel reads its Apps Script endpoint from the public site config");
+  want(/Nuxiva|127\.0\.0\.1|approval gates/i.test(replyHelper.nuxivaTask),
+    "the side panel includes a safe Nuxiva local task preset");
   want(/Exact draft: Thanks for asking! Please see the product details on our site\./.test(replyHelper.approval.text),
     "the approval prompt shows the exact reply draft");
   want(!replyHelper.approval.actions.includes("click:post") && replyHelper.approval.fetches === 2 && replyHelper.approval.providers.length === 1 && replyHelper.approval.providers[0] === "openai",

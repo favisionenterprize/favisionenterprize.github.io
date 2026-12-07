@@ -20,6 +20,8 @@ If user scripts aren't allowed, or the site can't be reached, the add-on falls b
 
 Only changes to `background.js`, `admin.js` or `manifest.json` (the add-on's frame, which rarely changes) need the folder replaced and ↻ reload clicked in `edge://extensions`.
 
+The admin's **Refresh extension scripts + model list** button forces a check for website-hosted automation scripts and refreshes the configured AI provider choices. It does not update the extension package itself or download/update a local AI model. Package updates still require the one-time folder replacement and Edge reload described above; this desktop extension workflow does not install or update mobile software.
+
 ## Runs when minimised or the screen is locked (version 5.2+)
 
 - While a run is going, the add-on asks Windows to keep the screen and PC awake, so the PC doesn't fall asleep or lock itself by timeout mid-run. When the run ends this is released.

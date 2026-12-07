@@ -138,8 +138,17 @@ def tile(ad, p, business):
     line2 = (ad.get("tile_sub") or (f"FROM {money(p['price_ghs'])}" if p.get("price_ghs") else "FROM F.A VISION")).upper()
     d.text((W / 2, 230), line1, font=fit_font(d, line1, "Bold", 112, W - 100, 60), fill=INK, anchor="mm")
     d.text((W / 2, 336), line2, font=fit_font(d, line2, "Bold", 104, W - 100, 56), fill=GREEN_D, anchor="mm")
-    sub = ad.get("tile_line") or ("For homes, offices, schools & churches" if not seller else (p.get("type") or "Quality products") + " · " + (seller.get("address") or "Accra").split(",")[0])
+    sub = ad.get("tile_line") or (
+        "Confirm current stock before payment." if p.get("availability_pending") else
+        "For homes, offices, schools & churches" if not seller else
+        (p.get("type") or "Quality products") + " · " + (seller.get("address") or "Accra").split(",")[0]
+    )
     d.text((W / 2, 418), sub, font=fit_font(d, sub, "Medium", 36, W - 120), fill=GREY, anchor="mm")
+    if p.get("availability_pending"):
+        label, label_f = "CONCEPT VISUAL", font("Bold", 20)
+        label_w = d.textlength(label, font=label_f) + 28
+        d.rounded_rectangle((W - label_w - 42, 444, W - 28, 476), 16, fill=BLUE)
+        d.text((W - label_w - 28, 450), label, font=label_f, fill="white")
 
     im, mask = cutout(src, 900, 520)
     x, y = (W - im.width) // 2, 470 + (520 - im.height) // 2
@@ -149,7 +158,7 @@ def tile(ad, p, business):
     img.paste(im, (x, y), mask)
 
     d = ImageDraw.Draw(img)
-    cta = "ORDER ON WHATSAPP"
+    cta = ad.get("cta") or ("CHECK AVAILABILITY" if p.get("availability_pending") else "ORDER ON WHATSAPP")
     fc = font("Bold", 50)
     cw = d.textlength(cta, font=fc) + 190
     by = 1040
@@ -160,8 +169,11 @@ def tile(ad, p, business):
     ax = tx + d.textlength(cta, font=fc) + 34
     d.line((ax, by + 50, ax + 44, by + 50), fill="white", width=8)
     d.line((ax + 24, by + 30, ax + 46, by + 50, ax + 24, by + 70), fill="white", width=8, joint="curve")
-    reassure = ("Pay 50% now, rest on delivery  •  Delivery across Ghana" if not seller
-                else f"Call / WhatsApp {local_phone(seller.get('whatsapp') or seller['phones'][0])}")
+    reassure = ad.get("reassure") or (
+        "Confirm stock, condition and warranty before payment." if p.get("availability_pending") else
+        "Pay 50% now, rest on delivery  •  Delivery across Ghana" if not seller else
+        f"Call / WhatsApp {local_phone(seller.get('whatsapp') or seller['phones'][0])}"
+    )
     d.text((W / 2, by + 140), reassure, font=fit_font(d, reassure, "Medium", 32, W - 100), fill=INK, anchor="mm")
     site = "favisionenterprize.github.io"
     fs = font("Bold", 42)
@@ -177,6 +189,45 @@ def tile(ad, p, business):
 def presence(ad, p, business):
     seller = p.get("seller")
     src = product_photo(ad, p)
+    if p.get("availability_pending"):
+        img = Image.new("RGB", (W, H), (247, 248, 251))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, W, 12), fill=BLUE)
+        logo_block(img, W // 2, 30, seller)
+        d = ImageDraw.Draw(img)
+
+        title = p["name"].split(" — ")[0].upper()
+        d.text((W / 2, 165), title, font=fit_font(d, title, "Bold", 54, W - 90, 34), fill=INK, anchor="mm")
+        specs = " · ".join(p.get("highlights") or [])
+        d.text((W / 2, 220), specs, font=fit_font(d, specs, "Medium", 26, W - 80, 18), fill=GREY, anchor="mm")
+
+        card = (34, 275, W - 34, 965)
+        d.rounded_rectangle(card, 28, fill="white", outline=(220, 224, 232), width=3)
+        photo = src.convert("RGB")
+        fitted = ImageOps.contain(photo, (W - 100, 650), Image.LANCZOS)
+        img.paste(fitted, ((W - fitted.width) // 2, card[1] + (card[3] - card[1] - fitted.height) // 2))
+        d = ImageDraw.Draw(img)
+
+        label = "CONCEPT VISUAL - NOT A PHOTO OF THE UNIT"
+        lf = fit_font(d, label, "Bold", 20, W - 100, 16)
+        d.rounded_rectangle((160, 912, W - 160, 954), 20, fill=NAVY)
+        d.text((W / 2, 933), label, font=lf, fill="white", anchor="mm")
+
+        price = f"GHS {int(p['price_ghs']):,}" if p.get("price_ghs") else "Ask for price"
+        d.text((W / 2, 1020), price, font=fit_font(d, price, "Bold", 60, W - 100), fill=GREEN_D, anchor="mm")
+        availability = "Confirm stock, condition and warranty before payment."
+        d.text((W / 2, 1084), availability,
+               font=fit_font(d, availability, "Medium", 27, W - 80, 18), fill=INK, anchor="mm")
+
+        contacts = p.get("contact_phones") or [business.get("whatsapp") or "0572646176"]
+        contact_text = "Call / WhatsApp  " + "  ·  ".join(local_phone(x) for x in contacts)
+        d.rectangle((0, 1170, W, H), fill=NAVY)
+        d.text((W / 2, 1218), contact_text, font=fit_font(d, contact_text, "Bold", 30, W - 70, 18),
+               fill="white", anchor="mm")
+        d.text((W / 2, 1282), "FAVISIONENTERPRIZE.GITHUB.IO",
+               font=font("Medium", 24), fill=(220, 230, 250), anchor="mm")
+        return img
+
     for path in p.get("images", []):                       # prefer a room photo for the full-bleed background
         try:
             cand = Image.open(ROOT / path).convert("RGB")
@@ -204,9 +255,14 @@ def presence(ad, p, business):
     name = seller["name"] if seller else "F.A Vision Enterprise"
     d.text((152, 56), name, font=fit_font(d, name, "Bold", 36, 760), fill="white")
     d.text((152, 100), "Accra, Ghana", font=font("Regular", 24), fill=(225, 225, 232))
+    if p.get("availability_pending"):
+        d.rounded_rectangle((W - 292, 52, W - 38, 104), 24, fill=RED)
+        d.text((W - 165, 78), "CONCEPT VISUAL", font=fit_font(d, "CONCEPT VISUAL", "Bold", 22, 234), fill="white", anchor="mm")
 
     _, promise = words_for(p)
-    promise = ad.get("presence_line") or promise
+    promise = ad.get("presence_line") or (
+        "Confirm stock, condition and warranty before payment." if p.get("availability_pending") else promise
+    )
     brand = (seller["name"].split()[0].title() if seller else "F.A Vision") + "."
     d.text((W / 2, 250), brand, font=fit_font(d, brand, "Medium", 118, W - 120), fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
     parts = [x.strip() + "." for x in promise.rstrip(".").split(".") if x.strip()]
@@ -220,7 +276,7 @@ def presence(ad, p, business):
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((cx0 + 26, cy0 + 26, cx0 + 84, cy0 + 84), 14, fill="white")
     d.polygon([(cx0 + 46, cy0 + 40), (cx0 + 46, cy0 + 70), (cx0 + 70, cy0 + 55)], fill=INK)
-    chip, fcp = "Shop now", font("Medium", 34)
+    chip, fcp = ad.get("cta") or ("Check availability" if p.get("availability_pending") else "Shop now"), font("Medium", 34)
     tw = d.textlength(chip, font=fcp)
     chx, chy = cx0 + 150, cy0 + ch - 196
     d.rounded_rectangle((chx, chy, chx + tw + 100, chy + 66), 14, fill="white")
@@ -239,12 +295,18 @@ def presence(ad, p, business):
     d.text((fx + 60, ly + 28), "Follow", font=font("Medium", 22), fill=INK, anchor="mm")
 
     price = money(p["price_ghs"]) if p.get("price_ghs") else ""
-    bottom = f"From {price}. More to love." if price else "More to love."
+    bottom = (
+        f"{price}. Confirm availability first." if p.get("availability_pending") and price else
+        f"From {price}. More to love." if price else "More to love."
+    )
     d.text((W / 2, 1150), bottom, font=fit_font(d, bottom, "Medium", 76, W - 100), fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
 
     d.rectangle((0, 1236, W, H), fill=(36, 52, 64))
-    wa = local_phone((seller or {}).get("whatsapp") or business.get("whatsapp") or "0572646176")
-    bar = f"WhatsApp {wa}  ·  favisionenterprize.github.io"
+    contacts = p.get("contact_phones") or []
+    if not contacts:
+        contacts = [(seller or {}).get("whatsapp") or business.get("whatsapp") or "0572646176"]
+    contact_text = " / ".join(local_phone(x) for x in contacts)
+    bar = f"Call / WhatsApp {contact_text}  ·  favisionenterprize.github.io"
     d.text((50, 1293), bar, font=fit_font(d, bar, "Medium", 38, W - 160), fill="white", anchor="lm")
     d.line((W - 70, 1270, W - 48, 1293, W - 70, 1316), fill="white", width=7, joint="curve")
     return img

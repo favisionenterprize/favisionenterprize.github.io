@@ -270,7 +270,7 @@
       </div>
     </div>
     <div class="note">
-      OpenJarvis-inspired, not an OpenJarvis connection. This workbench sends the selected prompt and your added text to the configured FA Vision AI backend; it does not run a local model, execute tools, publish content, or change records. Do not include customer or other sensitive information. Review every draft before using it.
+      OpenJarvis-inspired and optionally Nuxiva-ready, not a live OpenJarvis or Nuxiva connection. This workbench sends the selected prompt and your added text to the configured FA Vision AI backend; it does not run a local model, execute tools, publish content, or change records. Do not include customer or other sensitive information. Review every draft before using it.
     </div>
     <section class="card" style="margin:12px 0">
       <h2>Choose a skill, then review the prompt</h2>
@@ -279,6 +279,10 @@
         <div class="row">
           <label for="agent-model">Chat model <select id="agent-model" required disabled><option value="">Checking configured models…</option></select></label>
           <button class="btn btn-ghost btn-sm" id="agent-model-refresh" type="button">Refresh models</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="agent-updates-refresh" type="button">Refresh extension scripts + model list</button>
+          <span class="muted small">Refreshes hosted scripts and configured AI choices only; it cannot replace the Edge extension or install/update local models or mobile software.</span>
         </div>
         <p class="muted small">ChatGPT uses the OpenAI API and is billed separately from a ChatGPT Free subscription. Its key stays in Apps Script.</p>
         <label for="agent-prompt">Prompt <textarea id="agent-prompt" rows="5" maxlength="3000" required placeholder="Choose a skill or enter a general business question."></textarea></label>
@@ -290,13 +294,15 @@
       <div id="agent-output" class="note" role="status" aria-live="polite" style="white-space:pre-wrap"></div>
     </section>
     <section class="card" style="margin:12px 0">
-      <h2>Optional: run OpenJarvis locally</h2>
-      <p class="muted">OpenJarvis is a separate local-first AI framework. Install and start it on this device yourself; its quick start serves a browser app at localhost:5173. This admin page does not install it or send data to it.</p>
+      <h2>Optional: run OpenJarvis + Nuxiva locally</h2>
+      <p class="muted">OpenJarvis and Nuxiva are separate local-first AI frameworks. Nuxiva is stored at <code>D:\OpenJarvis\integrations\Nuxiva</code> and must be started in WSL2/Docker or another supported host. This admin page does not install, start or send private data to them.</p>
       <div class="row">
         <a class="btn btn-ghost" href="https://github.com/open-jarvis/OpenJarvis" target="_blank" rel="noopener">OpenJarvis on GitHub ↗</a>
         <a class="btn btn-ghost" href="https://open-jarvis.github.io/OpenJarvis/getting-started/quickstart/" target="_blank" rel="noopener">Quick start ↗</a>
         <a class="btn btn-ghost" href="https://open-jarvis.github.io/OpenJarvis/user-guide/skills/" target="_blank" rel="noopener">Skills guide ↗</a>
         <a class="btn btn-ghost" href="http://localhost:5173" target="_blank" rel="noopener">Open local OpenJarvis</a>
+        <a class="btn btn-ghost" href="http://127.0.0.1:8080" target="_blank" rel="noopener">Open local Nuxiva admin/MCP</a>
+        <a class="btn btn-ghost" href="https://github.com/AprileNunzio/Nuxiva" target="_blank" rel="noopener">Nuxiva on GitHub ↗</a>
       </div>
     </section>
   </main>

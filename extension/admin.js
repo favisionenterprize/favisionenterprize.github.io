@@ -8,7 +8,7 @@ const mark = () => {
 if (document.documentElement) mark(); else document.addEventListener("readystatechange", mark, { once: true });
 
 // Each time the admin opens, the add-on fetches the latest scripts from the website.
-function hello(force, done) {
+function hello(force, done, requestId) {
   try {
     chrome.runtime.sendMessage({ type: "hello", force: !!force }, st => {
       if (st) {
@@ -18,7 +18,7 @@ function hello(force, done) {
         d.favautoVersion = st.version || "";
         d.favautoShell = st.shell || "";        // add-on version itself (5.1+ may open YouTube)
         d.favautoError = st.error || "";
-        window.postMessage({ type: "favauto-status", status: st }, location.origin);
+        window.postMessage({ type: "favauto-status", status: st, requestId: requestId || "" }, location.origin);
       }
       if (done) done(st);
     });
@@ -41,7 +41,7 @@ function startJob(url, job, retried) {
 
 window.addEventListener("message", e => {
   if (e.source !== window || e.origin !== location.origin || !e.data) return;
-  if (e.data.type === "favauto-recheck") return hello(true);
+  if (e.data.type === "favauto-recheck") return hello(true, null, e.data.requestId);
   // 5.5+: ⚡ Prime opens one admin tab per network lane (a page may only open one pop-up per click).
   if (e.data.type === "favauto-lane") {
     chrome.runtime.sendMessage({ type: "lane", url: e.data.url }, r => window.postMessage({ type: "favauto-lane-ok", id: e.data.id, ok: !!(r && r.ok) }, location.origin));

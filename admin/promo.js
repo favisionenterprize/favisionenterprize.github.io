@@ -78,7 +78,7 @@ window.PromoMaker = (function () {
     ctx.fillText("ODORKOR · ACCRA", M + 94, y + 60);
 
     // badge
-    const badge = !p.in_stock ? "SOLD OUT" : p.custom_order ? "MADE TO ORDER" : "IN STOCK";
+    const badge = p.availability_pending ? "CHECK STOCK" : !p.in_stock ? "SOLD OUT" : p.custom_order ? "MADE TO ORDER" : "IN STOCK";
     ctx.font = sans(20, 700);
     const bw = ctx.measureText(badge).width + 40;
     ctx.fillStyle = t.accent; roundRect(ctx, W - M - bw, y + 16, bw, 44, 22); ctx.fill();

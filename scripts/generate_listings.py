@@ -57,7 +57,7 @@ def price_text(product):
 
 
 def whatsapp_link(business, product):
-    number = "".join(c for c in business["whatsapp"] if c.isdigit())
+    number = "".join(c for c in (product.get("whatsapp") or business["whatsapp"]) if c.isdigit())
     who = business["name"] if product.get("seller") else "F.A Vision"
     message = f"Hello {who}, I'm interested in the {product['name']} ({product['id']})."
     return f"https://wa.me/{number}?text={quote(message)}"
@@ -86,6 +86,8 @@ def marketplace_description(business, product):
     site = business.get("website")
     link = f"{site}#product/{product['id']}" if site else None
     lead = (product.get("description") or "").split("\n\n")[0].strip()
+    phones = product.get("contact_phones") or business["phones"]
+    whatsapp = product.get("whatsapp") or business["whatsapp"]
     parts = [f"{product['name']} by {business['name']}.", ""]
     if lead:
         parts += [lead, ""]
@@ -98,11 +100,12 @@ def marketplace_description(business, product):
     parts += [
         "",
         "Price negotiable for bulk orders." if product.get("negotiable") else None,
-        None if product.get("seller") else "💳 Pay in full, pay 50% now and the rest on delivery, pay on delivery in Accra, or walk in and pay at the showroom.",
-        f"🚚 {business['delivery_note']}",
+        None if product.get("seller") or product.get("availability_pending") else "💳 Pay in full, pay 50% now and the rest on delivery, pay on delivery in Accra, or walk in and pay at the showroom.",
+        f"⚠️ {product['availability_note']}" if product.get("availability_pending") else None,
+        f"🚚 {product.get('delivery_note') or business['delivery_note']}",
         f"📍 {business['address']}" if product.get("seller") else f"📍 Showroom: {business['address']} (also Omanjor and Kasoa)",
-        f"📞 Call: {' / '.join(local(n) for n in business['phones'])}",
-        f"📲 WhatsApp: {local(business['whatsapp'])}",
+        f"📞 Call: {' / '.join(local(n) for n in phones)}",
+        f"📲 WhatsApp: {local(whatsapp)}",
         f"🌐 {site}" if site else None,
         f"Ref: {product['id']}",
     ]
@@ -113,30 +116,32 @@ def group_captions(business, product):
     """Three wordings, rotated across groups so identical text is not
     posted repeatedly (Facebook flags duplicate posts as spam)."""
     price = price_text(product)
-    tags = " ".join(business["hashtags"][:4])
+    tags = " ".join(product.get("hashtags") or business["hashtags"][:4])
     highlights = product.get("highlights", [])
     first = highlights[0] if highlights else ""
     bullet_list = "\n".join(f"• {h}" for h in highlights)
-    wa = local(business["whatsapp"])
+    wa = local(product.get("whatsapp") or business["whatsapp"])
     where = business["address"] if product.get("seller") else "Odorkor, Accra"
     brand = business["name"].upper() if product.get("seller") else "F.A VISION"
+    stock_line = "Ask us to confirm current availability before payment." if product.get("availability_pending") else "Available now."
+    delivery = product.get("delivery_note") or "Delivery available."
+    contact_line = f"Send us a message or WhatsApp {wa} to check availability." if product.get("availability_pending") else f"Send us a message or WhatsApp {wa} to order."
+    intro = "FEATURED BY F.A VISION" if product.get("availability_pending") else f"NEW FROM {brand} ✨"
     return [
-        f"{product.get('icon') or '🛋️'} {product['name']} available now!\n{bullet_list}\n💰 {price}\n"
-        f"📍 {where}, delivery available\n📞 WhatsApp {wa}\n{tags}",
+        f"{product.get('icon') or '🛋️'} {product['name']} · {stock_line}\n{bullet_list}\n💰 {price}\n"
+        f"📍 {where} · {delivery}\n📞 WhatsApp {wa}\n{tags}",
         f"Looking for a quality {product['name'].lower()}? {first}.\n"
-        f"Available at {where}. {price}.\n"
-        f"Send us a message or WhatsApp {wa} to order. {tags}",
-        f"NEW FROM {brand} ✨ {product['name']}\n{price} | "
-        f"{'Made to order in your size and colour' if product.get('custom_order') else 'Ready for pickup'}\n"
+        f"{stock_line} {where}. {delivery} {price}.\n"
+        f"{contact_line} {tags}",
+        f"{intro} {product['name']}\n{price} | "
+        f"{stock_line if product.get('availability_pending') else ('Made to order in your size and colour' if product.get('custom_order') else 'Ready for pickup')}\n"
         f"Homes • Offices • Schools\nDM or call {wa} {tags}",
     ]
 
 
 def whatsapp_status(business, product):
-    return (
-        f"{product['name']} 🔥\n{price_text(product)}\n"
-        f"Order: {whatsapp_link(business, product)}"
-    )
+    availability = "Ask to confirm current availability before payment.\n" if product.get("availability_pending") else ""
+    return f"{product['name']} 🔥\n{price_text(product)}\n{availability}Order: {whatsapp_link(business, product)}"
 
 
 def for_product(business, product):
@@ -162,13 +167,15 @@ def write_listings(business, products):
             out += [f"> Partner product: sold by {biz['name']}. Their contacts are used below.", ""]
         if p.get("placeholder"):
             out += ["> ⚠️ Placeholder product: confirm details, price and photos before posting.", ""]
+        if p.get("availability_pending"):
+            out += ["> ⚠️ Draft only: confirm stock, condition, accessories and warranty before posting.", ""]
         out += [
             "### Facebook Marketplace",
             "",
             f"- **Title:** {marketplace_title(p)}",
             f"- **Price:** {p['price_ghs'] if p.get('price_ghs') else '⚠️ set price_ghs'}",
             f"- **Category:** {p['marketplace_category']}",
-            f"- **Condition:** {p['condition']}",
+            f"- **Condition:** {'⚠️ confirm before posting' if p.get('availability_pending') else p['condition']}",
             f"- **Location:** {business['marketplace_location']}",
             f"- **Photos:** {', '.join(p['images']) if p.get('images') else '⚠️ add photos'}",
             "",
@@ -215,7 +222,7 @@ def write_catalog(business, products):
         w.writeheader()
         for p in products:
             image = image_url(business, p["images"][0]) if p.get("images") else ""
-            if not p.get("price_ghs") or not image:
+            if not p.get("price_ghs") or not image or p.get("availability_pending"):
                 skipped.append(p["id"])
                 continue
             w.writerow({

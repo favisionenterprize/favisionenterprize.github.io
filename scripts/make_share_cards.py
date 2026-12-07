@@ -127,7 +127,51 @@ def local_phone(num):
     return f"{d[:3]} {d[3:6]} {d[6:]}" if len(d) == 10 else d
 
 
+def make_concept_card(p, biz, logo):
+    base = Image.new("RGB", (W, H), (244, 246, 250))
+    d = ImageDraw.Draw(base)
+    d.rectangle((0, 0, W, 12), fill=BLUE)
+
+    lg, lm = circle(logo, 66)
+    base.paste(lg, ((W - lg.width) // 2, 35), lm)
+    d.text((W / 2, 124), "F.A VISION ENTERPRISE", font=font("Bold", 32), fill=BLUE, anchor="mm")
+
+    title = short(p["name"])
+    d.text((W / 2, 190), fit_text(d, title, font("Bold", 38), W - 90),
+           font=font("Bold", 38), fill=INK, anchor="mm")
+    specs = " · ".join((p.get("highlights") or [])[:3])
+    d.text((W / 2, 246), fit_text(d, specs, font("Medium", 23), W - 80),
+           font=font("Medium", 23), fill=GREY, anchor="mm")
+
+    d.rounded_rectangle((36, 290, W - 36, 930), 24, fill=WHITE, outline=(220, 224, 232), width=3)
+    photo = product_photo({}, p).convert("RGB")
+    fitted = ImageOps.contain(photo, (W - 100, 610), Image.LANCZOS)
+    base.paste(fitted, ((W - fitted.width) // 2, 302 + (610 - fitted.height) // 2))
+    d = ImageDraw.Draw(base)
+
+    txt(d, (W / 2, 985), cedis(p["price_ghs"]), font("Bold", 58), BLUE, "mm")
+    note = "Confirm stock, condition and warranty before payment."
+    d.text((W / 2, 1040), fit_text(d, note, font("Medium", 25), W - 80),
+           font=font("Medium", 25), fill=INK, anchor="mm")
+
+    contacts = p.get("contact_phones") or [p.get("whatsapp") or biz.get("whatsapp", "")]
+    contact_text = "Call / WhatsApp  " + "  ·  ".join(local_phone(x) for x in contacts)
+    d.rectangle((0, 1090, W, H), fill=BLUE)
+    d.text((W / 2, 1150), fit_text(d, contact_text, font("Bold", 28), W - 70),
+           font=font("Bold", 28), fill=WHITE, anchor="mm")
+    delivery = p.get("delivery_note") or "Ask us to confirm delivery options."
+    delivery_font = font("Medium", 22)
+    while tlen(d, delivery, delivery_font) > W - 70 and delivery_font.size > 16:
+        delivery_font = font("Medium", delivery_font.size - 2)
+    d.text((W / 2, 1210), delivery, font=delivery_font, fill=(220, 230, 250), anchor="mm")
+    d.text((W / 2, 1285), "FAVISIONENTERPRIZE.GITHUB.IO",
+           font=font("Medium", 22), fill=(220, 230, 250), anchor="mm")
+    return base
+
+
 def make_card(p, others, biz, logo):
+    if p.get("availability_pending"):
+        return make_concept_card(p, biz, logo)
     photo = product_photo({}, p)
     base = cover(photo, W, H).filter(ImageFilter.GaussianBlur(38))
     base = Image.blend(base, Image.new("RGB", (W, H), (30, 30, 36)), 0.35)
@@ -169,6 +213,11 @@ def make_card(p, others, biz, logo):
     mark_f = font("Bold", 32)
     cd.rounded_rectangle((26, head_h + 24, 26 + tlen(cd, "F.A VISION", mark_f) + 36, head_h + 80), 12, fill=WHITE)
     txt(cd, (44, head_h + 31), "F.A VISION", mark_f, BLUE)
+    if p.get("availability_pending"):
+        concept, concept_f = "CONCEPT VISUAL", font("Bold", 20)
+        concept_w = tlen(cd, concept, concept_f) + 28
+        cd.rounded_rectangle((cw - concept_w - 24, head_h + 28, cw - 24, head_h + 70), 20, fill=BLUE)
+        txt(cd, (cw - concept_w - 10, head_h + 37), concept, concept_f, WHITE)
 
     # quote-style name, price pill and deal line over the photo
     name_f, qf = font("Bold", 48), font("Bold", 72)
@@ -191,13 +240,15 @@ def make_card(p, others, biz, logo):
     txt(cd, (px + 28, y + 21), price, pf, WHITE)
     seller = p.get("seller")
     sub = ("GH₵640 each from 50 sets" if p["id"] == PROMO_ID
-           else "Sold by " + seller["name"] if seller else "Pay 50% now, the rest on delivery")
+           else "Sold by " + seller["name"] if seller else
+           "Confirm stock, condition and warranty first" if p.get("availability_pending") else
+           "Pay 50% now, the rest on delivery")
     sf = font("Medium", 27)
     txt(cd, ((cw - tlen(cd, sub, sf)) // 2, y + 100), sub, sf, (236, 237, 241))
 
     # the live deals strip: this deal, then the next one peeking in (swipe)
     sy = head_h + photo_h + 23
-    badge = "PROMO" if p["id"] == PROMO_ID else "DEAL"
+    badge = "PROMO" if p["id"] == PROMO_ID else "CHECK STOCK" if p.get("availability_pending") else "DEAL"
     pill(card, cd, 22, sy, 640, p, badge, ticker(p))
     if others:
         pill(card, cd, 22 + 640 + 14, sy, 640, others[0], "DEAL", ticker(others[0]))
@@ -205,12 +256,17 @@ def make_card(p, others, biz, logo):
     # caption, like the line under a social post
     cyy = head_h + photo_h + strip_h + 8
     capf_b, capf = font("Bold", 30), font("Regular", 30)
-    wa = local_phone((seller or {}).get("whatsapp") or biz.get("whatsapp", ""))
+    wa = local_phone((seller or {}).get("whatsapp") or p.get("whatsapp") or biz.get("whatsapp", ""))
     who = "favisionenterprise"
     txt(cd, (30, cyy), who, capf_b, INK)
     x0 = 30 + tlen(cd, who + " ", capf_b)
-    cap = (f"{short(p['name'])} available now. Order on WhatsApp {wa} or tap the link "
-           "to see every photo and pay with MoMo, GhanaPay or card.")
+    if p.get("availability_pending"):
+        phones = " / ".join(local_phone(x) for x in p.get("contact_phones") or [p.get("whatsapp") or biz.get("whatsapp", "")])
+        cap = (f"{short(p['name'])} at {cedis(p['price_ghs'])}. Confirm stock, condition and warranty first. "
+               f"Call or WhatsApp {phones}; tap the link for details.")
+    else:
+        cap = (f"{short(p['name'])} available now. Order on WhatsApp {wa} or tap the link "
+               "to see every photo and pay with MoMo, GhanaPay or card.")
     words, line1 = cap.split(), ""
     while words and tlen(cd, (line1 + " " + words[0]).strip(), capf) <= cw - x0 - 30:
         line1 = (line1 + " " + words.pop(0)).strip()
@@ -230,7 +286,8 @@ def make_card(p, others, biz, logo):
     ImageDraw.Draw(cmask).rounded_rectangle((0, 0, cw * 2 - 1, ch * 2 - 1), 64, fill=255)
     base.paste(card, (cx0, cy0), cmask.resize((cw, ch), Image.LANCZOS))
     bd = ImageDraw.Draw(base)
-    foot, ff = "Tap the link to order  ·  Delivery across Ghana", font("Medium", 28)
+    foot_text = p.get("delivery_note") if p.get("availability_pending") else "Tap the link to order  ·  Delivery across Ghana"
+    foot, ff = foot_text or "Contact us for delivery details.", font("Medium", 28)
     txt(bd, ((W - tlen(bd, foot, ff)) // 2, cy1 + 40), foot, ff, (245, 245, 248))
     return base
 

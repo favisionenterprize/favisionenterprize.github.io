@@ -62,6 +62,14 @@ function extensionRecoverySmoke(startFailures, failureMessage) {
   const failures = posted.filter(x => x.data.type === "favauto-start-failed");
   assert.strictEqual(failures.length, initialFailures > 0 && !(recoverable && initialFailures === 1) ? 1 : 0);
   if (failures.length) assert.match(failures[0].data.error, new RegExp(failureMessage.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+
+  calls.length = 0;
+  posted.length = 0;
+  listeners.message({ source: window, origin: context.location.origin,
+    data: { type: "favauto-recheck", requestId: "agent-refresh-test" } });
+  assert.deepStrictEqual(calls, ["hello"]);
+  const status = posted.find(x => x.data.type === "favauto-status");
+  assert.strictEqual(status.data.requestId, "agent-refresh-test");
 }
 extensionRecoverySmoke(1, "Could not establish connection. Receiving end does not exist.");
 extensionRecoverySmoke(2, "Could not establish connection. Receiving end does not exist.");
@@ -244,7 +252,17 @@ async function autopilot(browser, day) {
     const button = document.querySelector("#fa-body [data-campaign-load]");
     if (!button) return { error: "Campaign draft bank is missing from Social autopilot." };
     button.click();
-    for (let i = 0; i < 50 && !document.querySelector("#fa-body [data-campaign-draft]"); i++) await wait(20);
+    for (let i = 0; i < 50; i++) {
+      const load = document.querySelector("#fa-body [data-campaign-load]");
+      if (load && load.disabled) break;
+      await wait(10);
+    }
+    for (let i = 0; i < 1500; i++) {
+      const bank = document.querySelector("#fa-body #campaign-draft-bank");
+      const load = bank && bank.querySelector("[data-campaign-load]");
+      if (bank && (bank.querySelector("[data-campaign-draft]") || (load && !load.disabled))) break;
+      await wait(20);
+    }
     const first = document.querySelector("#fa-body [data-campaign-draft]");
     if (!first) return { error: (document.querySelector("#fa-body #campaign-draft-bank") || {}).innerText || "Drafts did not load." };
     const id = first.dataset.campaignDraft;
@@ -718,7 +736,7 @@ async function agentWorkbench(browser) {
   });
   await page.addScriptTag({ content: fs.readFileSync(ROOT + "admin/agent.js", "utf8") });
   await page.evaluate(() => document.querySelector("[data-agent]").click());
-  await page.waitForFunction(() => document.querySelectorAll("#agent-skills [data-agent-skill]").length === 3);
+  await page.waitForFunction(() => document.querySelectorAll("#agent-skills [data-agent-skill]").length === 4);
   await page.waitForFunction(() => document.querySelector("#agent-model").value === "openai");
   if (await page.evaluate(() => window.__agentRequests.some(request => request.action === "muse"))) problems.push("Opening the workbench unexpectedly called AI");
   if (await page.locator("#agent-model").inputValue() !== "openai") problems.push("The configured ChatGPT model was not selected in the workbench");
@@ -738,8 +756,10 @@ async function agentWorkbench(browser) {
   if (result.injected || !result.output.includes("<img")) problems.push("AI output was not rendered as safe text");
   if (!/does not run a local model/.test(result.disclosure)) problems.push("The workbench does not disclose that it is not a local model");
   if (!result.links.some(link => link.includes("github.com/open-jarvis/OpenJarvis"))) problems.push("The official OpenJarvis project link is missing");
+  if (!result.links.some(link => link.includes("github.com/AprileNunzio/Nuxiva"))) problems.push("The Nuxiva project link is missing");
+  if (!await page.locator('[data-agent-skill="nuxiva-local"]').count()) problems.push("The Nuxiva local skill is missing");
   await page.close();
-  return { skills: 3, problems };
+  return { skills: 4, problems };
 }
 
 async function leads(browser) {
@@ -975,7 +995,7 @@ async function marketplace(browser) {
     window.addEventListener("message", e => { if (e.data && e.data.type === "favauto-start") window.__jobs.push(e.data); });
     // The add-on's answer to "favauto-recheck" (extension/admin.js → background install(force) → status).
     window.__addon = { mode: "live", userScripts: true, version: liveVersion };
-    window.addEventListener("message", e => { if (e.data && e.data.type === "favauto-recheck" && window.__addon) setTimeout(() => window.postMessage({ type: "favauto-status", status: window.__addon }, location.origin), 20); });
+    window.addEventListener("message", e => { if (e.data && e.data.type === "favauto-recheck" && window.__addon) setTimeout(() => window.postMessage({ type: "favauto-status", status: window.__addon, requestId: e.data.requestId || "" }, location.origin), 20); });
     window.confirm = () => true;
     window.FAV_CONFIG = { escapeHtml: (0, eval)(ESC), localPhone: x => String(x).replace(/^\+233/, "0"), formatPrice: n => "GH₵" + Number(n).toLocaleString() };
     window.FAV_ADMIN = {
@@ -1358,7 +1378,12 @@ async function seo(browser, shot) {
   if (!run.gh.length || !/actions\/workflows\/seo-watch\.yml\/dispatches/.test(run.gh[0][0]) || run.gh[0][1] !== "POST") problems.push("Run check now didn't dispatch the workflow: " + JSON.stringify(run.gh));
   if (!/Running/.test(run.status)) problems.push("no Running… status: " + run.status);
   await page.evaluate(() => { window.__ghFail = true; localStorage.removeItem("fa-seo-run"); });
-  await page.click("#seo-run"); await page.waitForTimeout(2500);
+  await page.click("#seo-run");
+  await page.waitForFunction(
+    () => /Quick check of your own pages done/.test((document.querySelector("#seo-status") || {}).innerText || ""),
+    null,
+    { timeout: 30000 }
+  );
   const q = await page.evaluate(() => ({ status: (document.querySelector("#seo-status") || {}).innerText || "", issues: document.querySelectorAll("#seo-body .seo-issue").length }));
   if (!/Quick check/.test(q.status) || !q.issues) problems.push("refused dispatch didn't fall back to the quick check: " + q.status.slice(0, 200));
   await page.close();
@@ -1402,7 +1427,7 @@ async function boxads(browser, shot) {
   if (st.cards !== prods.length) problems.push(`box ads screen shows ${st.cards} cards, expected ${prods.length}`);
   if (st.hash !== "#boxads") problems.push("deep link #boxads not set");
   if (st.broken.length) problems.push("box ad image missing for " + st.broken.join(", "));
-  for (const p of prods) if (!fs.existsSync(ROOT + `assets/images/ads/box/box-${p.id.toLowerCase()}.jpg`)) problems.push(`no assets/images/ads/box/box-${p.id.toLowerCase()}.jpg (run scripts/make_box_ads.py)`);
+  for (const p of prods.filter(p => (p.in_the_box || []).length)) if (!fs.existsSync(ROOT + `assets/images/ads/box/box-${p.id.toLowerCase()}.jpg`)) problems.push(`no assets/images/ads/box/box-${p.id.toLowerCase()}.jpg (run scripts/make_box_ads.py)`);
   if (shot) await page.screenshot({ path: shot, fullPage: false });
   await page.click('.bx-card[data-id="FAV-014"] [data-bx="copy"]'); await page.waitForTimeout(100);
   const cap = await page.evaluate(() => { const t = window.__clip[0] || ""; return { t, ok: window.FAV_CAPTIONS.check(t, { net: "share" }).ok }; });

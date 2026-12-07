@@ -12,7 +12,7 @@
 
 ## Products
 - [Rainbow Glass-Top Dining Set](https://favisionenterprize.github.io/p/FAV-001.html): GH₵12,600, in stock
-- [Black Glass Dining Set](https://favisionenterprize.github.io/p/FAV-002.html): GH₵4,900, in stock
+- [Black Glass Dining Set](https://favisionenterprize.github.io/p/FAV-002.html): GH₵14,900, in stock
 - [Dining Set Collection](https://favisionenterprize.github.io/p/FAV-003.html): GH₵12,600, in stock
 - [Red Glass Dining Set](https://favisionenterprize.github.io/p/FAV-004.html): GH₵12,600, in stock
 - [Foldable Wood-Grain Dining Set](https://favisionenterprize.github.io/p/FAV-005.html): GH₵11,900, in stock
@@ -23,8 +23,8 @@
 - [Wardrobe](https://favisionenterprize.github.io/p/FAV-010.html): GH₵9,800, in stock
 - [L-Shaped Sectional Sofa](https://favisionenterprize.github.io/p/FAV-011.html): GH₵15,500, in stock
 - [Student Desk & Chair Set for SHS and Tertiary Students](https://favisionenterprize.github.io/p/FAV-014.html): GH₵650, in stock
-- [L-Shaped Sofa Set](https://favisionenterprize.github.io/p/FAV-015.html): GH₵5,500, in stock
-- [Luxury Leather Sofa Set](https://favisionenterprize.github.io/p/FAV-016.html): GH₵8,500, in stock
+- [L-Shaped Sofa Set](https://favisionenterprize.github.io/p/FAV-015.html): GH₵15,500, in stock
+- [Luxury Leather Sofa Set](https://favisionenterprize.github.io/p/FAV-016.html): GH₵18,500, in stock
 - [Mesh Secretary Chair](https://favisionenterprize.github.io/p/FAV-017.html): GH₵4,500, in stock
 - [Strong Glass Centre Table](https://favisionenterprize.github.io/p/FAV-018.html): GH₵800, in stock
 - [Auditorium / Conference Chair](https://favisionenterprize.github.io/p/FAV-019.html): GH₵405, in stock
@@ -52,3 +52,4 @@
 - [White Foldable 6-Seater Set](https://favisionenterprize.github.io/p/FAV-041.html): GH₵2,420, in stock
 - [White Foldable 8-Seater Set](https://favisionenterprize.github.io/p/FAV-042.html): GH₵3,160, in stock
 - [White Foldable Chairs](https://favisionenterprize.github.io/p/FAV-043.html): GH₵2,425, in stock
+- [Dell 15 DC15255 Laptop](https://favisionenterprize.github.io/p/FAV-044.html): GH₵8,999, made to order

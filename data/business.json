@@ -715,6 +715,46 @@
         "cta": "Ask for prices",
         "tag": "WHOLESALE",
         "photo": "assets/images/products/fav-025-mp-2.jpg"
+      },
+      {
+        "id": "fav-044-laptop",
+        "product": "FAV-044",
+        "kicker": "Laptop · 15.6-inch touchscreen",
+        "headline": "Work, study and create",
+        "accent": "with Ryzen 7 power",
+        "sub": "Dell 15 DC15255 · confirm stock, condition and warranty before payment. Original concept visual, not a unit photo.",
+        "facts": [
+          [
+            "GH₵8,999",
+            "requested price"
+          ],
+          [
+            "Ryzen 7",
+            "7730U"
+          ],
+          [
+            "16GB + 512GB",
+            "RAM + SSD"
+          ],
+          [
+            "15.6-inch",
+            "touchscreen · Windows 11"
+          ]
+        ],
+        "cta": "Ask about availability",
+        "tag": "CHECK STOCK",
+        "footer": "Ask us to confirm delivery options and fees",
+        "tile_title": "DELL 15 LAPTOP",
+        "tile_sub": "GHS 8,999",
+        "tile_line": "Confirm stock, condition and warranty before payment.",
+        "presence_line": "Confirm stock, condition and warranty before payment.",
+        "reassure": "Call 057 264 6176 or WhatsApp 020 747 3267",
+        "seal": [
+          "{price}",
+          "price provided"
+        ],
+        "photo": "assets/images/products/fav-044-concept.png",
+        "fit": "contain"
       }
     ],
     "schedule": [

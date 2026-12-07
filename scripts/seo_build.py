@@ -65,7 +65,9 @@ def abs_url(path):
 
 
 def availability(p):
-    return "https://schema.org/InStock" if p.get("in_stock") else "https://schema.org/PreOrder"
+    if p.get("in_stock"):
+        return "https://schema.org/InStock"
+    return "https://schema.org/PreOrder" if p.get("custom_order") else "https://schema.org/OutOfStock"
 
 
 def product_jsonld(p, biz):
@@ -194,23 +196,36 @@ def box_html(p, biz):
 def landing_page(p, biz, card):
     """A real product page (no redirect) for p/<ID>.html."""
     seller = p.get("seller") or {}
-    wa = re.sub(r"\D", "", seller.get("whatsapp") or biz.get("whatsapp", ""))
+    wa = re.sub(r"\D", "", seller.get("whatsapp") or p.get("whatsapp") or biz.get("whatsapp", ""))
     name = short(p["name"])
     t = html.escape(f"{name} · {cedis(p['price_ghs'])} in Accra | {seller.get('name') or 'F.A Vision Enterprise'}")
     d = html.escape((p.get("description") or " · ".join(p.get("highlights") or []))[:158])
     shop = f"{SITE}#product/{p['id']}"
     msg = f"Hello, I'm interested in the {name} ({p['id']}) at {cedis(p['price_ghs'])}. {SITE}p/{p['id']}.html"
     wa_link = f"https://wa.me/{wa}?text={quote(msg)}"
+    availability_text = ("Confirm current stock" if p.get("availability_pending") else
+                         "In stock" if p.get("in_stock") else
+                         "Made to order" if p.get("custom_order") else "Out of stock")
     facts = [("Price", cedis(p["price_ghs"]) + (" (negotiable)" if p.get("negotiable") else "")),
-             ("Availability", "In stock" if p.get("in_stock") else "Made to order"),
+             ("Availability", availability_text),
              ("Material", p.get("material")), ("Size", p.get("dimensions")),
              ("Colours", ", ".join(p.get("colors") or [])), ("Sold by", seller.get("name") or biz.get("name")),
              ("Where", seller.get("address") or biz.get("address"))]
     rows = "".join(f"<tr><th>{k}</th><td>{html.escape(str(v))}</td></tr>" for k, v in facts if v)
     hl = "".join(f"<li>{html.escape(h)}</li>" for h in p.get("highlights") or [])
-    imgs = "".join(f'<img src="{abs_url(i)}" alt="{html.escape(name)}, photo {n + 1}" loading="lazy" width="540">'
-                   for n, i in enumerate((p.get("images") or [])[:4]))
-    phones = " · ".join(local_phone(x) for x in (seller.get("phones") or biz.get("phones") or []))
+    imgs = "".join(
+        f'<img src="{abs_url(i)}" alt="{html.escape(p.get("image_alt") or name + ", photo " + str(n + 1))}" loading="lazy" width="540">'
+        for n, i in enumerate((p.get("images") or [])[:4])
+    )
+    phones = " · ".join(local_phone(x) for x in (seller.get("phones") or p.get("contact_phones") or biz.get("phones") or []))
+    delivery_note = p.get("delivery_note") or biz.get("delivery_note") or ""
+    tracking_data = json.dumps({
+        "name": "WhatsApp visitor",
+        "product": f"{p['name']} ({p['id']})",
+        "message": "WhatsApp tap from the product landing page.",
+        "source": "whatsapp",
+    }, ensure_ascii=False).replace("</", "<\\/")
+    tracking_endpoint = json.dumps(biz.get("enquiry_endpoint") or "")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{t}</title>
@@ -247,10 +262,11 @@ nav{{font-size:14px}}nav a,a{{color:#0d55af}}h1{{font-size:clamp(24px,5vw,34px);
 <table>{rows}</table>
 {box_html(p, biz)}
 <div class="btns"><a class="btn wa" href="{wa_link}">Order on WhatsApp</a><a class="btn shop" href="{shop}">See it in our shop →</a></div>
-<p>Call {html.escape(phones)}. {html.escape(biz.get('delivery_note') or '')}</p>
+<p>Call {html.escape(phones)}. {html.escape(delivery_note)}</p>
 </main>
 {ld_script(product_jsonld(p, biz))}
 {ld_script(breadcrumb_jsonld(p))}
+<script>(()=>{{const url={tracking_endpoint};const data={tracking_data};const button=document.querySelector(".wa");if(!url||!button)return;button.addEventListener("click",()=>{{fetch(url,{{method:"POST",mode:"no-cors",headers:{{"Content-Type":"text/plain;charset=UTF-8"}},body:JSON.stringify(data),keepalive:true}}).catch(error=>console.warn("WhatsApp tap tracking unavailable",error));}});}})();</script>
 </body></html>
 """
 
