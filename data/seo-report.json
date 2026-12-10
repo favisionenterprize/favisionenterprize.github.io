@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T14:42:34Z",
+ "generated": "2026-12-10T16:46:17Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -1275,7 +1275,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.2,
+      "secs": 0.5,
       "keywords": []
      },
      {
@@ -1296,7 +1296,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "keywords": []
      },
      {
@@ -1317,7 +1317,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.3,
+      "secs": 0.5,
       "keywords": []
      },
      {
@@ -1338,7 +1338,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.3,
+      "secs": 0.4,
       "keywords": []
      }
     ],
@@ -1398,9 +1398,32 @@
    {
     "name": "Furniture City Ghana",
     "url": "https://furniturecityghana.com/",
-    "status": "unreachable: timed out",
-    "pages": [],
-    "sitemap": null
+    "status": "ok",
+    "pages": [
+     {
+      "url": "https://furniturecityghana.com/cgi-sys/suspendedpage.cgi",
+      "title": false,
+      "title_len": 0,
+      "description": false,
+      "h1": 1,
+      "og": false,
+      "canonical": false,
+      "viewport": true,
+      "schema": [],
+      "phone": false,
+      "accra": false,
+      "whatsapp": false,
+      "blog": false,
+      "faq": false,
+      "kb": 3,
+      "requests": 2,
+      "img_no_alt": 1,
+      "secs": 0.5,
+      "keywords": []
+     }
+    ],
+    "sitemap": false,
+    "https": true
    },
    {
     "name": "Jamila Home",
@@ -1436,7 +1459,7 @@
       "kb": 366,
       "requests": 130,
       "img_no_alt": 27,
-      "secs": 0.3,
+      "secs": 0.4,
       "keywords": []
      }
     ],
@@ -1476,7 +1499,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 1.8,
+      "secs": 1.9,
       "keywords": []
      },
      {
@@ -1507,7 +1530,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.5,
+      "secs": 1.8,
       "keywords": []
      },
      {
@@ -1537,7 +1560,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.6,
+      "secs": 2.1,
       "keywords": []
      },
      {
@@ -1567,7 +1590,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.8,
+      "secs": 1.9,
       "keywords": []
      }
     ],
@@ -1616,6 +1639,17 @@
       "no FAQ",
       "no H1",
       "no phone number on the home page"
+     ]
+    },
+    {
+     "who": "Furniture City Ghana",
+     "weak": [
+      "no meta description",
+      "no LocalBusiness schema (address/phone for Google Maps & AI)",
+      "no FAQ",
+      "no link-preview tags",
+      "no phone number on the home page",
+      "targets none of our keywords in title/H1"
      ]
     },
     {
@@ -1950,6 +1984,11 @@
   },
   {
    "d": "2026-12-09",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-10",
    "score": 96,
    "ai": 0
   }
