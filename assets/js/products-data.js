@@ -1673,6 +1673,13 @@ window.FAV_DATA = {
           "price": 9500,
           "checked": "2026-12-11",
           "synced": "2026-12-11"
+        },
+        {
+          "id": "4517888921795800",
+          "title": "Mesh Secretary Chair — Ergonomic Swivel",
+          "price": 9500,
+          "checked": "2026-12-11",
+          "synced": "2026-12-11"
         }
       ],
       "tiktok": 6,
@@ -1788,6 +1795,13 @@ window.FAV_DATA = {
         },
         {
           "id": "1392509916148739",
+          "title": "1.2 m Office Desk with Drawer Unit",
+          "price": 4500,
+          "checked": "2026-12-11",
+          "synced": "2026-12-11"
+        },
+        {
+          "id": "1060792847032522",
           "title": "1.2 m Office Desk with Drawer Unit",
           "price": 4500,
           "checked": "2026-12-11",
