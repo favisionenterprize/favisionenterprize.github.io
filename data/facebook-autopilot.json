@@ -24331,13 +24331,6 @@
  "runs": [
   {
    "d": "2026-10-25",
-   "t": "2026-10-25T01:48:36.310Z",
-   "kind": "grow",
-   "joined": 0,
-   "requested": 0
-  },
-  {
-   "d": "2026-10-25",
    "t": "2026-10-25T01:53:10.527Z",
    "kind": "post",
    "tried": 6,
@@ -25791,121 +25784,17 @@
    "tried": 0,
    "ok": 0,
    "stopped": "No listings found on Your listings. Make sure Facebook is on your personal profile."
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T10:30:38.518Z",
+   "kind": "renew",
+   "tried": 16,
+   "ok": 5,
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
   }
  ],
  "renewLog": [
-  {
-   "d": "2026-11-10",
-   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "3D Wallpaper — Brick, Stone & Pattern (per roll)",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Student Mattress — 2 Sizes",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "TV Stand + Centre Table Set — Marble Top",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Hair Dressers Washing Bowl with Bar Chair",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Salon Chair — Hydraulic, Red or Black",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Kids Plastic Chair — Stackable, Assorted Colours",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "10 Seater Foldable Round Table with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "TV Stand — Black Marble Top with Drawer",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Student Desk Chair Set — Senior High to Tertiary Level",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Executive Director Chair — Leather, High Back",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
   {
    "d": "2026-11-10",
    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
@@ -27162,6 +27051,113 @@
    "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
    "listed": "2026-12-04",
    "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "1.2 m Office Desk with Drawer Unit",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Mesh Secretary Chair — Ergonomic Swivel",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "1.2 m Office Desk with Drawer Unit",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Mesh Secretary Chair — Ergonomic Swivel",
+   "listed": "2026-12-11",
+   "ok": false,
+   "why": "Next renewal in 7 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Executive Director Chair — Leather, High Back",
+   "listed": "2026-12-05",
+   "ok": false,
+   "why": "Next renewal in 1 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
+   "listed": "2026-12-05",
+   "ok": false,
+   "why": "Next renewal in 1 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Red Glass Dining Set — 6 Chairs",
+   "listed": "2026-12-05",
+   "ok": false,
+   "why": "Next renewal in 1 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Dining Set Collection — 5 Designs, 6 Chairs",
+   "listed": "2026-12-04",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Black Glass Dining Set — 6 High-Back Chairs",
+   "listed": "2026-12-04",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-12-03",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Student Desk Chair Set — Senior High to Tertiary Level",
+   "listed": "2026-11-12",
+   "ok": false,
+   "why": "Next renewal in 1 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
+   "listed": "2026-10-31",
+   "ok": false,
+   "why": "Next renewal in 1 days"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
+   "listed": "2026-10-31",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
+   "listed": "2026-10-31",
+   "ok": true
   }
  ],
  "relay": {
@@ -27496,7 +27492,62 @@
  },
  "selling": {
   "d": "2026-12-11",
-  "cards": []
+  "cards": [
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-11",
+    "status": "Active",
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "next": "2026-12-18"
+   },
+   {
+    "listed": "2026-12-05",
+    "status": "Active",
+    "t": "Executive Director Chair — Leather, High Back",
+    "next": "2026-12-12"
+   },
+   {
+    "listed": "2026-12-05",
+    "status": "Active",
+    "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
+    "next": "2026-12-12"
+   },
+   {
+    "listed": "2026-12-05",
+    "status": "Active",
+    "t": "Red Glass Dining Set — 6 Chairs",
+    "next": "2026-12-12"
+   }
+  ]
  },
  "switches": [
   {
