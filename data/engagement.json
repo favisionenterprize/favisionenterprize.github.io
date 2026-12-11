@@ -370,6 +370,11 @@
    "d": "2026-12-11",
    "net": "fb",
    "n": 562
+  },
+  {
+   "d": "2026-12-11",
+   "net": "ig",
+   "n": 899
   }
  ],
  "posts": {
@@ -440,7 +445,7 @@
    "first": "2026-10-13",
    "commented": [],
    "title": "Instagram",
-   "checked": "2026-11-28",
+   "checked": "2026-12-11",
    "views": 100000000
   },
   "https://www.instagram.com/p/DecmM5ViFBJ/": {
@@ -3216,6 +3221,94 @@
    "title": "(20+) Tertiary Student Desk is available. Hurry... - F.A Vision Enterprise",
    "checked": "2026-12-11",
    "likes": 3
+  },
+  "https://www.instagram.com/p/Dgzd09NOYnn/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/Dgzd09NOYnn/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/Dgzd1EFg625/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/Dgzd1EFg625/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgzX8rat-Xq/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgzX8rat-Xq/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgzX4ivgmcl/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgzX4ivgmcl/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/Dgytg_hh4d7/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/Dgytg_hh4d7/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytcU1h9_W/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytcU1h9_W/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytYcTve6K/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytYcTve6K/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytUnmBqYs/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytUnmBqYs/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytQmjODcl/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytQmjODcl/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytMaCBls6/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytMaCBls6/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
+  },
+  "https://www.instagram.com/p/DgytIIqNKMU/": {
+   "net": "ig",
+   "url": "https://www.instagram.com/p/DgytIIqNKMU/",
+   "first": "2026-12-11",
+   "commented": [],
+   "title": "Instagram",
+   "checked": "2026-12-11"
   }
  },
  "runs": [
@@ -6591,6 +6684,21 @@
    "invited": 0,
    "thanked": 0,
    "followers": 562,
+   "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T10:49:01.106Z",
+   "net": "ig",
+   "mode": "stats",
+   "posts": 12,
+   "checked": 12,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 899,
    "stopped": null,
    "commenting": true
   }
