@@ -13215,13 +13215,6 @@
  "runs": [
   {
    "d": "2026-11-03",
-   "t": "2026-11-03T17:55:48.875Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
-  {
-   "d": "2026-11-03",
    "t": "2026-11-03T17:56:49.645Z",
    "kind": "tiktok",
    "tried": 1,
@@ -14637,6 +14630,14 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline Chelsea Finest JP Fan🗣️🪭 @finest_che2325 3h Guys, it’s a necessity”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:23:52.922Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline Dawidi @Davipiano 17h Someone give this cheater a trophy already!😂 ”\". Nothing more was posted."
   }
  ]
 }
