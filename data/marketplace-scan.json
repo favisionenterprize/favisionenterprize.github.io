@@ -11,9 +11,63 @@
  },
  "scan": {
   "d": "2026-12-11",
-  "t": "2026-12-11T09:10:02.534Z",
-  "n": 5,
+  "t": "2026-12-11T10:29:26.579Z",
+  "n": 9,
   "listings": [
+   {
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "price": 4500,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1060792847032522",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
+   {
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "price": 9500,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "4517888921795800",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1952905952348041",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1498249899175013",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
+   {
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "price": 4500,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1392509916148739",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
+   {
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "price": 9500,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1634258367990940",
+    "renew": "wait",
+    "next": "2026-12-18"
+   },
    {
     "t": "Executive Director Chair — Leather, High Back",
     "price": 9500,
@@ -40,72 +94,6 @@
     "id": "1201635462551227",
     "renew": "wait",
     "next": "2026-12-12"
-   },
-   {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-04",
-    "id": "1127614990083421",
-    "renew": "wait",
-    "next": "2026-12-12"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "price": 4900,
-    "status": "Active",
-    "listed": "2026-12-04",
-    "id": "1531310588860652",
-    "renew": "wait",
-    "next": "2026-12-12"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1498249899175013",
-    "renew": "wait"
-   },
-   {
-    "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1634258367990940",
-    "renew": "wait"
-   },
-   {
-    "t": "1.2 m Office Desk with Drawer Unit",
-    "price": 4500,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1392509916148739",
-    "renew": "wait"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1498249899175013",
-    "renew": "wait"
-   },
-   {
-    "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 9500,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "4517888921795800",
-    "renew": "wait"
-   },
-   {
-    "t": "1.2 m Office Desk with Drawer Unit",
-    "price": 4500,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1060792847032522",
-    "renew": "wait"
    }
   ]
  },
@@ -2143,6 +2131,11 @@
    "kind": "list",
    "tried": 3,
    "ok": 3
+  },
+  {
+   "d": "2026-12-11",
+   "kind": "scan",
+   "n": 9
   }
  ],
  "skip": []
