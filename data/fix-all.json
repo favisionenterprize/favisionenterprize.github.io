@@ -123,7 +123,7 @@
     "mode": "set"
    },
    "C1Tge8mgCKR": {
-    "d": "2026-12-05",
+    "d": "2026-12-11",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
@@ -1158,6 +1158,30 @@
    },
    "DgjcxE-CFaO": {
     "d": "2026-12-05",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dgzd09NOYnn": {
+    "d": "2026-12-11",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dgzd1EFg625": {
+    "d": "2026-12-11",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "DgzX8rat-Xq": {
+    "d": "2026-12-11",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "DgzX4ivgmcl": {
+    "d": "2026-12-11",
     "ok": false,
     "why": "Instagram didn't confirm the save",
     "mode": "set"
@@ -2836,6 +2860,16 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile, then try again."
+  },
+  {
+   "d": "2026-12-11",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 5,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4",
+   "more": 7
   }
  ]
 }
