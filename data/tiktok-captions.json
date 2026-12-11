@@ -6083,19 +6083,33 @@
   "7715894473577843986": {
    "d": "2026-12-11",
    "tags_ok": true
+  },
+  "7716120693829635336": {
+   "d": "2026-12-11",
+   "ok": true
+  },
+  "7716121755697401106": {
+   "d": "2026-12-11",
+   "why": "already has hashtags, left as it is",
+   "skip_tags": true
+  },
+  "7716122640670412039": {
+   "d": "2026-12-11",
+   "why": "already has hashtags, left as it is",
+   "skip_tags": true
+  },
+  "7716123355891387655": {
+   "d": "2026-12-11",
+   "why": "already has hashtags, left as it is",
+   "skip_tags": true
+  },
+  "7716138359139077383": {
+   "d": "2026-12-11",
+   "why": "already has hashtags, left as it is",
+   "skip_tags": true
   }
  },
  "runs": [
-  {
-   "d": "2026-10-15",
-   "kind": "fix",
-   "queued": 12,
-   "tried": 5,
-   "ok": 5,
-   "had": 0,
-   "v": "2026-10-15.3",
-   "more": 7
-  },
   {
    "d": "2026-10-15",
    "kind": "fix",
@@ -6997,6 +7011,16 @@
    "had": 0,
    "v": "2026-10-15.4",
    "more": 9
+  },
+  {
+   "d": "2026-12-11",
+   "kind": "fix",
+   "queued": 9,
+   "tried": 5,
+   "ok": 1,
+   "had": 4,
+   "v": "2026-10-15.4",
+   "more": 4
   }
  ]
 }
