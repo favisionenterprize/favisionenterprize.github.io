@@ -10,8 +10,8 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-12-05",
-  "t": "2026-12-05T04:43:03.651Z",
+  "d": "2026-12-11",
+  "t": "2026-12-11T09:09:47.883Z",
   "n": 5,
   "listings": [
    {
@@ -19,41 +19,43 @@
     "price": 9500,
     "status": "Active",
     "listed": "2026-12-05",
-    "renew": "none"
+    "id": "29308768912121681",
+    "renew": "wait",
+    "next": "2026-12-12"
    },
    {
     "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "price": 9500,
+    "price": 11900,
     "status": "Active",
     "listed": "2026-12-05",
-    "id": "29308768912121681",
+    "id": "1749043610081401",
     "renew": "wait",
     "next": "2026-12-12"
    },
    {
     "t": "Red Glass Dining Set — 6 Chairs",
-    "price": 9500,
+    "price": 12600,
     "status": "Active",
     "listed": "2026-12-05",
-    "id": "29308768912121681",
+    "id": "1201635462551227",
     "renew": "wait",
     "next": "2026-12-12"
    },
    {
     "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "price": 9500,
+    "price": 12600,
     "status": "Active",
-    "listed": "2026-12-05",
-    "id": "29308768912121681",
+    "listed": "2026-12-04",
+    "id": "1127614990083421",
     "renew": "wait",
     "next": "2026-12-12"
    },
    {
     "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "price": 9500,
+    "price": 4900,
     "status": "Active",
-    "listed": "2026-12-05",
-    "id": "29308768912121681",
+    "listed": "2026-12-04",
+    "id": "1531310588860652",
     "renew": "wait",
     "next": "2026-12-12"
    }
@@ -2011,6 +2013,11 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
+  },
+  {
+   "d": "2026-12-11",
+   "kind": "scan",
+   "n": 5
   }
  ],
  "skip": []
