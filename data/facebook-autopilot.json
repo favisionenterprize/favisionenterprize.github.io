@@ -23879,6 +23879,14 @@
    "g": "167144083628536",
    "ok": false,
    "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T01:48:14.242Z",
+   "p": "FAV-034",
+   "g": "691086416459010",
+   "ok": true,
+   "why": "Waiting for admin approval"
   }
  ],
  "resets": {},
@@ -24321,14 +24329,6 @@
   "FAV-016": "2026-12-06T22:50:18.772Z"
  },
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T01:41:11.509Z",
-   "kind": "post",
-   "tried": 3,
-   "ok": 0,
-   "stopped": "No access to post and couldn't find the profile menu. Nothing more was posted."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T01:44:16.130Z",
@@ -25783,6 +25783,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T01:48:40.738Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 1
   }
  ],
  "renewLog": [
