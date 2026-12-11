@@ -5206,6 +5206,14 @@
    "p": "FAV-002",
    "ok": true,
    "now": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T10:01:23.689Z",
+   "k": "christmas:ad:fav-002",
+   "p": "FAV-002",
+   "ok": true,
+   "now": true
   }
  ],
  "profile": [
@@ -5511,14 +5519,6 @@
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T10:27:07.093Z",
-   "kind": "ig",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T10:27:25.226Z",
@@ -6982,6 +6982,13 @@
   {
    "d": "2026-12-11",
    "t": "2026-12-11T10:01:43.712Z",
+   "kind": "ig",
+   "tried": 1,
+   "ok": 1
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T10:02:01.416Z",
    "kind": "ig",
    "tried": 1,
    "ok": 1
