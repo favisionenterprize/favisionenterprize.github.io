@@ -5126,6 +5126,62 @@
    "p": "FAV-020",
    "ok": false,
    "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:55:09.598Z",
+   "k": "christmas:tile:fav-014",
+   "p": "FAV-014",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:55:45.595Z",
+   "k": "christmas:box:FAV-032",
+   "p": "FAV-032",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:56:21.142Z",
+   "k": "christmas:tile:fav-004",
+   "p": "FAV-004",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:56:54.944Z",
+   "k": "christmas:box:FAV-017",
+   "p": "FAV-017",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:57:27.734Z",
+   "k": "christmas:box:FAV-030",
+   "p": "FAV-030",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:57:59.701Z",
+   "k": "christmas:box:FAV-009",
+   "p": "FAV-009",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:58:31.396Z",
+   "k": "christmas:box:FAV-022",
+   "p": "FAV-022",
+   "ok": true
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:59:09.333Z",
+   "k": "christmas:box:FAV-020",
+   "p": "FAV-020",
+   "ok": true
   }
  ],
  "profile": [
@@ -5431,14 +5487,6 @@
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T10:00:47.650Z",
-   "kind": "ig",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T10:00:59.357Z",
@@ -6908,6 +6956,13 @@
    "kind": "ig",
    "tried": 8,
    "ok": 0
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:59:26.423Z",
+   "kind": "ig",
+   "tried": 8,
+   "ok": 8
   }
  ]
 }
