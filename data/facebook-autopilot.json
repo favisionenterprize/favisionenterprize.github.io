@@ -24331,13 +24331,6 @@
  "runs": [
   {
    "d": "2026-10-25",
-   "t": "2026-10-25T01:44:16.130Z",
-   "kind": "declines",
-   "found": 1,
-   "left": 0
-  },
-  {
-   "d": "2026-10-25",
    "t": "2026-10-25T01:48:36.310Z",
    "kind": "grow",
    "joined": 0,
@@ -25790,6 +25783,14 @@
    "kind": "post",
    "tried": 1,
    "ok": 1
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:22:58.813Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "No listings found on Your listings. Make sure Facebook is on your personal profile."
   }
  ],
  "renewLog": [
@@ -27494,39 +27495,8 @@
   }
  },
  "selling": {
-  "d": "2026-12-05",
-  "cards": [
-   {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "listed": "2026-12-04",
-    "status": "Active",
-    "next": "2026-12-12"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "listed": "2026-12-04",
-    "status": "Active",
-    "next": "2026-12-12"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "listed": "2026-12-04",
-    "status": "Active",
-    "next": "2026-12-11"
-   },
-   {
-    "t": "Student Desk Chair Set — Senior High to Tertiary Level",
-    "listed": "2026-12-04",
-    "status": "Active",
-    "next": "2026-12-12"
-   },
-   {
-    "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "listed": "2026-12-04",
-    "status": "Active",
-    "next": "2026-12-12"
-   }
-  ]
+  "d": "2026-12-11",
+  "cards": []
  },
  "switches": [
   {
