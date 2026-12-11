@@ -13215,13 +13215,6 @@
  "runs": [
   {
    "d": "2026-11-03",
-   "t": "2026-11-03T17:56:49.645Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 0
-  },
-  {
-   "d": "2026-11-03",
    "t": "2026-11-03T18:58:16.255Z",
    "kind": "x",
    "tried": 2,
@@ -14638,6 +14631,14 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Subscribe For you Following Your Home Timeline Dawidi @Davipiano 17h Someone give this cheater a trophy already!😂 ”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T09:10:54.449Z",
+   "kind": "x",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Subscribe to Premium ”\". Nothing more was posted."
   }
  ]
 }
