@@ -5062,6 +5062,70 @@
    "p": "FAV-020",
    "ok": false,
    "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:23:06.113Z",
+   "k": "christmas:tile:fav-014",
+   "p": "FAV-014",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:23:34.199Z",
+   "k": "christmas:box:FAV-032",
+   "p": "FAV-032",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:24:01.649Z",
+   "k": "christmas:tile:fav-004",
+   "p": "FAV-004",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:24:31.190Z",
+   "k": "christmas:box:FAV-017",
+   "p": "FAV-017",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:25:01.060Z",
+   "k": "christmas:box:FAV-030",
+   "p": "FAV-030",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:25:29.369Z",
+   "k": "christmas:box:FAV-009",
+   "p": "FAV-009",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:25:57.596Z",
+   "k": "christmas:box:FAV-022",
+   "p": "FAV-022",
+   "ok": false,
+   "why": "Couldn't find Create"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:26:27.980Z",
+   "k": "christmas:box:FAV-020",
+   "p": "FAV-020",
+   "ok": false,
+   "why": "Couldn't find Create"
   }
  ],
  "profile": [
@@ -5367,14 +5431,6 @@
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T09:31:10.203Z",
-   "kind": "ig",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T10:00:47.650Z",
@@ -6842,6 +6898,13 @@
   {
    "d": "2026-12-11",
    "t": "2026-12-11T02:22:29.360Z",
+   "kind": "ig",
+   "tried": 8,
+   "ok": 0
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T02:26:49.637Z",
    "kind": "ig",
    "tried": 8,
    "ok": 0
