@@ -1,6 +1,6 @@
 {
- "d": "2026-12-09",
- "t": "2026-12-09T19:03:10.123Z",
+ "d": "2026-12-11",
+ "t": "2026-12-11T09:08:57.268Z",
  "settings": {
   "artists_first": true,
   "artists": [
@@ -2474,20 +2474,6 @@
  ],
  "notes": [
   {
-   "d": "2026-11-26",
-   "platform": "tiktok",
-   "text": "4 posts went out without a sound"
-  },
-  {
-   "d": "2026-11-26",
-   "platform": "tiktok",
-   "text": "4 posts went out without a sound"
-  },
-  {
-   "d": "2026-11-27",
-   "text": "couldn't confirm the Ghana region on Creative Center"
-  },
-  {
    "d": "2026-11-27",
    "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
   },
@@ -2680,6 +2666,18 @@
   {
    "d": "2026-12-09",
    "text": "couldn't read the Creative Center song list"
+  },
+  {
+   "d": "2026-12-11",
+   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
+  },
+  {
+   "d": "2026-12-11",
+   "text": "couldn't read the Creative Center song list"
+  },
+  {
+   "d": "2026-12-11",
+   "text": "no Instagram audio seen on Reels"
   }
  ]
 }
