@@ -13308,16 +13308,49 @@
    "p": "FAV-043",
    "ok": true,
    "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T11:16:11.183Z",
+   "net": "x",
+   "k": "christmas:box:FAV-037",
+   "p": "FAV-037",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T11:16:48.368Z",
+   "net": "x",
+   "k": "christmas:box:FAV-038",
+   "p": "FAV-038",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T11:17:23.954Z",
+   "net": "x",
+   "k": "christmas:box:FAV-039",
+   "p": "FAV-039",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T11:17:59.509Z",
+   "net": "x",
+   "k": "christmas:box:FAV-041",
+   "p": "FAV-041",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-04",
-   "t": "2026-11-04T19:04:02.405Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-04",
    "t": "2026-11-04T19:05:10.634Z",
@@ -14740,6 +14773,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Your Home Timeline GH”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T11:18:14.000Z",
+   "kind": "x",
+   "tried": 4,
+   "ok": 0
   }
  ]
 }
