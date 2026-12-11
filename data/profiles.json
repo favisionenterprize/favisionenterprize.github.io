@@ -26,6 +26,15 @@
    "pinOk": false,
    "why": "",
    "mode": "check"
+  },
+  "ig": {
+   "d": "2026-12-11",
+   "link": null,
+   "pinned": "FOR ALL BULK PURCHASES CONTACT @fa vision enterprise  on 0207473267\n\nWishing you a Merry Christmas! 🎁",
+   "linkOk": false,
+   "pinOk": false,
+   "why": "",
+   "mode": "check"
   }
  },
  "runs": [
@@ -69,6 +78,13 @@
    "net": "fb",
    "mode": "check",
    "linkOk": true,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-11",
+   "net": "ig",
+   "mode": "check",
+   "linkOk": false,
    "pinOk": false
   }
  ]
