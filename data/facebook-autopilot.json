@@ -24323,14 +24323,6 @@
  "runs": [
   {
    "d": "2026-10-25",
-   "t": "2026-10-25T01:40:58.837Z",
-   "kind": "post",
-   "tried": 1,
-   "ok": 0,
-   "stopped": "No access to post and couldn't find the profile menu. Nothing more was posted."
-  },
-  {
-   "d": "2026-10-25",
    "t": "2026-10-25T01:41:11.509Z",
    "kind": "post",
    "tried": 3,
@@ -25783,6 +25775,14 @@
    "kind": "post",
    "tried": 1,
    "ok": 0
+  },
+  {
+   "d": "2026-12-11",
+   "t": "2026-12-11T01:42:50.234Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
   }
  ],
  "renewLog": [
