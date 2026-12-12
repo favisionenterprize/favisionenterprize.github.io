@@ -13378,16 +13378,72 @@
    "ok": true,
    "now": true,
    "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:40:00.099Z",
+   "net": "x",
+   "k": "christmas:presence:fav-014-classroom-features",
+   "p": "FAV-014",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:40:42.777Z",
+   "net": "x",
+   "k": "christmas:box:FAV-016",
+   "p": "FAV-016",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:41:21.899Z",
+   "net": "x",
+   "k": "christmas:box:FAV-002",
+   "p": "FAV-002",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:41:59.679Z",
+   "net": "x",
+   "k": "christmas:box:FAV-015",
+   "p": "FAV-015",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:42:38.752Z",
+   "net": "x",
+   "k": "christmas:box:FAV-007",
+   "p": "FAV-007",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:43:17.263Z",
+   "net": "x",
+   "k": "christmas:box:FAV-010",
+   "p": "FAV-010",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:43:54.852Z",
+   "net": "x",
+   "k": "christmas:presence:fav-008",
+   "p": "FAV-008",
+   "ok": false,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-05",
-   "t": "2026-11-05T13:04:03.358Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-05",
    "t": "2026-11-05T13:04:59.342Z",
@@ -14812,6 +14868,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Subscribe to Premium ”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:44:10.078Z",
+   "kind": "x",
+   "tried": 7,
+   "ok": 0
   }
  ]
 }
