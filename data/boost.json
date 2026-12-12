@@ -912,6 +912,14 @@
    "p": "FAV-026",
    "ok": false,
    "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-12",
+   "net": "fb",
+   "v": "ai-studio-short",
+   "p": null,
+   "ok": false,
+   "why": "Facebook didn't confirm the post"
   }
  ],
  "runs": []
