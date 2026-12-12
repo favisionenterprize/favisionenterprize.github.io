@@ -27583,60 +27583,6 @@
    "brand": true,
    "fail": "couldn't find the profile menu",
    "from": "",
-   "t": "2026-11-10T08:22:28.112Z",
-   "to": null,
-   "why": "Alexander Awuku's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
-   "t": "2026-11-10T08:22:54.976Z",
-   "to": null,
-   "why": "F.A Vision Enterprise's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
-   "t": "2026-11-10T08:23:23.671Z",
-   "to": null,
-   "why": "Fa Vision Furnitures's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
-   "t": "2026-11-10T08:23:51.543Z",
-   "to": null,
-   "why": "Oteng Furniture's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
-   "t": "2026-11-10T08:24:19.515Z",
-   "to": null,
-   "why": "Agoodmann Ventures's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "from": "",
-   "to": null,
-   "why": "Manye Oye Rehoboth's turn",
-   "t": "2026-11-10T08:24:46.661Z",
-   "fail": "couldn't find the profile menu",
-   "brand": true
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
    "t": "2026-11-10T09:17:20.541Z",
    "to": null,
    "why": "Alexander Awuku's turn"
@@ -28025,6 +27971,60 @@
    "to": null,
    "why": "Manye Oye Rehoboth's turn",
    "t": "2026-12-10T14:10:59.237Z",
+   "fail": "couldn't find the profile menu",
+   "brand": true
+  },
+  {
+   "d": "2026-12-12",
+   "brand": true,
+   "fail": "couldn't find the profile menu",
+   "from": "",
+   "t": "2026-12-12T18:58:44.686Z",
+   "to": null,
+   "why": "Alexander Awuku's turn"
+  },
+  {
+   "d": "2026-12-12",
+   "brand": true,
+   "fail": "couldn't find the profile menu",
+   "from": "",
+   "t": "2026-12-12T18:59:12.897Z",
+   "to": null,
+   "why": "F.A Vision Enterprise's turn"
+  },
+  {
+   "d": "2026-12-12",
+   "brand": true,
+   "fail": "couldn't find the profile menu",
+   "from": "",
+   "t": "2026-12-12T18:59:41.017Z",
+   "to": null,
+   "why": "Fa Vision Furnitures's turn"
+  },
+  {
+   "d": "2026-12-12",
+   "brand": true,
+   "fail": "couldn't find the profile menu",
+   "from": "",
+   "t": "2026-12-12T19:00:08.913Z",
+   "to": null,
+   "why": "Oteng Furniture's turn"
+  },
+  {
+   "d": "2026-12-12",
+   "brand": true,
+   "fail": "couldn't find the profile menu",
+   "from": "",
+   "t": "2026-12-12T19:00:36.753Z",
+   "to": null,
+   "why": "Agoodmann Ventures's turn"
+  },
+  {
+   "d": "2026-12-12",
+   "from": "",
+   "to": null,
+   "why": "Manye Oye Rehoboth's turn",
+   "t": "2026-12-12T19:01:06.565Z",
    "fail": "couldn't find the profile menu",
    "brand": true
   }
