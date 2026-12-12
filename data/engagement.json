@@ -418,7 +418,7 @@
    "commented": [],
    "title": "Facebook",
    "checked": "2026-12-12",
-   "likes": 23100,
+   "likes": 116,
    "comments": 1,
    "views": 142
   },
@@ -3320,7 +3320,7 @@
    "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0tigoH46LfPURGPHU8LPXPE6bPpPaqyZQ6WtpSmmyxbptFNcfJ3SYPy2fAH4tNazWl",
    "first": "2026-12-12",
    "commented": [],
-   "title": "Fresh stock, just arrived! 🎒📚 Our new... - F.A Vision Enterprise",
+   "title": "Facebook",
    "checked": "2026-12-12",
    "likes": 2300
   },
@@ -6739,6 +6739,21 @@
    "followers": 562,
    "stopped": null,
    "commenting": true
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:49:57.991Z",
+   "net": "fb",
+   "mode": "reply",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 562,
+   "stopped": null,
+   "commenting": false
   }
  ],
  "liked": {}
