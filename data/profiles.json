@@ -109,6 +109,13 @@
    "mode": "check",
    "linkOk": true,
    "pinOk": false
+  },
+  {
+   "d": "2026-12-12",
+   "net": "fb",
+   "mode": "check",
+   "linkOk": true,
+   "pinOk": false
   }
  ]
 }
