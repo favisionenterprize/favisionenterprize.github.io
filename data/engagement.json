@@ -375,6 +375,11 @@
    "d": "2026-12-11",
    "net": "ig",
    "n": 899
+  },
+  {
+   "d": "2026-12-12",
+   "net": "fb",
+   "n": 562
   }
  ],
  "posts": {
@@ -411,9 +416,9 @@
    "url": "https://www.facebook.com/FaVisionEnterprise/videos/442786224559428/",
    "first": "2026-10-13",
    "commented": [],
-   "title": "(20+) Facebook",
-   "checked": "2026-12-11",
-   "likes": 1,
+   "title": "Facebook",
+   "checked": "2026-12-12",
+   "likes": 23100,
    "comments": 1,
    "views": 142
   },
@@ -3309,6 +3314,24 @@
    "commented": [],
    "title": "Instagram",
    "checked": "2026-12-11"
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0tigoH46LfPURGPHU8LPXPE6bPpPaqyZQ6WtpSmmyxbptFNcfJ3SYPy2fAH4tNazWl": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0tigoH46LfPURGPHU8LPXPE6bPpPaqyZQ6WtpSmmyxbptFNcfJ3SYPy2fAH4tNazWl",
+   "first": "2026-12-12",
+   "commented": [],
+   "title": "Fresh stock, just arrived! 🎒📚 Our new... - F.A Vision Enterprise",
+   "checked": "2026-12-12",
+   "likes": 2300
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02bNkYo4L629WPKKoh7bVsbiS4abskVzA7u39RpBe3zHxE9zgrPwSbaZJhSGg8buWYl": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02bNkYo4L629WPKKoh7bVsbiS4abskVzA7u39RpBe3zHxE9zgrPwSbaZJhSGg8buWYl",
+   "first": "2026-12-12",
+   "commented": [],
+   "title": "Facebook",
+   "checked": "2026-12-12",
+   "likes": 2300
   }
  },
  "runs": [
@@ -6699,6 +6722,21 @@
    "invited": 0,
    "thanked": 0,
    "followers": 899,
+   "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-12",
+   "t": "2026-12-12T18:43:20.650Z",
+   "net": "fb",
+   "mode": "stats",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 562,
    "stopped": null,
    "commenting": true
   }
