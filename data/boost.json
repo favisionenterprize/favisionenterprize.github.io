@@ -927,6 +927,13 @@
    "p": null,
    "ok": false,
    "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-13",
+   "net": "fb",
+   "v": "fav-001-short",
+   "p": "FAV-001",
+   "ok": true
   }
  ],
  "runs": []
