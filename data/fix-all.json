@@ -1281,6 +1281,18 @@
     "ok": false,
     "why": "Instagram didn't confirm the save",
     "mode": "set"
+   },
+   "Dg2-G3buGCL": {
+    "d": "2026-12-13",
+    "ok": false,
+    "why": "the caption box didn't open",
+    "mode": "set"
+   },
+   "Dg29_6yB8Zy": {
+    "d": "2026-12-13",
+    "ok": true,
+    "why": "caption added",
+    "mode": "set"
    }
   }
  },
@@ -3048,6 +3060,15 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile, then try again."
+  },
+  {
+   "d": "2026-12-13",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 2,
+   "ok": 1,
+   "skip": 0,
+   "v": "2026-10-15.4"
   }
  ]
 }
