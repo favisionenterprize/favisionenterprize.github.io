@@ -2534,13 +2534,44 @@
    "platform": "tiktok",
    "d": "2026-12-13",
    "t": "2026-12-13T00:12:48.238Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:39:22.631Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:39:22.631Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:39:22.631Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:39:22.631Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:39:22.631Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-12-02",
-   "text": "no Instagram audio seen on Reels"
-  },
   {
    "d": "2026-12-02",
    "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
@@ -2744,6 +2775,11 @@
    "d": "2026-12-13",
    "platform": "tiktok",
    "text": "3 posts went out without a sound"
+  },
+  {
+   "d": "2026-12-13",
+   "platform": "tiktok",
+   "text": "7 posts went out without a sound"
   }
  ]
 }
