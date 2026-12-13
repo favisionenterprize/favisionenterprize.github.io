@@ -44,6 +44,15 @@
    "pinOk": false,
    "why": "",
    "mode": "check"
+  },
+  "x": {
+   "d": "2026-12-13",
+   "link": null,
+   "pinned": null,
+   "linkOk": false,
+   "pinOk": false,
+   "why": "",
+   "mode": "check"
   }
  },
  "runs": [
@@ -120,6 +129,13 @@
   {
    "d": "2026-12-13",
    "net": "ig",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-13",
+   "net": "x",
    "mode": "check",
    "linkOk": false,
    "pinOk": false
