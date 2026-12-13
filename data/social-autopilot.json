@@ -13725,16 +13725,90 @@
    "ok": true,
    "now": true,
    "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:34:17.278Z",
+   "net": "x",
+   "k": "christmas:presence:fav-014-classroom-features",
+   "p": "FAV-014",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:34:55.415Z",
+   "net": "x",
+   "k": "christmas:box:FAV-039",
+   "p": "FAV-039",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:35:33.972Z",
+   "net": "x",
+   "k": "christmas:box:FAV-029",
+   "p": "FAV-029",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:36:11.004Z",
+   "net": "x",
+   "k": "christmas:box:FAV-016",
+   "p": "FAV-016",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:36:48.744Z",
+   "net": "x",
+   "k": "christmas:box:FAV-040",
+   "p": "FAV-040",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:37:25.054Z",
+   "net": "x",
+   "k": "christmas:box:FAV-009",
+   "p": "FAV-009",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:38:19.585Z",
+   "net": "x",
+   "k": "christmas:tile:fav-010",
+   "p": "FAV-010",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:39:00.200Z",
+   "net": "x",
+   "k": "christmas:tile:fav-003",
+   "p": "FAV-003",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:39:35.841Z",
+   "net": "x",
+   "k": "christmas:box:FAV-002",
+   "p": "FAV-002",
+   "ok": false,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-06",
-   "t": "2026-11-06T05:02:45.525Z",
-   "kind": "x",
-   "tried": 1,
-   "ok": 0
-  },
   {
    "d": "2026-11-06",
    "t": "2026-11-06T08:10:35.684Z",
@@ -15160,6 +15234,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home For you Following NFL NBA ”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-13",
+   "t": "2026-12-13T19:39:59.774Z",
+   "kind": "x",
+   "tried": 9,
+   "ok": 0
   }
  ]
 }
