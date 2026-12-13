@@ -27602,15 +27602,6 @@
    "brand": true,
    "fail": "couldn't find the profile menu",
    "from": "",
-   "t": "2026-11-10T09:17:20.541Z",
-   "to": null,
-   "why": "Alexander Awuku's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
    "t": "2026-11-10T09:17:49.576Z",
    "to": null,
    "why": "F.A Vision Enterprise's turn"
@@ -28044,6 +28035,15 @@
    "to": null,
    "why": "Manye Oye Rehoboth's turn",
    "t": "2026-12-12T19:01:06.565Z",
+   "fail": "couldn't find the profile menu",
+   "brand": true
+  },
+  {
+   "d": "2026-12-13",
+   "from": "",
+   "to": null,
+   "why": "read F.A Vision Enterprise's groups",
+   "t": "2026-12-13T19:37:40.278Z",
    "fail": "couldn't find the profile menu",
    "brand": true
   }
