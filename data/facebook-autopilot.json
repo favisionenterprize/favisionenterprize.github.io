@@ -27618,15 +27618,6 @@
    "brand": true,
    "fail": "couldn't find the profile menu",
    "from": "",
-   "t": "2026-11-10T09:18:47.845Z",
-   "to": null,
-   "why": "Oteng Furniture's turn"
-  },
-  {
-   "d": "2026-11-10",
-   "brand": true,
-   "fail": "couldn't find the profile menu",
-   "from": "",
    "t": "2026-11-10T09:19:17.209Z",
    "to": null,
    "why": "Agoodmann Ventures's turn"
@@ -28060,6 +28051,15 @@
    "to": null,
    "why": "read Oteng Furniture's groups",
    "t": "2026-12-13T19:51:03.781Z",
+   "fail": "couldn't find the profile menu",
+   "brand": true
+  },
+  {
+   "d": "2026-12-13",
+   "from": "",
+   "to": null,
+   "why": "read Agoodmann Ventures's groups",
+   "t": "2026-12-13T19:53:55.494Z",
    "fail": "couldn't find the profile menu",
    "brand": true
   }
