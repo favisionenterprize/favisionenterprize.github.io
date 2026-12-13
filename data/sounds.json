@@ -2520,13 +2520,23 @@
    "platform": "tiktok",
    "d": "2026-12-11",
    "t": "2026-12-11T11:20:41.129Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:12:48.238Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-13",
+   "t": "2026-12-13T00:12:48.238Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-12-02",
-   "text": "couldn't read the Creative Center song list"
-  },
   {
    "d": "2026-12-02",
    "text": "no Instagram audio seen on Reels"
@@ -2729,6 +2739,11 @@
   {
    "d": "2026-12-12",
    "text": "couldn't read the Creative Center song list"
+  },
+  {
+   "d": "2026-12-13",
+   "platform": "tiktok",
+   "text": "3 posts went out without a sound"
   }
  ]
 }
