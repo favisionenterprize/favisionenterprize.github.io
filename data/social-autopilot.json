@@ -13989,16 +13989,19 @@
    "ok": true,
    "now": true,
    "why": "joe mettle: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:21:08.935Z",
+   "net": "tiktok",
+   "k": "card:FAV-038",
+   "p": "FAV-038",
+   "ok": true,
+   "now": true,
+   "why": "joe mettle: the picker closed before the song was added · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T07:16:09.451Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T07:17:20.647Z",
@@ -15422,6 +15425,13 @@
   {
    "d": "2026-12-14",
    "t": "2026-12-14T14:20:51.988Z",
+   "kind": "tiktok",
+   "tried": 1,
+   "ok": 1
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:21:28.772Z",
    "kind": "tiktok",
    "tried": 1,
    "ok": 1
