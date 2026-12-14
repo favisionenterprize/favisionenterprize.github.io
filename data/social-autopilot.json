@@ -13959,16 +13959,29 @@
    "ok": false,
    "now": true,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:51:22.329Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-003",
+   "p": "FAV-003",
+   "ok": true,
+   "now": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:16:29.322Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-018",
+   "p": "FAV-018",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: don meon · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-06",
-   "t": "2026-11-06T20:02:27.357Z",
-   "kind": "x",
-   "tried": 1,
-   "ok": 0
-  },
   {
    "d": "2026-11-06",
    "t": "2026-11-06T21:18:52.400Z",
@@ -15395,6 +15408,13 @@
    "kind": "x",
    "tried": 4,
    "ok": 0
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:16:47.185Z",
+   "kind": "tiktok",
+   "tried": 2,
+   "ok": 2
   }
  ]
 }
