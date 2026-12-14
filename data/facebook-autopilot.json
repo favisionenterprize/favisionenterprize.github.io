@@ -1377,8 +1377,9 @@
    "id": "881782805675703",
    "name": "Not working",
    "url": "https://www.facebook.com/groups/881782805675703/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "970472610006374",
@@ -24312,6 +24313,330 @@
    "ok": false,
    "now": true,
    "why": "We limit how often"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:51:33.138Z",
+   "p": "FAV-038",
+   "g": "516679296673025",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:52:22.124Z",
+   "p": "FAV-038",
+   "g": "1166899307145476",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:53:20.690Z",
+   "p": "FAV-038",
+   "g": "623981551575192",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:54:28.338Z",
+   "p": "FAV-038",
+   "g": "444635012242059",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:56:21.874Z",
+   "p": "FAV-038",
+   "g": "264559953895459",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:57:07.710Z",
+   "p": "FAV-038",
+   "g": "717976401601485",
+   "ok": false,
+   "now": true,
+   "why": "Post box didn't open"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:58:09.787Z",
+   "p": "FAV-038",
+   "g": "328463177191460",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:59:09.214Z",
+   "p": "FAV-038",
+   "g": "838348073702031",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T13:59:38.936Z",
+   "p": "FAV-038",
+   "g": "768106223731259",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:00:09.481Z",
+   "p": "FAV-038",
+   "g": "492106280882193",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:00:35.118Z",
+   "p": "FAV-038",
+   "g": "546213353030012",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:01:32.975Z",
+   "p": "FAV-038",
+   "g": "608613119641620",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:02:23.696Z",
+   "p": "FAV-038",
+   "g": "324514989124170",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:03:16.258Z",
+   "p": "FAV-038",
+   "g": "574413890571353",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:04:15.522Z",
+   "p": "FAV-038",
+   "g": "1329039178112947",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:05:07.772Z",
+   "p": "FAV-038",
+   "g": "3985694091681437",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:05:33.744Z",
+   "p": "FAV-038",
+   "g": "169536492639468",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:06:03.695Z",
+   "p": "FAV-038",
+   "g": "lovenestconversation",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:06:33.975Z",
+   "p": "FAV-038",
+   "g": "920644089831054",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:07:29.348Z",
+   "p": "FAV-038",
+   "g": "1541892856113465",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:07:55.564Z",
+   "p": "FAV-038",
+   "g": "1941987276037055",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:08:49.021Z",
+   "p": "FAV-038",
+   "g": "341270703617649",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:09:15.238Z",
+   "p": "FAV-038",
+   "g": "1661160657911128",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:09:44.135Z",
+   "p": "FAV-038",
+   "g": "globalyogacommunity",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:10:16.276Z",
+   "p": "FAV-038",
+   "g": "646472056138824",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:10:50.673Z",
+   "p": "FAV-038",
+   "g": "881782805675703",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:11:19.334Z",
+   "p": "FAV-038",
+   "g": "yogaforbeginner",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:12:09.627Z",
+   "p": "FAV-038",
+   "g": "543018068696925",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:13:04.410Z",
+   "p": "FAV-038",
+   "g": "470515769653849",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:13:34.131Z",
+   "p": "FAV-038",
+   "g": "542555641831285",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:14:26.325Z",
+   "p": "FAV-038",
+   "g": "yogameditationsworld",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:15:13.930Z",
+   "p": "FAV-038",
+   "g": "658778803622704",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:16:07.537Z",
+   "p": "FAV-038",
+   "g": "2030712660770111",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:16:57.237Z",
+   "p": "FAV-038",
+   "g": "38047408226",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:17:47.051Z",
+   "p": "FAV-038",
+   "g": "806815676701287",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:19:15.462Z",
+   "p": "FAV-038",
+   "g": "yogameditations",
+   "ok": false,
+   "now": true,
+   "why": "We limit how often"
   }
  ],
  "resets": {},
@@ -24756,13 +25081,6 @@
   "FAV-040": "2026-12-14T13:52:07.067Z"
  },
  "runs": [
-  {
-   "d": "2026-10-25",
-   "t": "2026-10-25T10:48:38.129Z",
-   "kind": "post",
-   "tried": 10,
-   "ok": 2
-  },
   {
    "d": "2026-10-25",
    "t": "2026-10-25T10:48:53.794Z",
@@ -26224,6 +26542,14 @@
    "kind": "post",
    "tried": 40,
    "ok": 26,
+   "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-14",
+   "t": "2026-12-14T14:19:54.325Z",
+   "kind": "post",
+   "tried": 36,
+   "ok": 31,
    "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
   }
  ],
