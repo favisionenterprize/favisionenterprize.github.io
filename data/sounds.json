@@ -2609,10 +2609,6 @@
  "notes": [
   {
    "d": "2026-12-05",
-   "text": "couldn't read the Creative Center song list"
-  },
-  {
-   "d": "2026-12-05",
    "text": "no Instagram audio seen on Reels"
   },
   {
@@ -2808,6 +2804,11 @@
    "d": "2026-12-14",
    "platform": "tiktok",
    "text": "2 posts went out without a sound"
+  },
+  {
+   "d": "2026-12-14",
+   "platform": "tiktok",
+   "text": "1 post went out without a sound"
   },
   {
    "d": "2026-12-14",
