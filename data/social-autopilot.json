@@ -14160,16 +14160,97 @@
    "p": "FAV-007",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T03:57:06.004Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-014-classroom",
+   "p": "FAV-014",
+   "ok": true,
+   "why": "joe mettle: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T03:58:14.699Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-001",
+   "p": "FAV-001",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T03:59:15.596Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-007",
+   "p": "FAV-007",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:00:15.936Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-015",
+   "p": "FAV-015",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:01:00.621Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-004",
+   "p": "FAV-004",
+   "ok": true
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:01:42.929Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-016",
+   "p": "FAV-016",
+   "ok": true
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:02:29.880Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-002",
+   "p": "FAV-002",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:03:23.991Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-009",
+   "p": "FAV-009",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:04:07.787Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-021",
+   "p": "FAV-021",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:10.563Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-003",
+   "p": "FAV-003",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T09:03:58.319Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T09:04:14.414Z",
@@ -15596,6 +15677,13 @@
    "kind": "x",
    "tried": 9,
    "ok": 0
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:24.812Z",
+   "kind": "tiktok",
+   "tried": 10,
+   "ok": 10
   }
  ]
 }
