@@ -388,13 +388,13 @@
   },
   {
    "d": "2026-12-15",
-   "net": "fb",
-   "n": 562
+   "net": "ig",
+   "n": 898
   },
   {
    "d": "2026-12-15",
-   "net": "ig",
-   "n": 898
+   "net": "fb",
+   "n": 562
   }
  ],
  "posts": {
@@ -4607,7 +4607,7 @@
    "commented": [],
    "title": "Facebook",
    "checked": "2026-12-15",
-   "likes": 189,
+   "likes": 12,
    "views": 3
   },
   "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0XexMakRzMFu9aEJYvVuj5b9gRzYzxhGQZYSAuDAaFeQidALTr28VXnuLw29hsRBul": {
@@ -4615,7 +4615,7 @@
    "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0XexMakRzMFu9aEJYvVuj5b9gRzYzxhGQZYSAuDAaFeQidALTr28VXnuLw29hsRBul",
    "first": "2026-12-15",
    "commented": [],
-   "title": "Tertiary Student Desk is available. Hurry... - F.A Vision Enterprise",
+   "title": "Facebook",
    "checked": "2026-12-15",
    "likes": 12
   },
@@ -8281,6 +8281,21 @@
    "invited": 0,
    "thanked": 0,
    "followers": 898,
+   "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T11:04:28.581Z",
+   "net": "fb",
+   "mode": "stats",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 562,
    "stopped": null,
    "commenting": true
   }
