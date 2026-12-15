@@ -1,6 +1,6 @@
 {
  "d": "2026-12-15",
- "t": "2026-12-15T03:55:56.291Z",
+ "t": "2026-12-15T11:02:22.414Z",
  "settings": {
   "artists_first": true,
   "artists": [
@@ -13,25 +13,11 @@
  },
  "sounds": [
   {
-   "name": "Let It All Work Out (feat. Sampha) Lil Wayne",
-   "artist": "Lil Wayne",
+   "name": "Fix You",
+   "artist": "Coldplay",
    "platform": "ig",
    "rank": 1,
-   "d": "2026-12-14"
-  },
-  {
-   "name": "BITING BULLETS",
-   "artist": "Tkandz",
-   "platform": "ig",
-   "rank": 2,
-   "d": "2026-12-14"
-  },
-  {
-   "name": "The Chosen Knight",
-   "artist": "Jedaz",
-   "platform": "ig",
-   "rank": 3,
-   "d": "2026-12-14"
+   "d": "2026-12-15"
   }
  ],
  "manual": [],
@@ -2674,14 +2660,6 @@
  "notes": [
   {
    "d": "2026-12-06",
-   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
-  },
-  {
-   "d": "2026-12-06",
-   "text": "couldn't read the Creative Center song list"
-  },
-  {
-   "d": "2026-12-06",
    "platform": "tiktok",
    "text": "4 posts went out without a sound"
   },
@@ -2885,6 +2863,14 @@
    "d": "2026-12-15",
    "platform": "tiktok",
    "text": "1 post went out without a sound"
+  },
+  {
+   "d": "2026-12-15",
+   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
+  },
+  {
+   "d": "2026-12-15",
+   "text": "couldn't read the Creative Center song list"
   }
  ]
 }
