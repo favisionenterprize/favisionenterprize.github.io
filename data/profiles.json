@@ -39,11 +39,11 @@
   "tiktok": {
    "d": "2026-12-15",
    "link": null,
-   "pinned": null,
+   "pinned": "Classrooms that inspire focus. Desk 60.5 × 40 × 75.5 cm; Chair 38.5 × 40 × 76 cm (L × W × H). Anti-slip floor caps — no ",
    "linkOk": false,
    "pinOk": false,
-   "why": "couldn't find the post on TikTok (pin it in the app: open the post → ••• → Pin) · TikTok shows the website box only for business accounts with 1,000+ followers: add it in the TikTok app (Edit profile → Website)",
-   "mode": "fix"
+   "why": "",
+   "mode": "check"
   },
   "x": {
    "d": "2026-12-15",
@@ -200,6 +200,13 @@
    "d": "2026-12-15",
    "net": "tiktok",
    "mode": "fix",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-15",
+   "net": "tiktok",
+   "mode": "check",
    "linkOk": false,
    "pinOk": false
   }
