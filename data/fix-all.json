@@ -1341,6 +1341,36 @@
     "ok": false,
     "why": "Instagram didn't confirm the save",
     "mode": "set"
+   },
+   "Dg9Eq4Ev7Xz": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9EmkjBell": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9EhSyhuS0": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9Ec6svmDl": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg8FRkgMpyd": {
+    "d": "2026-12-15",
+    "ok": true,
+    "why": "caption added",
+    "mode": "set"
    }
   }
  },
@@ -3161,6 +3191,16 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "more": 7
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 5,
+   "ok": 1,
+   "skip": 0,
+   "v": "2026-10-15.4",
+   "more": 2
   }
  ]
 }
