@@ -546,9 +546,9 @@
    "first": "2026-10-13",
    "commented": [],
    "checked": "2026-12-15",
-   "likes": 3,
-   "comments": 7,
-   "shares": 2,
+   "likes": 2485,
+   "comments": 13,
+   "shares": 228,
    "views": 109,
    "title": "Home / X"
   },
@@ -4636,7 +4636,10 @@
    "first": "2026-12-15",
    "commented": [],
    "title": "Home / X",
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "likes": 2486,
+   "comments": 13,
+   "shares": 228
   },
   "https://x.com/FaVisionEnt/status/2128934865164734918": {
    "net": "x",
@@ -8155,6 +8158,21 @@
    "invited": 0,
    "thanked": 0,
    "followers": 562,
+   "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:06.941Z",
+   "net": "x",
+   "mode": "stats",
+   "posts": 5,
+   "checked": 5,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": null,
    "stopped": null,
    "commenting": true
   }
