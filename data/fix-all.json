@@ -3194,6 +3194,16 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "more": 18
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "mkedit",
+   "net": "mk",
+   "tried": 0,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4",
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile, then try again."
   }
  ]
 }
