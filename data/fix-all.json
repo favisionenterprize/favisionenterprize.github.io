@@ -123,7 +123,7 @@
     "mode": "set"
    },
    "C1Tge8mgCKR": {
-    "d": "2026-12-13",
+    "d": "2026-12-15",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
@@ -1314,6 +1314,30 @@
    },
    "Dg3kE00BE2T": {
     "d": "2026-12-13",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9E9D6Mb--": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9E48ghn8b": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9E0a3Btjz": {
+    "d": "2026-12-15",
+    "ok": false,
+    "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "Dg9EvoThIKu": {
+    "d": "2026-12-15",
     "ok": false,
     "why": "Instagram didn't confirm the save",
     "mode": "set"
@@ -3127,6 +3151,16 @@
    "net": "ig",
    "n": 12,
    "v": "2026-10-15.4"
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 5,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4",
+   "more": 7
   }
  ]
 }
