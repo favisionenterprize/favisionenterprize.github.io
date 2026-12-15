@@ -14059,16 +14059,29 @@
    "ok": true,
    "now": true,
    "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-14T12:19:53.487Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-003",
+   "p": "FAV-003",
+   "ok": true,
+   "now": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-14T12:22:50.474Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-018",
+   "p": "FAV-018",
+   "ok": true,
+   "now": true,
+   "why": "artist not available in picker: don meon · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T08:07:19.008Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T08:07:42.522Z",
@@ -15495,6 +15508,13 @@
    "kind": "tiktok",
    "tried": 1,
    "ok": 1
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T03:25:37.522Z",
+   "kind": "tiktok",
+   "tried": 2,
+   "ok": 2
   }
  ]
 }
