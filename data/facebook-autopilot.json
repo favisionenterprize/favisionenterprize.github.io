@@ -26484,14 +26484,6 @@
  "runs": [
   {
    "d": "2026-10-26",
-   "t": "2026-10-26T00:50:29.871Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "No listings found on Your listings. Make sure Facebook is on your personal profile."
-  },
-  {
-   "d": "2026-10-26",
    "t": "2026-10-26T00:58:51.012Z",
    "kind": "renew",
    "tried": 0,
@@ -27953,6 +27945,14 @@
    "tried": 102,
    "ok": 66,
    "stopped": "Facebook showed \"an unexpected confirmation (“Alexander Awuku F.A Vision Enterprise Fa Vision Furnitures See all profiles Meta Business Suite Sett”) that wasn't started by our step\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-15",
+   "t": "2026-12-15T10:08:19.616Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
   }
  ],
  "renewLog": [
