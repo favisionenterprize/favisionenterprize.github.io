@@ -10,8 +10,8 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-12-11",
-  "t": "2026-12-11T10:29:26.579Z",
+  "d": "2026-12-15",
+  "t": "2026-12-15T03:55:39.801Z",
   "n": 9,
   "listings": [
    {
@@ -21,34 +21,34 @@
     "listed": "2026-12-11",
     "id": "1060792847032522",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 9500,
+    "price": 4500,
     "status": "Active",
     "listed": "2026-12-11",
     "id": "4517888921795800",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
+    "price": 4500,
     "status": "Active",
     "listed": "2026-12-11",
     "id": "1952905952348041",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
+    "price": 4500,
     "status": "Active",
     "listed": "2026-12-11",
     "id": "1498249899175013",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "1.2 m Office Desk with Drawer Unit",
@@ -57,43 +57,40 @@
     "listed": "2026-12-11",
     "id": "1392509916148739",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 9500,
+    "price": 4500,
     "status": "Active",
     "listed": "2026-12-11",
     "id": "1634258367990940",
     "renew": "wait",
-    "next": "2026-12-18"
+    "next": "2026-12-19"
    },
    {
     "t": "Executive Director Chair — Leather, High Back",
-    "price": 9500,
+    "price": 4500,
     "status": "Active",
-    "listed": "2026-12-05",
+    "listed": "2026-12-11",
     "id": "29308768912121681",
-    "renew": "wait",
-    "next": "2026-12-12"
+    "renew": "ready"
    },
    {
     "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "price": 11900,
+    "price": 4500,
     "status": "Active",
-    "listed": "2026-12-05",
+    "listed": "2026-12-11",
     "id": "1749043610081401",
-    "renew": "wait",
-    "next": "2026-12-12"
+    "renew": "ready"
    },
    {
     "t": "Red Glass Dining Set — 6 Chairs",
-    "price": 12600,
+    "price": 4500,
     "status": "Active",
-    "listed": "2026-12-05",
+    "listed": "2026-12-11",
     "id": "1201635462551227",
-    "renew": "wait",
-    "next": "2026-12-12"
+    "renew": "ready"
    }
   ]
  },
@@ -2178,6 +2175,11 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "scan",
+   "n": 9
   }
  ],
  "skip": []
