@@ -948,6 +948,13 @@
    "v": "fav-001-short",
    "p": "FAV-001",
    "ok": true
+  },
+  {
+   "d": "2026-12-15",
+   "net": "fb",
+   "v": "fav-002-short",
+   "p": "FAV-002",
+   "ok": true
   }
  ],
  "runs": []
