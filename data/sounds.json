@@ -2611,14 +2611,60 @@
    "platform": "tiktok",
    "d": "2026-12-14",
    "t": "2026-12-14T18:24:06.552Z"
+  },
+  {
+   "name": "william mc dowell",
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z",
+   "fav": "william mc dowell",
+   "found": true
+  },
+  {
+   "name": "Joe Mettle",
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z",
+   "fav": "joe mettle",
+   "found": true
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T04:05:33.060Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-12-05",
-   "platform": "tiktok",
-   "text": "2 posts went out without a sound"
-  },
   {
    "d": "2026-12-05",
    "platform": "tiktok",
@@ -2827,6 +2873,11 @@
   {
    "d": "2026-12-15",
    "text": "no Instagram audio seen on Reels"
+  },
+  {
+   "d": "2026-12-15",
+   "platform": "tiktok",
+   "text": "8 posts went out without a sound"
   }
  ]
 }
