@@ -39,7 +39,7 @@
   "tiktok": {
    "d": "2026-12-15",
    "link": null,
-   "pinned": "Classrooms that inspire focus. Desk 60.5 × 40 × 75.5 cm; Chair 38.5 × 40 × 76 cm (L × W × H). Anti-slip floor caps — no ",
+   "pinned": null,
    "linkOk": false,
    "pinOk": false,
    "why": "",
@@ -215,6 +215,13 @@
    "net": "fb",
    "mode": "check",
    "linkOk": true,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-15",
+   "net": "tiktok",
+   "mode": "check",
+   "linkOk": false,
    "pinOk": false
   }
  ]
