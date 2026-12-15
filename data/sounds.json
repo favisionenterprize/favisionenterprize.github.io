@@ -2662,14 +2662,16 @@
    "platform": "tiktok",
    "d": "2026-12-15",
    "t": "2026-12-15T04:05:33.060Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-15",
+   "t": "2026-12-15T10:14:21.190Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-12-05",
-   "platform": "tiktok",
-   "text": "2 posts went out without a sound"
-  },
   {
    "d": "2026-12-06",
    "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
@@ -2878,6 +2880,11 @@
    "d": "2026-12-15",
    "platform": "tiktok",
    "text": "8 posts went out without a sound"
+  },
+  {
+   "d": "2026-12-15",
+   "platform": "tiktok",
+   "text": "1 post went out without a sound"
   }
  ]
 }
