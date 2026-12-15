@@ -223,6 +223,13 @@
    "mode": "check",
    "linkOk": false,
    "pinOk": false
+  },
+  {
+   "d": "2026-12-15",
+   "net": "ig",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
   }
  ]
 }
