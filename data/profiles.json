@@ -24,8 +24,8 @@
    "pinned": null,
    "linkOk": true,
    "pinOk": false,
-   "why": "",
-   "mode": "check"
+   "why": "couldn't find a post with “Fresh stock, just arrived” on the profile",
+   "mode": "fix"
   },
   "ig": {
    "d": "2026-12-13",
@@ -165,6 +165,13 @@
    "d": "2026-12-15",
    "net": "fb",
    "mode": "check",
+   "linkOk": true,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-15",
+   "net": "fb",
+   "mode": "fix",
    "linkOk": true,
    "pinOk": false
   }
