@@ -400,6 +400,11 @@
    "d": "2026-12-16",
    "net": "fb",
    "n": 562
+  },
+  {
+   "d": "2026-12-16",
+   "net": "tiktok",
+   "n": 297
   }
  ],
  "posts": {
@@ -8396,6 +8401,21 @@
    "followers": 562,
    "stopped": null,
    "commenting": false
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:56:37.732Z",
+   "net": "tiktok",
+   "mode": "stats",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 297,
+   "stopped": "No posts found on your TikTok profile.",
+   "commenting": true
   }
  ],
  "liked": {}
