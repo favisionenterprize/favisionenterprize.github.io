@@ -5,7 +5,7 @@
   "daily_posts": 10,
   "pause_min_s": 120,
   "pause_max_s": 300,
-  "spotlight_day": 1,
+  "spotlight_day": 3,
   "audiences": {
    "students": "#StudentDesk #SchoolFurniture #SHSGhana #BackToSchoolGhana #GhanaSchools #StudyDesk",
    "home": "#HomeDecorGhana #InteriorDesignGhana #LivingRoomIdeas #DiningSet #GhanaHomes #AccraLiving",
