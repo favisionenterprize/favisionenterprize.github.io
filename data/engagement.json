@@ -8431,6 +8431,21 @@
    "followers": 297,
    "stopped": "No posts found on your TikTok profile.",
    "commenting": false
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:58:22.160Z",
+   "net": "tiktok",
+   "mode": "likers",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 297,
+   "stopped": "No posts found on your TikTok profile.",
+   "commenting": false
   }
  ],
  "liked": {}
