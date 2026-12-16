@@ -3132,22 +3132,25 @@
    "id": "431170409151241",
    "name": "Yaa baby",
    "url": "https://www.facebook.com/groups/431170409151241/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "ghananurse",
    "name": "Ghana Nurses and Midwives",
    "url": "https://www.facebook.com/groups/ghananurse/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "CivilEngineeringDiscoveries",
    "name": "Civil Engineering Discoveries",
    "url": "https://www.facebook.com/groups/CivilEngineeringDiscoveries/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "No access to post: Only admins can post"
   },
   {
    "id": "511785871866334",
@@ -3293,8 +3296,9 @@
    "id": "167144083628536",
    "name": "MADE IN GHANA / AFRICAN PRODUCTS.",
    "url": "https://www.facebook.com/groups/167144083628536/",
-   "active": true,
-   "added": "2026-10-31"
+   "active": false,
+   "added": "2026-10-31",
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "691086416459010",
@@ -26122,6 +26126,303 @@
    "ok": false,
    "now": true,
    "why": "We limit how often"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:04:27.106Z",
+   "p": "FAV-014",
+   "g": "166671650419914",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:04:56.108Z",
+   "p": "FAV-014",
+   "g": "bluetoothspeakers",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:05:25.816Z",
+   "p": "FAV-014",
+   "g": "376610050033553",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:05:53.265Z",
+   "p": "FAV-014",
+   "g": "1016989605025802",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:06:22.357Z",
+   "p": "FAV-014",
+   "g": "1444450994103378",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:06:51.212Z",
+   "p": "FAV-014",
+   "g": "PresidentVladimirPutinFanClub",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:07:20.036Z",
+   "p": "FAV-014",
+   "g": "761231997885997",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:07:49.164Z",
+   "p": "FAV-014",
+   "g": "411731699173436",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:08:18.782Z",
+   "p": "FAV-014",
+   "g": "671463436386695",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:08:50.346Z",
+   "p": "FAV-014",
+   "g": "431170409151241",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:09:19.839Z",
+   "p": "FAV-014",
+   "g": "ghananurse",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:09:49.857Z",
+   "p": "FAV-014",
+   "g": "CivilEngineeringDiscoveries",
+   "ok": false,
+   "now": true,
+   "why": "No access to post: Only admins can post"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:10:17.939Z",
+   "p": "FAV-014",
+   "g": "132348179883075",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:10:48.648Z",
+   "p": "FAV-014",
+   "g": "167144083628536",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:11:17.877Z",
+   "p": "FAV-014",
+   "g": "691086416459010",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:11:48.041Z",
+   "p": "FAV-014",
+   "g": "3003660699858296",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:12:16.055Z",
+   "p": "FAV-014",
+   "g": "bsf.fr",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:12:45.468Z",
+   "p": "FAV-014",
+   "g": "1318424331517225",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:13:14.458Z",
+   "p": "FAV-014",
+   "g": "buyhousecarsghana",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:13:44.277Z",
+   "p": "FAV-014",
+   "g": "720392362289349",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:14:13.773Z",
+   "p": "FAV-014",
+   "g": "ghanapreneurs",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:14:42.351Z",
+   "p": "FAV-014",
+   "g": "438474324155917",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:15:11.219Z",
+   "p": "FAV-014",
+   "g": "1061242301308981",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:15:40.168Z",
+   "p": "FAV-014",
+   "g": "602987115354233",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:16:09.337Z",
+   "p": "FAV-014",
+   "g": "615797471842718",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:16:55.618Z",
+   "p": "FAV-014",
+   "g": "HayabusaGSX1300R",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:17:23.894Z",
+   "p": "FAV-014",
+   "g": "1621249071436501",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:17:53.472Z",
+   "p": "FAV-014",
+   "g": "626462162728395",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:18:23.227Z",
+   "p": "FAV-014",
+   "g": "597026797149644",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:18:52.731Z",
+   "p": "FAV-014",
+   "g": "263675298209122",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:19:21.993Z",
+   "p": "FAV-014",
+   "g": "tradelle",
+   "ok": false,
+   "now": true,
+   "why": "No access to post: Only admins can post"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:19:51.198Z",
+   "p": "FAV-014",
+   "g": "1941679569718605",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:21:13.406Z",
+   "p": "FAV-014",
+   "g": "444543626873657",
+   "ok": false,
+   "now": true,
+   "why": "We limit how often"
   }
  ],
  "resets": {},
@@ -26568,14 +26869,6 @@
   "FAV-041": "2026-12-16T12:12:18.070Z"
  },
  "runs": [
-  {
-   "d": "2026-10-26",
-   "t": "2026-10-26T04:46:33.732Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
-  },
   {
    "d": "2026-10-26",
    "t": "2026-10-26T04:48:12.153Z",
@@ -28038,6 +28331,14 @@
    "t": "2026-12-16T12:13:26.952Z",
    "kind": "post",
    "tried": 1,
+   "ok": 0,
+   "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:21:28.725Z",
+   "kind": "post",
+   "tried": 33,
    "ok": 0,
    "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
   }
