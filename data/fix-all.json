@@ -1569,6 +1569,18 @@
     "ok": false,
     "why": "already has a full description with the website link",
     "skip": true
+   },
+   "1118128921204651": {
+    "d": "2026-12-16",
+    "ok": false,
+    "why": "already has a full description with the website link",
+    "skip": true
+   },
+   "1060792847032522": {
+    "d": "2026-12-16",
+    "ok": false,
+    "why": "already has a full description with the website link",
+    "skip": true
    }
   }
  },
@@ -3288,6 +3300,16 @@
    "net": "ig",
    "n": 12,
    "v": "2026-10-15.4"
+  },
+  {
+   "d": "2026-12-16",
+   "kind": "mkedit",
+   "net": "mk",
+   "tried": 5,
+   "ok": 0,
+   "skip": 5,
+   "v": "2026-10-15.4",
+   "more": 7
   }
  ]
 }
