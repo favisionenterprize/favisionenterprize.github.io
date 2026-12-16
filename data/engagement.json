@@ -395,6 +395,11 @@
    "d": "2026-12-15",
    "net": "fb",
    "n": 562
+  },
+  {
+   "d": "2026-12-16",
+   "net": "fb",
+   "n": 562
   }
  ],
  "posts": {
@@ -432,7 +437,7 @@
    "first": "2026-10-13",
    "commented": [],
    "title": "Facebook",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "likes": 1,
    "comments": 1,
    "views": 142
@@ -4741,6 +4746,24 @@
    "commented": [],
    "title": "Instagram",
    "checked": "2026-12-15"
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0trLKFR84rBv1Kd6ddzpqQ7USRe3iBQfxc2kKhGTH3o9HenAgSirJRH9S1SH6d4tAl": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0trLKFR84rBv1Kd6ddzpqQ7USRe3iBQfxc2kKhGTH3o9HenAgSirJRH9S1SH6d4tAl",
+   "first": "2026-12-16",
+   "commented": [],
+   "title": "Facebook",
+   "checked": "2026-12-16",
+   "likes": 22
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02bWQ4mRMpCnyRN4cMs9ZyMKUTYjjRbzJjqpnUCG64gySciV1B48vVsmig2EzJFaQal": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02bWQ4mRMpCnyRN4cMs9ZyMKUTYjjRbzJjqpnUCG64gySciV1B48vVsmig2EzJFaQal",
+   "first": "2026-12-16",
+   "commented": [],
+   "title": "Facebook",
+   "checked": "2026-12-16",
+   "likes": 22
   }
  },
  "runs": [
@@ -8312,6 +8335,21 @@
    "thanked": 0,
    "followers": null,
    "stopped": "No posts found on your TikTok profile.",
+   "commenting": true
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:57:26.250Z",
+   "net": "fb",
+   "mode": "stats",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 562,
+   "stopped": null,
    "commenting": true
   }
  ],
