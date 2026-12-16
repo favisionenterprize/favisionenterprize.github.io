@@ -26104,6 +26104,15 @@
    "ok": false,
    "now": true,
    "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:06:21.798Z",
+   "p": "FAV-043",
+   "g": "516679296673025",
+   "ok": false,
+   "now": true,
+   "why": "We limit how often"
   }
  ],
  "resets": {},
@@ -26549,13 +26558,6 @@
   "FAV-043": "2026-12-16T12:04:51.963Z"
  },
  "runs": [
-  {
-   "d": "2026-10-26",
-   "t": "2026-10-26T01:26:01.389Z",
-   "kind": "grow",
-   "joined": 20,
-   "requested": 0
-  },
   {
    "d": "2026-10-26",
    "t": "2026-10-26T01:27:28.571Z",
@@ -28019,6 +28021,14 @@
    "kind": "post",
    "tried": 1,
    "ok": 0
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:06:35.326Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 0,
+   "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
   }
  ],
  "renewLog": [
