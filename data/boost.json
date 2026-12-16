@@ -969,6 +969,14 @@
    "v": "fav-002-short",
    "p": "FAV-002",
    "ok": true
+  },
+  {
+   "d": "2026-12-16",
+   "net": "fb",
+   "v": "fav-003-short",
+   "p": "FAV-003",
+   "ok": false,
+   "why": "Couldn't find the post box"
   }
  ],
  "runs": []
