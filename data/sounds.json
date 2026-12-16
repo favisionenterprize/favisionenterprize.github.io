@@ -1,6 +1,6 @@
 {
- "d": "2026-12-15",
- "t": "2026-12-15T11:02:22.414Z",
+ "d": "2026-12-16",
+ "t": "2026-12-16T10:54:16.486Z",
  "settings": {
   "artists_first": true,
   "artists": [
@@ -13,11 +13,11 @@
  },
  "sounds": [
   {
-   "name": "Fix You",
-   "artist": "Coldplay",
+   "name": "CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\") Justin Timberlake",
+   "artist": "Justin Timberlake",
    "platform": "ig",
    "rank": 1,
-   "d": "2026-12-15"
+   "d": "2026-12-16"
   }
  ],
  "manual": [],
@@ -2659,16 +2659,6 @@
  ],
  "notes": [
   {
-   "d": "2026-12-06",
-   "platform": "tiktok",
-   "text": "4 posts went out without a sound"
-  },
-  {
-   "d": "2026-12-06",
-   "platform": "tiktok",
-   "text": "4 posts went out without a sound"
-  },
-  {
    "d": "2026-12-07",
    "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
   },
@@ -2870,6 +2860,14 @@
   },
   {
    "d": "2026-12-15",
+   "text": "couldn't read the Creative Center song list"
+  },
+  {
+   "d": "2026-12-16",
+   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
+  },
+  {
+   "d": "2026-12-16",
    "text": "couldn't read the Creative Center song list"
   }
  ]
