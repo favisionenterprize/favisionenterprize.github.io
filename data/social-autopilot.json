@@ -14478,16 +14478,29 @@
    "ok": true,
    "now": true,
    "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:01:58.250Z",
+   "net": "x",
+   "k": "christmas:box:FAV-037",
+   "p": "FAV-037",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:02:34.754Z",
+   "net": "x",
+   "k": "christmas:box:FAV-038",
+   "p": "FAV-038",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T10:05:29.348Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T10:05:56.795Z",
@@ -15914,6 +15927,14 @@
    "kind": "tiktok",
    "tried": 1,
    "ok": 1
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T12:02:59.860Z",
+   "kind": "x",
+   "tried": 2,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Your Home Timeline Je”\". Nothing more was posted."
   }
  ]
 }
