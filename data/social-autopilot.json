@@ -14388,16 +14388,89 @@
    "p": "FAV-009",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:55:03.083Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-014",
+   "p": "FAV-014",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:55:47.462Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-002",
+   "p": "FAV-002",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:56:32.636Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-011",
+   "p": "FAV-011",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:57:18.115Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-040",
+   "p": "FAV-040",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:58:00.064Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-010",
+   "p": "FAV-010",
+   "ok": true
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:58:46.292Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-009",
+   "p": "FAV-009",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T10:59:31.649Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-004",
+   "p": "FAV-004",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:00:14.545Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-001",
+   "p": "FAV-001",
+   "ok": true,
+   "why": "joe mettle: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:00:59.497Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-005",
+   "p": "FAV-005",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T10:04:11.421Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T10:04:25.126Z",
@@ -15824,6 +15897,13 @@
    "kind": "x",
    "tried": 10,
    "ok": 0
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:01:28.180Z",
+   "kind": "tiktok",
+   "tried": 9,
+   "ok": 9
   }
  ]
 }
