@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T21:33:40Z",
+ "generated": "2026-12-16T13:25:22Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -85,7 +85,7 @@
     "Service",
     "WebSite"
    ],
-   "bytes": 805305,
+   "bytes": 806378,
    "requests": 15,
    "redirect": false,
    "in_sitemap": true
@@ -104,7 +104,7 @@
     "ItemList",
     "ListItem"
    ],
-   "bytes": 270242,
+   "bytes": 271315,
    "requests": 8,
    "redirect": false,
    "in_sitemap": true
@@ -120,7 +120,7 @@
     "Smart help for your home, school and business"
    ],
    "schema": [],
-   "bytes": 366867,
+   "bytes": 367940,
    "requests": 10,
    "redirect": false,
    "in_sitemap": true
@@ -152,7 +152,7 @@
     "Shop our TikTok furniture"
    ],
    "schema": [],
-   "bytes": 298500,
+   "bytes": 299573,
    "requests": 9,
    "redirect": false,
    "in_sitemap": true
@@ -168,7 +168,7 @@
     "See it in action"
    ],
    "schema": [],
-   "bytes": 253751,
+   "bytes": 254824,
    "requests": 5,
    "redirect": false,
    "in_sitemap": true
@@ -1296,7 +1296,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.4,
+      "secs": 0.6,
       "keywords": []
      },
      {
@@ -1338,7 +1338,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.3,
+      "secs": 0.2,
       "keywords": []
      }
     ],
@@ -1372,7 +1372,7 @@
       "kb": 4,
       "requests": 4,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "keywords": [
        "furniture shop Accra"
       ]
@@ -1418,7 +1418,7 @@
       "kb": 3,
       "requests": 2,
       "img_no_alt": 1,
-      "secs": 0.3,
+      "secs": 0.8,
       "keywords": []
      }
     ],
@@ -1459,7 +1459,7 @@
       "kb": 367,
       "requests": 130,
       "img_no_alt": 27,
-      "secs": 0.3,
+      "secs": 0.5,
       "keywords": []
      }
     ],
@@ -1499,7 +1499,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 1.9,
+      "secs": 2.1,
       "keywords": []
      },
      {
@@ -1530,7 +1530,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.7,
+      "secs": 2.0,
       "keywords": []
      },
      {
@@ -1560,7 +1560,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.6,
+      "secs": 2.1,
       "keywords": []
      },
      {
@@ -1590,7 +1590,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.7,
+      "secs": 2.2,
       "keywords": []
      }
     ],
@@ -1712,11 +1712,6 @@
   "share": 0
  },
  "history": [
-  {
-   "d": "2026-10-16",
-   "score": 96,
-   "ai": 0
-  },
   {
    "d": "2026-10-17",
    "score": 96,
@@ -2009,6 +2004,11 @@
   },
   {
    "d": "2026-12-15",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-16",
    "score": 96,
    "ai": 0
   }
