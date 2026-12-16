@@ -91,6 +91,22 @@
     "listed": "2026-12-11",
     "id": "1201635462551227",
     "renew": "ready"
+   },
+   {
+    "t": "Black Glass Dining Set — 6 High-Back Chairs",
+    "price": 14900,
+    "status": "Active",
+    "listed": "2026-12-16",
+    "id": "1118128921204651",
+    "renew": "wait"
+   },
+   {
+    "t": "White Dressing Table with Mirror & Stool",
+    "price": 7450,
+    "status": "Active",
+    "listed": "2026-12-16",
+    "id": "5056782487882715",
+    "renew": "wait"
    }
   ]
  },
@@ -1576,14 +1592,38 @@
    "ok": true,
    "id": "1060792847032522",
    "verified": true
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-15T11:02:33.695Z",
+   "p": "FAV-002",
+   "title": "Black Glass Dining Set — 6 High-Back Chairs",
+   "price": 14900,
+   "ok": true,
+   "id": "1118128921204651",
+   "verified": true
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-15T11:03:01.740Z",
+   "p": "FAV-003",
+   "title": "Dining Set Collection — 5 Designs, 6 Chairs",
+   "price": 12600,
+   "ok": false,
+   "why": "couldn't pick the category"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-15T11:03:34.505Z",
+   "p": "FAV-009",
+   "title": "White Dressing Table with Mirror & Stool",
+   "price": 7450,
+   "ok": true,
+   "id": "5056782487882715",
+   "verified": true
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-15",
-   "kind": "scan",
-   "n": 5
-  },
   {
    "d": "2026-10-16",
    "kind": "scan",
@@ -2187,6 +2227,12 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
+  },
+  {
+   "d": "2026-12-16",
+   "kind": "list",
+   "tried": 3,
+   "ok": 2
   }
  ],
  "skip": []
