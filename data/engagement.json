@@ -4754,7 +4754,7 @@
    "commented": [],
    "title": "Facebook",
    "checked": "2026-12-16",
-   "likes": 22
+   "likes": 24
   },
   "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02bWQ4mRMpCnyRN4cMs9ZyMKUTYjjRbzJjqpnUCG64gySciV1B48vVsmig2EzJFaQal": {
    "net": "fb",
@@ -4763,7 +4763,7 @@
    "commented": [],
    "title": "Facebook",
    "checked": "2026-12-16",
-   "likes": 22
+   "likes": 24
   }
  },
  "runs": [
@@ -8366,6 +8366,21 @@
    "followers": null,
    "stopped": null,
    "commenting": true
+  },
+  {
+   "d": "2026-12-16",
+   "t": "2026-12-16T11:09:53.381Z",
+   "net": "fb",
+   "mode": "reply",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 562,
+   "stopped": null,
+   "commenting": false
   }
  ],
  "liked": {}
