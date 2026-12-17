@@ -103,6 +103,22 @@
     "id": "1749043610081401",
     "renew": "wait",
     "next": "2026-12-23"
+   },
+   {
+    "t": "L-Shaped Sectional Sofa — Grey Fabric",
+    "price": 15500,
+    "status": "Active",
+    "listed": "2026-12-17",
+    "id": "990889683864165",
+    "renew": "wait"
+   },
+   {
+    "t": "Student Desk & Chair Set for SHS and Tertiary Students",
+    "price": 650,
+    "status": "Active",
+    "listed": "2026-12-17",
+    "id": "1838224350813108",
+    "renew": "wait"
    }
   ]
  },
@@ -1647,16 +1663,38 @@
    "ok": true,
    "id": "1469350515178347",
    "verified": true
+  },
+  {
+   "d": "2026-12-17",
+   "t": "2026-12-17T15:11:00.632Z",
+   "p": "FAV-010",
+   "title": "Wardrobe — 4-Door with Top Cabinets",
+   "price": 9800,
+   "ok": false,
+   "why": "the Publish button stayed off"
+  },
+  {
+   "d": "2026-12-17",
+   "t": "2026-12-17T15:11:47.911Z",
+   "p": "FAV-011",
+   "title": "L-Shaped Sectional Sofa — Grey Fabric",
+   "price": 15500,
+   "ok": true,
+   "id": "990889683864165",
+   "verified": true
+  },
+  {
+   "d": "2026-12-17",
+   "t": "2026-12-17T15:12:39.847Z",
+   "p": "FAV-014",
+   "title": "Student Desk & Chair Set for SHS and Tertiary Students",
+   "price": 650,
+   "ok": true,
+   "id": "1838224350813108",
+   "verified": true
   }
  ],
  "runs": [
-  {
-   "d": "2026-10-17",
-   "kind": "list",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
-  },
   {
    "d": "2026-10-17",
    "kind": "list",
@@ -2257,6 +2295,12 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
+  },
+  {
+   "d": "2026-12-17",
+   "kind": "list",
+   "tried": 3,
+   "ok": 2
   }
  ],
  "skip": []
