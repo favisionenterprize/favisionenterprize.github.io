@@ -27081,13 +27081,6 @@
  "runs": [
   {
    "d": "2026-10-26",
-   "t": "2026-10-26T04:48:12.153Z",
-   "kind": "declines",
-   "found": 1,
-   "left": 1
-  },
-  {
-   "d": "2026-10-26",
    "t": "2026-10-26T04:48:30.425Z",
    "kind": "post",
    "tried": 1,
@@ -28551,6 +28544,14 @@
    "tried": 33,
    "ok": 0,
    "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-17",
+   "t": "2026-12-17T15:09:13.455Z",
+   "kind": "renew",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "No listings found on Your listings. Make sure Facebook is on your personal profile."
   }
  ],
  "renewLog": [
@@ -30294,129 +30295,8 @@
   }
  },
  "selling": {
-  "d": "2026-12-16",
-  "cards": [
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "1.2 m Office Desk with Drawer Unit",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "none": "2026-12-16"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "none": "2026-12-16"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "none": "2026-12-16"
-   },
-   {
-    "t": "White Dressing Table with Mirror & Stool",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "1.2 m Office Desk with Drawer Unit",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Executive Director Chair — Leather, High Back",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "Red Glass Dining Set — 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "Student Desk Chair Set — Senior High to Tertiary Level",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-18"
-   },
-   {
-    "t": "White Foldable Chair — Black Frame, Handle Slot",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "White Foldable Table — 4-Seater (4ft, Black Frame)",
-    "listed": "2026-12-15",
-    "status": "Active",
-    "next": "2026-12-23"
-   }
-  ]
+  "d": "2026-12-17",
+  "cards": []
  },
  "switches": [
   {
