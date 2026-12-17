@@ -46,7 +46,7 @@
    "mode": "check"
   },
   "x": {
-   "d": "2026-12-16",
+   "d": "2026-12-17",
    "link": null,
    "pinned": null,
    "linkOk": false,
@@ -257,6 +257,13 @@
    "net": "fb",
    "mode": "check",
    "linkOk": true,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-17",
+   "net": "x",
+   "mode": "check",
+   "linkOk": false,
    "pinOk": false
   }
  ]
