@@ -19,7 +19,7 @@
  },
  "status": {
   "fb": {
-   "d": "2026-12-16",
+   "d": "2026-12-17",
    "link": "favisionenterprize.github.io",
    "pinned": null,
    "linkOk": true,
@@ -250,6 +250,13 @@
    "net": "tiktok",
    "mode": "check",
    "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-17",
+   "net": "fb",
+   "mode": "check",
+   "linkOk": true,
    "pinOk": false
   }
  ]
