@@ -26642,6 +26642,186 @@
    "ok": true,
    "now": true,
    "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:13:58.347Z",
+   "p": "FAV-014",
+   "g": "285611138275253",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:15:39.367Z",
+   "p": "FAV-014",
+   "g": "1975160819167662",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:17:07.240Z",
+   "p": "FAV-014",
+   "g": "787452305502414",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:18:48.853Z",
+   "p": "FAV-014",
+   "g": "3181026908875319",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:19:22.780Z",
+   "p": "FAV-014",
+   "g": "168501488530940",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:20:29.264Z",
+   "p": "FAV-014",
+   "g": "5776187982432704",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:21:38.447Z",
+   "p": "FAV-014",
+   "g": "1072968880446114",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:22:15.740Z",
+   "p": "FAV-014",
+   "g": "994294944651709",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:22:50.024Z",
+   "p": "FAV-014",
+   "g": "1970960283192358",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:23:32.658Z",
+   "p": "FAV-014",
+   "g": "844551130151838",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:24:04.358Z",
+   "p": "FAV-014",
+   "g": "623991632878878",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:24:41.849Z",
+   "p": "FAV-014",
+   "g": "696771508578709",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:25:24.215Z",
+   "p": "FAV-014",
+   "g": "826857985971431",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:25:58.325Z",
+   "p": "FAV-014",
+   "g": "1259653675134784",
+   "ok": false,
+   "now": true,
+   "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:26:30.386Z",
+   "p": "FAV-014",
+   "g": "422393365742077",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:27:02.374Z",
+   "p": "FAV-014",
+   "g": "471810477844143",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:27:48.924Z",
+   "p": "FAV-014",
+   "g": "762030653930746",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:28:28.286Z",
+   "p": "FAV-014",
+   "g": "1252483865489228",
+   "ok": false,
+   "now": true,
+   "why": "Post box didn't open"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:29:00.055Z",
+   "p": "FAV-014",
+   "g": "772954023504572",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-17T15:29:33.876Z",
+   "p": "FAV-014",
+   "g": "3672347562847572",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
   }
  ],
  "resets": {},
@@ -27088,14 +27268,6 @@
   "FAV-041": "2026-12-16T12:12:18.070Z"
  },
  "runs": [
-  {
-   "d": "2026-10-26",
-   "t": "2026-10-26T18:13:03.239Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
-  },
   {
    "d": "2026-10-26",
    "t": "2026-10-26T18:15:08.255Z",
@@ -28561,6 +28733,13 @@
    "kind": "post",
    "tried": 1,
    "ok": 1
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:29:07.571Z",
+   "kind": "post",
+   "tried": 20,
+   "ok": 12
   }
  ],
  "renewLog": [
