@@ -1391,7 +1391,7 @@
     "mode": "set"
    },
    "DhAcTjHJOjg": {
-    "d": "2026-12-16",
+    "d": "2026-12-18",
     "ok": false,
     "why": "Instagram didn't confirm the save",
     "mode": "set"
@@ -1466,6 +1466,12 @@
     "d": "2026-12-17",
     "ok": false,
     "why": "Instagram didn't confirm the save",
+    "mode": "set"
+   },
+   "DhAcnqZhI6i": {
+    "d": "2026-12-18",
+    "ok": false,
+    "why": "the caption box didn't open",
     "mode": "set"
    }
   }
@@ -3452,6 +3458,15 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "more": 2
+  },
+  {
+   "d": "2026-12-18",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 2,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4"
   }
  ]
 }
