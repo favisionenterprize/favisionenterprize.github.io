@@ -410,6 +410,11 @@
    "d": "2026-12-17",
    "net": "x",
    "n": 298
+  },
+  {
+   "d": "2026-12-18",
+   "net": "fb",
+   "n": 563
   }
  ],
  "posts": {
@@ -8465,6 +8470,21 @@
    "thanked": 0,
    "followers": 298,
    "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:50:07.153Z",
+   "net": "fb",
+   "mode": "stats",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 563,
+   "stopped": "No posts found on your Facebook profile.",
    "commenting": true
   }
  ],
