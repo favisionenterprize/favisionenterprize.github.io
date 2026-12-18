@@ -14743,16 +14743,81 @@
    "p": "FAV-011",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:50:10.648Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-014",
+   "p": "FAV-014",
+   "ok": true,
+   "why": "joe mettle: only tracks used lately · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:51:13.694Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-030",
+   "p": "FAV-030",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:52:17.109Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-011",
+   "p": "FAV-011",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:53:20.391Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-007",
+   "p": "FAV-007",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:54:18.094Z",
+   "net": "tiktok",
+   "k": "christmas:presence:fav-008",
+   "p": "FAV-008",
+   "ok": true,
+   "why": "joe mettle: only tracks used lately · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:55:22.553Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-002",
+   "p": "FAV-002",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:56:26.875Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-028",
+   "p": "FAV-028",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:57:28.617Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-010",
+   "p": "FAV-010",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T12:04:22.180Z",
-   "kind": "x",
-   "tried": 2,
-   "ok": 0
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T12:05:52.256Z",
@@ -16180,6 +16245,13 @@
    "kind": "x",
    "tried": 7,
    "ok": 0
+  },
+  {
+   "d": "2026-12-18",
+   "t": "2026-12-18T11:57:42.484Z",
+   "kind": "tiktok",
+   "tried": 8,
+   "ok": 8
   }
  ]
 }
