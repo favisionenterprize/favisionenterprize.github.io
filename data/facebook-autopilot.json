@@ -27318,14 +27318,6 @@
  "runs": [
   {
    "d": "2026-10-26",
-   "t": "2026-10-26T18:17:06.423Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
-  },
-  {
-   "d": "2026-10-26",
    "t": "2026-10-26T18:19:28.985Z",
    "kind": "post",
    "tried": 1,
@@ -28788,79 +28780,16 @@
    "kind": "post",
    "tried": 1,
    "ok": 0
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:23:18.081Z",
+   "kind": "renew",
+   "tried": 10,
+   "ok": 2
   }
  ],
  "renewLog": [
-  {
-   "d": "2026-11-10",
-   "t": "White Dressing Table with Mirror & Stool",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Rotatrim A4 paper",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Sets with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Secretary Chair",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Sofa",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set with Chairs",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Strong 💪 Centre table",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
-  {
-   "d": "2026-11-10",
-   "t": "Dinning Set",
-   "listed": "2026-10-31",
-   "ok": false,
-   "why": "Next renewal in 6 days"
-  },
   {
    "d": "2026-11-10",
    "t": "Secretary Chair",
@@ -30137,6 +30066,74 @@
    "t": "Kavukçu Wheat Flour — 50kg Baking Flour",
    "listed": "2026-12-15",
    "ok": true
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-12-16",
+   "ok": false,
+   "why": "Next renewal in 5 days"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Black Glass Dining Set — 6 High-Back Chairs",
+   "listed": "2026-12-16",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "1.2 m Office Desk with Drawer Unit",
+   "listed": "2026-12-16",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Mesh Secretary Chair — Ergonomic Swivel",
+   "listed": "2026-12-16",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+   "listed": "2026-12-16",
+   "ok": false,
+   "why": "No Renew option"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Student Desk & Chair Set for SHS and Tertiary Students",
+   "listed": "2026-12-17",
+   "ok": false,
+   "why": "Next renewal in 6 days"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "L-Shaped Sectional Sofa — Grey Fabric",
+   "listed": "2026-12-17",
+   "ok": false,
+   "why": "Next renewal in 6 days"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "White Dressing Table with Mirror & Stool",
+   "listed": "2026-12-17",
+   "ok": false,
+   "why": "Next renewal in 4 days"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "1.2 m Office Desk with Drawer Unit",
+   "listed": "2026-12-17",
+   "ok": true
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Mesh Secretary Chair — Ergonomic Swivel",
+   "listed": "2026-12-17",
+   "ok": true
   }
  ],
  "relay": {
@@ -30531,8 +30528,69 @@
   }
  },
  "selling": {
-  "d": "2026-12-17",
-  "cards": []
+  "d": "2026-12-19",
+  "cards": [
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "listed": "2026-12-16",
+    "status": "Active",
+    "next": "2026-12-24"
+   },
+   {
+    "t": "Black Glass Dining Set — 6 High-Back Chairs",
+    "listed": "2026-12-16",
+    "status": "Active",
+    "next": "2026-12-23"
+   },
+   {
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "listed": "2026-12-16",
+    "status": "Active",
+    "none": "2026-12-19"
+   },
+   {
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "listed": "2026-12-16",
+    "status": "Active",
+    "none": "2026-12-19"
+   },
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "listed": "2026-12-16",
+    "status": "Active",
+    "none": "2026-12-19"
+   },
+   {
+    "t": "Student Desk & Chair Set for SHS and Tertiary Students",
+    "listed": "2026-12-17",
+    "status": "Active",
+    "next": "2026-12-25"
+   },
+   {
+    "t": "L-Shaped Sectional Sofa — Grey Fabric",
+    "listed": "2026-12-17",
+    "status": "Active",
+    "next": "2026-12-25"
+   },
+   {
+    "t": "White Dressing Table with Mirror & Stool",
+    "listed": "2026-12-17",
+    "status": "Active",
+    "next": "2026-12-23"
+   },
+   {
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "listed": "2026-12-17",
+    "status": "Active",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Mesh Secretary Chair — Ergonomic Swivel",
+    "listed": "2026-12-17",
+    "status": "Active",
+    "next": "2026-12-26"
+   }
+  ]
  },
  "switches": [
   {
