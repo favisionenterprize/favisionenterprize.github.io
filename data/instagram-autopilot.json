@@ -5992,13 +5992,6 @@
  "runs": [
   {
    "d": "2026-10-27",
-   "t": "2026-10-27T19:03:13.503Z",
-   "kind": "ig",
-   "tried": 1,
-   "ok": 0
-  },
-  {
-   "d": "2026-10-27",
    "t": "2026-10-27T19:03:26.588Z",
    "kind": "ig",
    "tried": 1,
@@ -7453,6 +7446,14 @@
   {
    "d": "2026-12-19",
    "t": "2026-12-19T04:22:36.102Z",
+   "kind": "ig",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Instagram is logged in to a different account. Switch to @favisionent, then tap Run again."
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T11:32:16.350Z",
    "kind": "ig",
    "tried": 0,
    "ok": 0,
