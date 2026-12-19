@@ -27450,6 +27450,15 @@
    "ok": false,
    "now": true,
    "why": "Not a member of this group"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T12:15:51.358Z",
+   "p": "FAV-004",
+   "g": "page",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
   }
  ],
  "resets": {},
@@ -27901,14 +27910,6 @@
   "FAV-004": "2026-12-19T04:05:27.947Z"
  },
  "runs": [
-  {
-   "d": "2026-10-29",
-   "t": "2026-10-29T06:41:40.004Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
-  },
   {
    "d": "2026-10-31",
    "t": "2026-10-31T01:59:39.051Z",
@@ -29374,6 +29375,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T12:16:11.480Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 0
   }
  ],
  "renewLog": [
