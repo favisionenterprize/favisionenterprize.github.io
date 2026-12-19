@@ -2754,13 +2754,52 @@
    "platform": "tiktok",
    "d": "2026-12-18",
    "t": "2026-12-18T11:57:50.135Z"
+  },
+  {
+   "name": "Hillsong Worship & Darlene Zschech",
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z",
+   "fav": "Hillsong Worship",
+   "found": true
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z"
+  },
+  {
+   "fav": "don meon",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z"
+  },
+  {
+   "fav": "william mc dowell",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z"
+  },
+  {
+   "fav": "micheal w smith",
+   "found": false,
+   "platform": "tiktok",
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:14.489Z"
   }
  ],
  "notes": [
-  {
-   "d": "2026-12-11",
-   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
-  },
   {
    "d": "2026-12-11",
    "text": "couldn't read the Creative Center song list"
@@ -2972,6 +3011,11 @@
   {
    "d": "2026-12-19",
    "text": "no Instagram audio seen on Reels"
+  },
+  {
+   "d": "2026-12-19",
+   "platform": "tiktok",
+   "text": "7 posts went out without a sound"
   }
  ]
 }
