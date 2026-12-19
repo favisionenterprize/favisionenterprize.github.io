@@ -173,7 +173,8 @@
    "added": "2026-10-23",
    "members": 30000,
    "source": "autopilot",
-   "active": true
+   "active": false,
+   "off_why": "Couldn't find the post box"
   },
   {
    "id": "287708489529311",
@@ -26873,6 +26874,402 @@
    "g": "283589913691501",
    "ok": false,
    "why": "an unexpected confirmation (“Alexander Awuku F.A Vision Enterprise Fa Vision Furnitures See all profiles Meta Business Suite Sett”) that wasn't started by our step"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:05:32.718Z",
+   "p": "FAV-002",
+   "g": "516679296673025",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:06:17.434Z",
+   "p": "FAV-002",
+   "g": "1166899307145476",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:07:05.072Z",
+   "p": "FAV-002",
+   "g": "623981551575192",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:07:49.824Z",
+   "p": "FAV-002",
+   "g": "444635012242059",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:08:12.951Z",
+   "p": "FAV-002",
+   "g": "264559953895459",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:08:35.602Z",
+   "p": "FAV-002",
+   "g": "717976401601485",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:09:02.406Z",
+   "p": "FAV-002",
+   "g": "328463177191460",
+   "ok": false,
+   "now": true,
+   "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:09:47.809Z",
+   "p": "FAV-002",
+   "g": "838348073702031",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:10:11.259Z",
+   "p": "FAV-002",
+   "g": "768106223731259",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:10:42.497Z",
+   "p": "FAV-002",
+   "g": "492106280882193",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:11:04.875Z",
+   "p": "FAV-002",
+   "g": "546213353030012",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:11:54.427Z",
+   "p": "FAV-002",
+   "g": "608613119641620",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:12:40.335Z",
+   "p": "FAV-002",
+   "g": "324514989124170",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:13:26.228Z",
+   "p": "FAV-002",
+   "g": "574413890571353",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:14:17.229Z",
+   "p": "FAV-002",
+   "g": "1329039178112947",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:15:00.357Z",
+   "p": "FAV-002",
+   "g": "3985694091681437",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:15:23.118Z",
+   "p": "FAV-002",
+   "g": "169536492639468",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:15:47.963Z",
+   "p": "FAV-002",
+   "g": "lovenestconversation",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:16:10.571Z",
+   "p": "FAV-002",
+   "g": "920644089831054",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:16:57.836Z",
+   "p": "FAV-002",
+   "g": "1541892856113465",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:17:22.428Z",
+   "p": "FAV-002",
+   "g": "1941987276037055",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:18:06.598Z",
+   "p": "FAV-002",
+   "g": "341270703617649",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:18:28.159Z",
+   "p": "FAV-002",
+   "g": "1661160657911128",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:18:51.571Z",
+   "p": "FAV-002",
+   "g": "globalyogacommunity",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:19:18.399Z",
+   "p": "FAV-002",
+   "g": "646472056138824",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:19:41.657Z",
+   "p": "FAV-002",
+   "g": "yogaforbeginner",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:20:28.329Z",
+   "p": "FAV-002",
+   "g": "543018068696925",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:21:13.218Z",
+   "p": "FAV-002",
+   "g": "470515769653849",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:22:56.461Z",
+   "p": "FAV-002",
+   "g": "542555641831285",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:25:28.944Z",
+   "p": "FAV-002",
+   "g": "yogameditationsworld",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:26:16.445Z",
+   "p": "FAV-002",
+   "g": "658778803622704",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:27:12.859Z",
+   "p": "FAV-002",
+   "g": "2030712660770111",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:27:58.568Z",
+   "p": "FAV-002",
+   "g": "38047408226",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:28:48.823Z",
+   "p": "FAV-002",
+   "g": "806815676701287",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:29:19.581Z",
+   "p": "FAV-002",
+   "g": "yogameditations",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:29:43.809Z",
+   "p": "FAV-002",
+   "g": "815644013693086",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:30:08.123Z",
+   "p": "FAV-002",
+   "g": "535225393675102",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:30:53.705Z",
+   "p": "FAV-002",
+   "g": "yogacentre",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:31:16.237Z",
+   "p": "FAV-002",
+   "g": "YogaWithMasterAvi",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:31:38.046Z",
+   "p": "FAV-002",
+   "g": "hongkongfoodies",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:26.140Z",
+   "p": "FAV-002",
+   "g": "774721909803495",
+   "ok": true,
+   "now": true,
+   "why": "first comment not added (post not found)"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:47.903Z",
+   "p": "FAV-002",
+   "g": "expathongkong",
+   "ok": true,
+   "now": true,
+   "why": "Waiting for admin approval"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:34:08.965Z",
+   "p": "FAV-002",
+   "g": "1815408142089205",
+   "ok": false,
+   "now": true,
+   "why": "Facebook didn't confirm the post"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:35:31.288Z",
+   "p": "FAV-002",
+   "g": "382413244540323",
+   "ok": false,
+   "now": true,
+   "why": "We limit how often"
   }
  ],
  "resets": {},
@@ -27324,13 +27721,6 @@
   "FAV-004": "2026-12-19T04:05:27.947Z"
  },
  "runs": [
-  {
-   "d": "2026-10-27",
-   "t": "2026-10-27T07:29:04.195Z",
-   "kind": "post",
-   "tried": 10,
-   "ok": 8
-  },
   {
    "d": "2026-10-29",
    "t": "2026-10-29T04:45:56.561Z",
@@ -28796,6 +29186,14 @@
    "tried": 1,
    "ok": 0,
    "stopped": "Facebook showed \"an unexpected confirmation (“Alexander Awuku F.A Vision Enterprise Fa Vision Furnitures See all profiles Meta Business Suite Sett”) that wasn't started by our step\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:35:44.351Z",
+   "kind": "post",
+   "tried": 44,
+   "ok": 40,
+   "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
   }
  ],
  "renewLog": [
