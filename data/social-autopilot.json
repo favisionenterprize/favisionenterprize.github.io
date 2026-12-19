@@ -14878,16 +14878,80 @@
    "p": "FAV-037",
    "ok": false,
    "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:24:11.540Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-014-classroom-features",
+   "p": "FAV-014",
+   "ok": true,
+   "why": "joe mettle: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:25:18.875Z",
+   "net": "tiktok",
+   "k": "christmas:ad:fav-001",
+   "p": "FAV-001",
+   "ok": true,
+   "why": "Hillsong Worship: the picker closed before the song was added · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:26:30.703Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-034",
+   "p": "FAV-034",
+   "ok": true,
+   "why": "posted (TikTok opened Posts) · artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:27:38.209Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-002",
+   "p": "FAV-002",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:28:46.060Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-008",
+   "p": "FAV-008",
+   "ok": true
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:29:34.701Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-020",
+   "p": "FAV-020",
+   "ok": true,
+   "why": "artist not available in picker: don meon · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:30:44.575Z",
+   "net": "tiktok",
+   "k": "christmas:tile:fav-006",
+   "p": "FAV-006",
+   "ok": true,
+   "why": "artist not available in picker: william mc dowell · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:31:51.630Z",
+   "net": "tiktok",
+   "k": "christmas:box:FAV-003",
+   "p": "FAV-003",
+   "ok": true,
+   "why": "artist not available in picker: micheal w smith · no sound"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T12:06:20.599Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T13:04:04.033Z",
@@ -16316,6 +16380,13 @@
    "tried": 7,
    "ok": 0,
    "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Your Home Timeline Go”\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:32:06.825Z",
+   "kind": "tiktok",
+   "tried": 8,
+   "ok": 8
   }
  ]
 }
