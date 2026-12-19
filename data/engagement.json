@@ -8692,6 +8692,21 @@
    "followers": null,
    "stopped": "No posts found on your X profile.",
    "commenting": true
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T15:59:10.954Z",
+   "net": "ig",
+   "mode": "stats",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": null,
+   "stopped": "No posts found on your Instagram profile.",
+   "commenting": true
   }
  ],
  "liked": {}
