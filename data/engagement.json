@@ -456,8 +456,8 @@
    "url": "https://www.facebook.com/FaVisionEnterprise/videos/442786224559428/",
    "first": "2026-10-13",
    "commented": [],
-   "title": "Facebook",
-   "checked": "2026-12-16",
+   "title": "(20+) Facebook",
+   "checked": "2026-12-19",
    "likes": 1,
    "comments": 1,
    "views": 142
@@ -4787,6 +4787,22 @@
    "title": "Facebook",
    "checked": "2026-12-16",
    "likes": 24
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02xXd28wn9svEXZru68BRKc1uvkoJZ24BPSUfBoVPBpNnCygpZVFUoMGS8LvQBhrtVl": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid02xXd28wn9svEXZru68BRKc1uvkoJZ24BPSUfBoVPBpNnCygpZVFUoMGS8LvQBhrtVl",
+   "first": "2026-12-19",
+   "commented": [],
+   "title": "(20+) Facebook",
+   "checked": "2026-12-19"
+  },
+  "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0XnbsZ7TiY3feArnSaZAUJAEou58fpe1s8hivThvQDVt2Agbtv9w3SseW59ZDSp9sl": {
+   "net": "fb",
+   "url": "https://www.facebook.com/FaVisionEnterprise/posts/pfbid0XnbsZ7TiY3feArnSaZAUJAEou58fpe1s8hivThvQDVt2Agbtv9w3SseW59ZDSp9sl",
+   "first": "2026-12-19",
+   "commented": [],
+   "title": "(20+) Tertiary Student Desk is available. Hurry... - F.A Vision Enterprise",
+   "checked": "2026-12-19"
   }
  },
  "runs": [
@@ -8567,6 +8583,21 @@
    "invited": 0,
    "thanked": 0,
    "followers": null,
+   "stopped": null,
+   "commenting": true
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T12:16:51.450Z",
+   "net": "fb",
+   "mode": "stats",
+   "posts": 3,
+   "checked": 3,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": 563,
    "stopped": null,
    "commenting": true
   }
