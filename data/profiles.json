@@ -37,7 +37,7 @@
    "mode": "check"
   },
   "tiktok": {
-   "d": "2026-12-16",
+   "d": "2026-12-19",
    "link": null,
    "pinned": null,
    "linkOk": false,
@@ -318,6 +318,13 @@
   {
    "d": "2026-12-19",
    "net": "ig",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-19",
+   "net": "tiktok",
    "mode": "check",
    "linkOk": false,
    "pinOk": false
