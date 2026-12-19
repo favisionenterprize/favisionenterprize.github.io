@@ -14815,16 +14815,72 @@
    "p": "FAV-010",
    "ok": true,
    "why": "artist not available in picker: micheal w smith · no sound"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:22:26.824Z",
+   "net": "x",
+   "k": "christmas:tile:fav-014",
+   "p": "FAV-014",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:23:05.293Z",
+   "net": "x",
+   "k": "christmas:box:FAV-009",
+   "p": "FAV-009",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:23:42.697Z",
+   "net": "x",
+   "k": "christmas:presence:fav-004",
+   "p": "FAV-004",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:24:20.516Z",
+   "net": "x",
+   "k": "christmas:box:FAV-042",
+   "p": "FAV-042",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:25:01.734Z",
+   "net": "x",
+   "k": "christmas:ad:fav-010",
+   "p": "FAV-010",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:25:39.346Z",
+   "net": "x",
+   "k": "christmas:box:FAV-001",
+   "p": "FAV-001",
+   "ok": false,
+   "why": "Couldn't find X's post box"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:26:15.878Z",
+   "net": "x",
+   "k": "christmas:box:FAV-037",
+   "p": "FAV-037",
+   "ok": false,
+   "why": "Couldn't find X's post box"
   }
  ],
  "runs": [
-  {
-   "d": "2026-11-07",
-   "t": "2026-11-07T12:05:52.256Z",
-   "kind": "tiktok",
-   "tried": 1,
-   "ok": 1
-  },
   {
    "d": "2026-11-07",
    "t": "2026-11-07T12:06:20.599Z",
@@ -16252,6 +16308,14 @@
    "kind": "tiktok",
    "tried": 8,
    "ok": 8
+  },
+  {
+   "d": "2026-12-19",
+   "t": "2026-12-19T04:26:54.061Z",
+   "kind": "x",
+   "tried": 7,
+   "ok": 0,
+   "stopped": "X showed \"payment / subscription: “Home Explore Notifications Chat Grok Profile More Post FA Vision Enterprise @FaVisionEnt Home Post Your Home Timeline Go”\". Nothing more was posted."
   }
  ]
 }
