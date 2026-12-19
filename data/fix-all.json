@@ -1689,13 +1689,6 @@
  "runs": [
   {
    "d": "2026-11-06",
-   "kind": "scan",
-   "net": "ig",
-   "n": 12,
-   "v": "2026-10-15.4"
-  },
-  {
-   "d": "2026-11-06",
    "kind": "fxfix",
    "net": "ig",
    "tried": 5,
@@ -3509,6 +3502,16 @@
    "ok": 0,
    "skip": 0,
    "v": "2026-10-15.4"
+  },
+  {
+   "d": "2026-12-19",
+   "kind": "mkedit",
+   "net": "mk",
+   "tried": 0,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4",
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile, then try again."
   }
  ]
 }
