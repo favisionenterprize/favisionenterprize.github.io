@@ -1391,7 +1391,7 @@
     "mode": "set"
    },
    "DhAcTjHJOjg": {
-    "d": "2026-12-19",
+    "d": "2026-12-20",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
@@ -1451,25 +1451,25 @@
     "mode": "set"
    },
    "DhDdsQqhrlS": {
-    "d": "2026-12-19",
+    "d": "2026-12-20",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
    },
    "DhDdnf_BvLw": {
-    "d": "2026-12-19",
+    "d": "2026-12-20",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
    },
    "DhAjeF2hq3n": {
-    "d": "2026-12-19",
+    "d": "2026-12-20",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
    },
    "DhAcnqZhI6i": {
-    "d": "2026-12-19",
+    "d": "2026-12-20",
     "ok": false,
     "why": "no “More options” button on the post",
     "mode": "set"
@@ -1687,16 +1687,6 @@
   }
  },
  "runs": [
-  {
-   "d": "2026-11-06",
-   "kind": "fxfix",
-   "net": "ig",
-   "tried": 5,
-   "ok": 0,
-   "skip": 0,
-   "v": "2026-10-15.4",
-   "more": 2
-  },
   {
    "d": "2026-11-06",
    "kind": "fxfix",
@@ -3512,6 +3502,15 @@
    "skip": 0,
    "v": "2026-10-15.4",
    "more": 5
+  },
+  {
+   "d": "2026-12-20",
+   "kind": "fxfix",
+   "net": "ig",
+   "tried": 5,
+   "ok": 0,
+   "skip": 0,
+   "v": "2026-10-15.4"
   }
  ]
 }
