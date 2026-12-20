@@ -28,7 +28,7 @@
    "mode": "check"
   },
   "ig": {
-   "d": "2026-12-19",
+   "d": "2026-12-20",
    "link": null,
    "pinned": null,
    "linkOk": false,
@@ -360,6 +360,13 @@
   {
    "d": "2026-12-20",
    "net": "x",
+   "mode": "check",
+   "linkOk": false,
+   "pinOk": false
+  },
+  {
+   "d": "2026-12-20",
+   "net": "ig",
    "mode": "check",
    "linkOk": false,
    "pinOk": false
