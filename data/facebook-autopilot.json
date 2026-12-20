@@ -27475,6 +27475,14 @@
    "ok": false,
    "now": true,
    "why": "Couldn't find the post box"
+  },
+  {
+   "d": "2026-12-20",
+   "t": "2026-12-20T01:49:39.917Z",
+   "p": "FAV-010",
+   "g": "GhanaDaily",
+   "ok": true,
+   "why": "first comment not added (post not found)"
   }
  ],
  "resets": {},
@@ -27926,13 +27934,6 @@
   "FAV-004": "2026-12-19T04:05:27.947Z"
  },
  "runs": [
-  {
-   "d": "2026-10-31",
-   "t": "2026-10-31T02:24:40.853Z",
-   "kind": "post",
-   "tried": 1,
-   "ok": 0
-  },
   {
    "d": "2026-10-31",
    "t": "2026-10-31T02:27:32.504Z",
@@ -29397,6 +29398,13 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then tap Renew again."
+  },
+  {
+   "d": "2026-12-20",
+   "t": "2026-12-20T01:50:00.984Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 1
   }
  ],
  "renewLog": [
