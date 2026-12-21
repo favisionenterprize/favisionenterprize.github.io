@@ -8821,6 +8821,21 @@
    "followers": 563,
    "stopped": "Stopped by you.",
    "commenting": false
+  },
+  {
+   "d": "2026-12-21",
+   "t": "2026-12-21T11:01:01.332Z",
+   "net": "ig",
+   "mode": "reply",
+   "posts": 0,
+   "checked": 0,
+   "commented": 0,
+   "replied": 0,
+   "invited": 0,
+   "thanked": 0,
+   "followers": null,
+   "stopped": "No posts found on your Instagram profile.",
+   "commenting": false
   }
  ],
  "liked": {}
