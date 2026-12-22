@@ -28647,6 +28647,15 @@
    "ok": false,
    "now": true,
    "why": "We limit how often"
+  },
+  {
+   "d": "2026-12-22",
+   "t": "2026-12-22T02:50:28.050Z",
+   "p": "FAV-025",
+   "g": "658778803622704",
+   "ok": false,
+   "now": true,
+   "why": "We limit how often"
   }
  ],
  "resets": {},
@@ -29098,14 +29107,6 @@
   "FAV-004": "2026-12-19T04:05:27.947Z"
  },
  "runs": [
-  {
-   "d": "2026-10-31",
-   "t": "2026-10-31T02:46:02.492Z",
-   "kind": "renew",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook showed \"an unexpected confirmation (“F.A Vision Enterprise Alexander Awuku Fa Vision Furnitures See all profiles Meta Business Suite Sett”) that wasn't started by our step\". Renewing stopped."
-  },
   {
    "d": "2026-10-31",
    "t": "2026-10-31T02:49:18.367Z",
@@ -30569,6 +30570,14 @@
    "kind": "post",
    "tried": 128,
    "ok": 108,
+   "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
+  },
+  {
+   "d": "2026-12-22",
+   "t": "2026-12-22T02:50:50.398Z",
+   "kind": "post",
+   "tried": 1,
+   "ok": 0,
    "stopped": "Facebook showed \"We limit how often\". Nothing more was posted."
   }
  ],
