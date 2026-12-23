@@ -1,6 +1,6 @@
 {
- "d": "2026-12-22",
- "t": "2026-12-22T10:11:35.965Z",
+ "d": "2026-12-23",
+ "t": "2026-12-23T11:32:27.151Z",
  "settings": {
   "artists_first": true,
   "artists": [
@@ -2803,20 +2803,6 @@
  "notes": [
   {
    "d": "2026-12-14",
-   "text": "couldn't read the Creative Center song list"
-  },
-  {
-   "d": "2026-12-14",
-   "platform": "tiktok",
-   "text": "2 posts went out without a sound"
-  },
-  {
-   "d": "2026-12-14",
-   "platform": "tiktok",
-   "text": "1 post went out without a sound"
-  },
-  {
-   "d": "2026-12-14",
    "platform": "tiktok",
    "text": "1 post went out without a sound"
   },
@@ -3011,6 +2997,18 @@
   },
   {
    "d": "2026-12-22",
+   "text": "no Instagram audio seen on Reels"
+  },
+  {
+   "d": "2026-12-23",
+   "text": "no 'Approved for business use' filter seen: check the sounds are in TikTok's Commercial Music Library"
+  },
+  {
+   "d": "2026-12-23",
+   "text": "couldn't read the Creative Center song list"
+  },
+  {
+   "d": "2026-12-23",
    "text": "no Instagram audio seen on Reels"
   }
  ]
