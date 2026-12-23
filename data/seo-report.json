@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T08:45:54Z",
+ "generated": "2026-12-23T08:42:21Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -1317,7 +1317,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.6,
+      "secs": 0.7,
       "keywords": []
      },
      {
@@ -1418,7 +1418,7 @@
       "kb": 3,
       "requests": 2,
       "img_no_alt": 1,
-      "secs": 0.3,
+      "secs": 0.4,
       "keywords": []
      }
     ],
@@ -1456,9 +1456,41 @@
       "whatsapp": true,
       "blog": false,
       "faq": true,
-      "kb": 367,
-      "requests": 130,
-      "img_no_alt": 27,
+      "kb": 389,
+      "requests": 134,
+      "img_no_alt": 29,
+      "secs": 0.3,
+      "keywords": []
+     },
+     {
+      "url": "https://jamilahome.com/shop/",
+      "title": true,
+      "title_len": 23,
+      "description": false,
+      "h1": 1,
+      "og": true,
+      "canonical": true,
+      "viewport": true,
+      "schema": [
+       "BreadcrumbList",
+       "EntryPoint",
+       "ImageObject",
+       "ListItem",
+       "Organization",
+       "PropertyValueSpecification",
+       "ReadAction",
+       "SearchAction",
+       "WebPage",
+       "WebSite"
+      ],
+      "phone": false,
+      "accra": true,
+      "whatsapp": true,
+      "blog": false,
+      "faq": true,
+      "kb": 292,
+      "requests": 131,
+      "img_no_alt": 37,
       "secs": 0.3,
       "keywords": []
      }
@@ -1530,7 +1562,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.7,
+      "secs": 1.8,
       "keywords": []
      },
      {
@@ -1560,7 +1592,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.9,
+      "secs": 1.8,
       "keywords": []
      },
      {
@@ -1590,7 +1622,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.9,
+      "secs": 2.0,
       "keywords": []
      }
     ],
@@ -1611,6 +1643,7 @@
      "what": "Separate category pages (sofas, beds, office…) that Google can rank one by one",
      "who": [
       "Kpogas Furniture",
+      "Jamila Home",
       "Casa Trasacco"
      ],
      "fix": "Our shop filters live behind #hash links. Product pages + the Products page ItemList are the first step."
@@ -1657,8 +1690,8 @@
      "weak": [
       "no meta description",
       "no LocalBusiness schema (address/phone for Google Maps & AI)",
-      "heavy home page (367 KB HTML, 130 files)",
-      "27 images without alt text",
+      "heavy home page (389 KB HTML, 134 files)",
+      "29 images without alt text",
       "no phone number on the home page",
       "targets none of our keywords in title/H1"
      ]
@@ -1712,11 +1745,6 @@
   "share": 0
  },
  "history": [
-  {
-   "d": "2026-10-23",
-   "score": 80,
-   "ai": 0
-  },
   {
    "d": "2026-10-24",
    "score": 80,
@@ -2009,6 +2037,11 @@
   },
   {
    "d": "2026-12-22",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-23",
    "score": 96,
    "ai": 0
   }
