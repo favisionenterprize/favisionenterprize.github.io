@@ -10,8 +10,8 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-12-19",
-  "t": "2026-12-19T04:22:52.743Z",
+  "d": "2026-12-24",
+  "t": "2026-12-24T09:59:02.705Z",
   "n": 10,
   "listings": [
    {
@@ -20,40 +20,38 @@
     "status": "Active",
     "listed": "2026-12-16",
     "id": "1188056506925521",
-    "renew": "wait",
-    "next": "2026-12-24"
-   },
-   {
-    "t": "Black Glass Dining Set — 6 High-Back Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-16",
-    "id": "1118128921204651",
-    "renew": "wait",
-    "next": "2026-12-23"
-   },
-   {
-    "t": "1.2 m Office Desk with Drawer Unit",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-16",
-    "id": "1060792847032522",
     "renew": "wait"
    },
    {
-    "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 12600,
+    "t": "Black Glass Dining Set — 6 High-Back Chairs",
+    "price": 14900,
     "status": "Active",
-    "listed": "2026-12-16",
-    "id": "4517888921795800",
+    "listed": "2026-12-15",
+    "id": "1118128921204651",
+    "renew": "wait"
+   },
+   {
+    "t": "1.2 m Office Desk with Drawer Unit",
+    "price": 4500,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1060792847032522",
     "renew": "wait"
    },
    {
     "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
     "price": 12600,
     "status": "Active",
-    "listed": "2026-12-16",
+    "listed": "2026-12-11",
     "id": "1952905952348041",
+    "renew": "wait"
+   },
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-11",
+    "id": "1498249899175013",
     "renew": "wait"
    },
    {
@@ -67,7 +65,7 @@
    },
    {
     "t": "L-Shaped Sectional Sofa — Grey Fabric",
-    "price": 650,
+    "price": 15500,
     "status": "Active",
     "listed": "2026-12-17",
     "id": "990889683864165",
@@ -76,28 +74,30 @@
    },
    {
     "t": "White Dressing Table with Mirror & Stool",
-    "price": 650,
+    "price": 7450,
     "status": "Active",
-    "listed": "2026-12-17",
+    "listed": "2026-12-15",
     "id": "5056782487882715",
     "renew": "wait",
-    "next": "2026-12-23"
+    "next": "2026-12-31"
    },
    {
     "t": "1.2 m Office Desk with Drawer Unit",
-    "price": 650,
+    "price": 4500,
     "status": "Active",
-    "listed": "2026-12-17",
+    "listed": "2026-12-11",
     "id": "1392509916148739",
-    "renew": "ready"
+    "renew": "wait",
+    "next": "2026-12-26"
    },
    {
     "t": "Mesh Secretary Chair — Ergonomic Swivel",
-    "price": 650,
+    "price": 9500,
     "status": "Active",
-    "listed": "2026-12-17",
+    "listed": "2026-12-11",
     "id": "1634258367990940",
-    "renew": "ready"
+    "renew": "wait",
+    "next": "2026-12-26"
    }
   ]
  },
@@ -1675,11 +1675,6 @@
  ],
  "runs": [
   {
-   "d": "2026-10-25",
-   "kind": "scan",
-   "n": 5
-  },
-  {
    "d": "2026-10-26",
    "kind": "list",
    "tried": 0,
@@ -2290,6 +2285,11 @@
    "tried": 0,
    "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
+  },
+  {
+   "d": "2026-12-24",
+   "kind": "scan",
+   "n": 10
   }
  ],
  "skip": []
