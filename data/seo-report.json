@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T08:42:21Z",
+ "generated": "2026-12-24T08:44:33Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -1275,7 +1275,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.6,
+      "secs": 0.3,
       "keywords": []
      },
      {
@@ -1296,7 +1296,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.6,
+      "secs": 0.3,
       "keywords": []
      },
      {
@@ -1317,7 +1317,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.7,
+      "secs": 0.3,
       "keywords": []
      },
      {
@@ -1338,7 +1338,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.6,
+      "secs": 0.3,
       "keywords": []
      }
     ],
@@ -1401,28 +1401,28 @@
     "status": "ok",
     "pages": [
      {
-      "url": "https://furniturecityghana.com/cgi-sys/suspendedpage.cgi",
-      "title": false,
-      "title_len": 0,
-      "description": false,
+      "url": "https://furniturecityghana.com/",
+      "title": true,
+      "title_len": 20,
+      "description": true,
       "h1": 1,
       "og": false,
       "canonical": false,
       "viewport": true,
       "schema": [],
       "phone": false,
-      "accra": false,
-      "whatsapp": false,
+      "accra": true,
+      "whatsapp": true,
       "blog": false,
       "faq": false,
-      "kb": 3,
-      "requests": 2,
-      "img_no_alt": 1,
-      "secs": 0.4,
+      "kb": 40,
+      "requests": 11,
+      "img_no_alt": 0,
+      "secs": 0.3,
       "keywords": []
      }
     ],
-    "sitemap": false,
+    "sitemap": null,
     "https": true
    },
    {
@@ -1459,7 +1459,7 @@
       "kb": 389,
       "requests": 134,
       "img_no_alt": 29,
-      "secs": 0.3,
+      "secs": 0.7,
       "keywords": []
      },
      {
@@ -1491,7 +1491,7 @@
       "kb": 292,
       "requests": 131,
       "img_no_alt": 37,
-      "secs": 0.3,
+      "secs": 0.5,
       "keywords": []
      }
     ],
@@ -1531,7 +1531,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 2.1,
+      "secs": 2.0,
       "keywords": []
      },
      {
@@ -1562,7 +1562,7 @@
       "kb": 169,
       "requests": 102,
       "img_no_alt": 4,
-      "secs": 1.8,
+      "secs": 2.0,
       "keywords": []
      },
      {
@@ -1592,7 +1592,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.8,
+      "secs": 1.9,
       "keywords": []
      },
      {
@@ -1622,7 +1622,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 2.0,
+      "secs": 2.2,
       "keywords": []
      }
     ],
@@ -1677,7 +1677,6 @@
     {
      "who": "Furniture City Ghana",
      "weak": [
-      "no meta description",
       "no LocalBusiness schema (address/phone for Google Maps & AI)",
       "no FAQ",
       "no link-preview tags",
@@ -1745,11 +1744,6 @@
   "share": 0
  },
  "history": [
-  {
-   "d": "2026-10-24",
-   "score": 80,
-   "ai": 0
-  },
   {
    "d": "2026-10-25",
    "score": 80,
@@ -2042,6 +2036,11 @@
   },
   {
    "d": "2026-12-23",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-24",
    "score": 96,
    "ai": 0
   }
