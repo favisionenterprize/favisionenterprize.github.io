@@ -1198,6 +1198,13 @@
         "price": 9800,
         "checked": "2026-11-28",
         "synced": "2026-11-28"
+      },
+      {
+        "id": "1861839935149493",
+        "title": "Wardrobe — 4-Door with Top Cabinets",
+        "price": 9800,
+        "checked": "2026-12-25",
+        "synced": "2026-12-25"
       }
     ],
     "tiktok": 15,
@@ -1526,6 +1533,13 @@
         "price": 5500,
         "checked": "2026-10-31",
         "synced": "2026-10-31"
+      },
+      {
+        "id": "2175288579748246",
+        "title": "L-Shaped Sofa Set — Fabric & Leather",
+        "price": 15500,
+        "checked": "2026-12-25",
+        "synced": "2026-12-25"
       }
     ],
     "tiktok": 17,
@@ -1595,6 +1609,13 @@
         "price": 8500,
         "checked": "2026-10-31",
         "synced": "2026-10-31"
+      },
+      {
+        "id": "2185682395422829",
+        "title": "Luxury Leather Sofa Set",
+        "price": 18500,
+        "checked": "2026-12-25",
+        "synced": "2026-12-25"
       }
     ],
     "material": "Leather",
