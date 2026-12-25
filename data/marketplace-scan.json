@@ -10,10 +10,28 @@
   "photos": 8
  },
  "scan": {
-  "d": "2026-12-24",
-  "t": "2026-12-24T09:59:02.705Z",
-  "n": 10,
+  "d": "2026-12-25",
+  "t": "2026-12-25T09:32:20.231Z",
+  "n": 40,
   "listings": [
+   {
+    "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
+    "price": 11900,
+    "status": "Active",
+    "listed": "2026-12-24",
+    "id": "3619569191555051",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-24",
+    "id": "1560622939216300",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
    {
     "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
     "price": 12600,
@@ -39,29 +57,13 @@
     "renew": "wait"
    },
    {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1952905952348041",
-    "renew": "wait"
-   },
-   {
-    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
-    "price": 12600,
-    "status": "Active",
-    "listed": "2026-12-11",
-    "id": "1498249899175013",
-    "renew": "wait"
-   },
-   {
     "t": "Student Desk & Chair Set for SHS and Tertiary Students",
     "price": 650,
     "status": "Active",
     "listed": "2026-12-17",
     "id": "1838224350813108",
     "renew": "wait",
-    "next": "2026-12-25"
+    "next": "2027-01-01"
    },
    {
     "t": "L-Shaped Sectional Sofa — Grey Fabric",
@@ -69,8 +71,7 @@
     "status": "Active",
     "listed": "2026-12-17",
     "id": "990889683864165",
-    "renew": "wait",
-    "next": "2026-12-25"
+    "renew": "ready"
    },
    {
     "t": "White Dressing Table with Mirror & Stool",
@@ -79,7 +80,7 @@
     "listed": "2026-12-15",
     "id": "5056782487882715",
     "renew": "wait",
-    "next": "2026-12-31"
+    "next": "2027-01-01"
    },
    {
     "t": "1.2 m Office Desk with Drawer Unit",
@@ -100,20 +101,264 @@
     "next": "2026-12-26"
    },
    {
-    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
-    "price": 12600,
+    "t": "Executive Director Chair — Leather, High Back",
+    "price": 9500,
     "status": "Active",
-    "listed": "2026-12-24",
-    "id": "1560622939216300",
-    "renew": "wait"
+    "listed": "2026-12-05",
+    "id": "29308768912121681",
+    "renew": "wait",
+    "next": "2027-01-01"
    },
    {
     "t": "Foldable Wood-Grain Dining Set — 6 Chairs",
     "price": 11900,
     "status": "Active",
-    "listed": "2026-12-24",
-    "id": "3619569191555051",
-    "renew": "wait"
+    "listed": "2026-12-05",
+    "id": "1749043610081401",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Red Glass Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-05",
+    "renew": "none"
+   },
+   {
+    "t": "Dining Set Collection — 5 Designs, 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-04",
+    "id": "1127614990083421",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Black Glass Dining Set — 6 High-Back Chairs",
+    "price": 4900,
+    "status": "Active",
+    "listed": "2026-12-04",
+    "id": "1531310588860652",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Rainbow Glass-Top Dining Set — 6 Chairs",
+    "price": 12600,
+    "status": "Active",
+    "listed": "2026-12-03",
+    "id": "1192718253087764",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Student Desk Chair Set — Senior High to Tertiary Level",
+    "price": 650,
+    "status": "Active",
+    "listed": "2026-11-12",
+    "id": "1179824968317655",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "White Foldable Chairs — Pack of 10 (Black Frame)",
+    "price": 2425,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1754440730022094",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "White Foldable 8-Seater Set — 8ft Table + 8 Chairs",
+    "price": 3160,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1497192478922661",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "White Foldable 4-Seater Set — 4ft Table + 4 Chairs",
+    "price": 1650,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "renew": "none"
+   },
+   {
+    "t": "White Foldable Chair — Black Frame, Handle Slot",
+    "price": 250,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1846863210099572",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "White Foldable Table — 4-Seater (4ft, Black Frame)",
+    "price": 670,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1559432725950945",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Jasmine Rice — Long Grain Fragrant Rice",
+    "price": 400,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "2091324958936759",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Student Mattress — 2 Sizes",
+    "price": 1200,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1591100942765211",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "TV Stand + Centre Table Set — Marble Top",
+    "price": 16800,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "4601770880067087",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "TV Stand — Black Marble Top with Drawer",
+    "price": 6950,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "28939580155695472",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "10 Seater Foldable Round Table with Chairs",
+    "price": 9650,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1428254189456183",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Hair Dressers Washing Bowl with Bar Chair",
+    "price": 10950,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1384118453548720",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Salon Chair — Hydraulic, Red or Black",
+    "price": 12500,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1120911594002600",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Kids Plastic Chair — Stackable, Assorted Colours",
+    "price": 550,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "renew": "none"
+   },
+   {
+    "t": "3D Wallpaper — Brick, Stone & Pattern (per roll)",
+    "price": 650,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1491505376374254",
+    "renew": "wait",
+    "next": "2027-01-01"
+   },
+   {
+    "t": "Kavukçu Wheat Flour — 50kg Baking Flour",
+    "price": 640,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "renew": "none"
+   },
+   {
+    "t": "Tiles & Finishes — Floor & Wall",
+    "price": 1000,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "4670669886545967",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "TWYFORD Water Closet — Two-Piece, Premium",
+    "price": 750,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "2224086671498016",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Sigma 1.5HP Split Air Conditioner (BREEZE-HY12SB)",
+    "price": 6500,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "4525420261106354",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "TCL 43\" Smart Android TV — Full HD (43S5400A)",
+    "price": 6500,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "renew": "none"
+   },
+   {
+    "t": "A4 & A3 Copy Paper — Rotatrim, PaperOne, Double A",
+    "price": 450,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1768662847524607",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Business Cards — 100 or 200 Pieces",
+    "price": 450,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1166166089561220",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Auditorium / Conference Chair",
+    "price": 405,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1416815483490520",
+    "renew": "wait",
+    "next": "2026-12-26"
+   },
+   {
+    "t": "Strong Glass Centre Table",
+    "price": 800,
+    "status": "Active",
+    "listed": "2026-10-31",
+    "id": "1136380665421338",
+    "renew": "wait",
+    "next": "2026-12-26"
    }
   ]
  },
@@ -1724,13 +1969,6 @@
    "kind": "list",
    "tried": 0,
    "ok": 0,
-   "stopped": "Facebook kept sending the tab to another page. Stopped."
-  },
-  {
-   "d": "2026-10-26",
-   "kind": "list",
-   "tried": 0,
-   "ok": 0,
    "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
   },
   {
@@ -2334,6 +2572,11 @@
    "kind": "list",
    "tried": 3,
    "ok": 2
+  },
+  {
+   "d": "2026-12-25",
+   "kind": "scan",
+   "n": 40
   }
  ],
  "skip": []
