@@ -2071,13 +2071,6 @@
  ],
  "runs": [
   {
-   "d": "2026-10-26",
-   "kind": "list",
-   "tried": 0,
-   "ok": 0,
-   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
-  },
-  {
    "d": "2026-10-31",
    "kind": "list",
    "tried": 3,
@@ -2681,6 +2674,13 @@
    "kind": "list",
    "tried": 3,
    "ok": 3
+  },
+  {
+   "d": "2026-12-27",
+   "kind": "list",
+   "tried": 0,
+   "ok": 0,
+   "stopped": "Facebook is using your F.A Vision Page, and Pages can't use Marketplace. Switch to your personal profile in Facebook, then press the button again."
   }
  ],
  "skip": []
