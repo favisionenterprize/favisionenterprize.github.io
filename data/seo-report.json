@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T08:42:55Z",
+ "generated": "2026-12-28T09:42:03Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -1275,7 +1275,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.5,
+      "secs": 0.0,
       "keywords": []
      },
      {
@@ -1296,7 +1296,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.5,
+      "secs": 0.1,
       "keywords": []
      },
      {
@@ -1317,7 +1317,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.5,
+      "secs": 0.1,
       "keywords": []
      },
      {
@@ -1338,7 +1338,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.5,
+      "secs": 0.1,
       "keywords": []
      }
     ],
@@ -1353,29 +1353,23 @@
      {
       "url": "https://orcadeco.com.gh/",
       "title": true,
-      "title_len": 70,
-      "description": true,
+      "title_len": 21,
+      "description": false,
       "h1": 0,
-      "og": true,
-      "canonical": true,
+      "og": false,
+      "canonical": false,
       "viewport": true,
-      "schema": [
-       "FurnitureStore",
-       "OpeningHoursSpecification",
-       "PostalAddress"
-      ],
+      "schema": [],
       "phone": false,
-      "accra": true,
+      "accra": false,
       "whatsapp": false,
       "blog": false,
       "faq": false,
-      "kb": 4,
-      "requests": 4,
+      "kb": 7,
+      "requests": 1,
       "img_no_alt": 0,
-      "secs": 0.3,
-      "keywords": [
-       "furniture shop Accra"
-      ]
+      "secs": 0.2,
+      "keywords": []
      }
     ],
     "sitemap": false,
@@ -1418,7 +1412,7 @@
       "kb": 40,
       "requests": 11,
       "img_no_alt": 0,
-      "secs": 0.3,
+      "secs": 0.1,
       "keywords": []
      }
     ],
@@ -1459,7 +1453,7 @@
       "kb": 389,
       "requests": 134,
       "img_no_alt": 29,
-      "secs": 0.4,
+      "secs": 0.3,
       "keywords": []
      },
      {
@@ -1506,127 +1500,26 @@
      {
       "url": "https://www.casatrasacco.com/",
       "title": true,
-      "title_len": 59,
-      "description": true,
+      "title_len": 21,
+      "description": false,
       "h1": 0,
       "og": false,
-      "canonical": true,
+      "canonical": false,
       "viewport": true,
-      "schema": [
-       "BreadcrumbList",
-       "EntryPoint",
-       "ImageObject",
-       "ListItem",
-       "Organization",
-       "ReadAction",
-       "SearchAction",
-       "WebPage",
-       "WebSite"
-      ],
-      "phone": true,
-      "accra": true,
-      "whatsapp": false,
-      "blog": true,
-      "faq": false,
-      "kb": 212,
-      "requests": 134,
-      "img_no_alt": 23,
-      "secs": 1.9,
-      "keywords": []
-     },
-     {
-      "url": "https://www.casatrasacco.com/living-room-furniture/",
-      "title": true,
-      "title_len": 63,
-      "description": true,
-      "h1": 1,
-      "og": false,
-      "canonical": true,
-      "viewport": true,
-      "schema": [
-       "BreadcrumbList",
-       "EntryPoint",
-       "ImageObject",
-       "ListItem",
-       "Organization",
-       "ReadAction",
-       "SearchAction",
-       "WebPage",
-       "WebSite"
-      ],
-      "phone": true,
+      "schema": [],
+      "phone": false,
       "accra": false,
       "whatsapp": false,
-      "blog": true,
+      "blog": false,
       "faq": false,
-      "kb": 169,
-      "requests": 102,
-      "img_no_alt": 4,
-      "secs": 1.7,
-      "keywords": []
-     },
-     {
-      "url": "https://www.casatrasacco.com/product-category/sofa/",
-      "title": true,
-      "title_len": 59,
-      "description": true,
-      "h1": 1,
-      "og": false,
-      "canonical": true,
-      "viewport": true,
-      "schema": [
-       "BreadcrumbList",
-       "CollectionPage",
-       "EntryPoint",
-       "ImageObject",
-       "ListItem",
-       "Organization",
-       "SearchAction",
-       "WebSite"
-      ],
-      "phone": true,
-      "accra": false,
-      "whatsapp": false,
-      "blog": true,
-      "faq": false,
-      "kb": 213,
-      "requests": 116,
-      "img_no_alt": 12,
-      "secs": 1.9,
-      "keywords": []
-     },
-     {
-      "url": "https://www.casatrasacco.com/product-category/coffee-side-tables/",
-      "title": true,
-      "title_len": 52,
-      "description": true,
-      "h1": 1,
-      "og": false,
-      "canonical": true,
-      "viewport": true,
-      "schema": [
-       "BreadcrumbList",
-       "CollectionPage",
-       "EntryPoint",
-       "ImageObject",
-       "ListItem",
-       "Organization",
-       "SearchAction",
-       "WebSite"
-      ],
-      "phone": true,
-      "accra": false,
-      "whatsapp": false,
-      "blog": true,
-      "faq": false,
-      "kb": 206,
-      "requests": 116,
-      "img_no_alt": 12,
-      "secs": 1.7,
+      "kb": 7,
+      "requests": 1,
+      "img_no_alt": 0,
+      "secs": 0.3,
       "keywords": []
      }
     ],
-    "sitemap": true,
+    "sitemap": false,
     "https": true
    },
    {
@@ -1643,17 +1536,9 @@
      "what": "Separate category pages (sofas, beds, office…) that Google can rank one by one",
      "who": [
       "Kpogas Furniture",
-      "Jamila Home",
-      "Casa Trasacco"
+      "Jamila Home"
      ],
      "fix": "Our shop filters live behind #hash links. Product pages + the Products page ItemList are the first step."
-    },
-    {
-     "what": "A blog / news section that brings search traffic",
-     "who": [
-      "Casa Trasacco"
-     ],
-     "fix": "Post a short guide each month, e.g. “How to choose a student desk” (we can add a /guides/ page)."
     }
    ],
    "we_beat": [
@@ -1669,9 +1554,13 @@
     {
      "who": "Orca Deco",
      "weak": [
+      "no meta description",
+      "no LocalBusiness schema (address/phone for Google Maps & AI)",
       "no FAQ",
       "no H1",
-      "no phone number on the home page"
+      "no link-preview tags",
+      "no phone number on the home page",
+      "targets none of our keywords in title/H1"
      ]
     },
     {
@@ -1698,19 +1587,19 @@
     {
      "who": "Casa Trasacco",
      "weak": [
+      "no meta description",
       "no LocalBusiness schema (address/phone for Google Maps & AI)",
       "no FAQ",
       "no H1",
       "no link-preview tags",
-      "heavy home page (212 KB HTML, 134 files)",
-      "23 images without alt text",
+      "no phone number on the home page",
       "targets none of our keywords in title/H1"
      ]
     },
     {
      "who": "Nobody",
      "weak": [
-      "No competitor targets: student desk Ghana, office chairs Accra, dining set Accra price, sofa Odorkor, school furniture Ghana, wholesale furniture Accra, furniture Kasoa. Own these first."
+      "No competitor targets: furniture shop Accra, student desk Ghana, office chairs Accra, dining set Accra price, sofa Odorkor, school furniture Ghana, wholesale furniture Accra, furniture Kasoa. Own these first."
      ]
     }
    ]
@@ -1744,11 +1633,6 @@
   "share": 0
  },
  "history": [
-  {
-   "d": "2026-10-28",
-   "score": 80,
-   "ai": 0
-  },
   {
    "d": "2026-10-29",
    "score": 80,
@@ -2041,6 +1925,11 @@
   },
   {
    "d": "2026-12-27",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2026-12-28",
    "score": 96,
    "ai": 0
   }
