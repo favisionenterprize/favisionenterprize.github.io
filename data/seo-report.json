@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T09:39:27Z",
+ "generated": "2027-01-02T09:01:10Z",
  "mode": "full",
  "score": 96,
  "prev_score": 96,
@@ -1275,7 +1275,7 @@
       "kb": 302,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "keywords": []
      },
      {
@@ -1296,7 +1296,7 @@
       "kb": 282,
       "requests": 48,
       "img_no_alt": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "keywords": []
      },
      {
@@ -1317,7 +1317,7 @@
       "kb": 191,
       "requests": 5,
       "img_no_alt": 2,
-      "secs": 0.2,
+      "secs": 0.4,
       "keywords": []
      },
      {
@@ -1338,7 +1338,7 @@
       "kb": 193,
       "requests": 6,
       "img_no_alt": 3,
-      "secs": 0.2,
+      "secs": 0.4,
       "keywords": []
      }
     ],
@@ -1418,7 +1418,7 @@
       "kb": 40,
       "requests": 11,
       "img_no_alt": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "keywords": []
      }
     ],
@@ -1459,7 +1459,7 @@
       "kb": 389,
       "requests": 134,
       "img_no_alt": 29,
-      "secs": 0.3,
+      "secs": 11.2,
       "keywords": []
      },
      {
@@ -1491,7 +1491,7 @@
       "kb": 292,
       "requests": 131,
       "img_no_alt": 37,
-      "secs": 0.2,
+      "secs": 11.1,
       "keywords": []
      }
     ],
@@ -1531,7 +1531,7 @@
       "kb": 212,
       "requests": 134,
       "img_no_alt": 23,
-      "secs": 1.8,
+      "secs": 1.6,
       "keywords": []
      },
      {
@@ -1592,7 +1592,7 @@
       "kb": 213,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.4,
+      "secs": 1.5,
       "keywords": []
      },
      {
@@ -1622,7 +1622,7 @@
       "kb": 206,
       "requests": 116,
       "img_no_alt": 12,
-      "secs": 1.5,
+      "secs": 1.4,
       "keywords": []
      }
     ],
@@ -1744,11 +1744,6 @@
   "share": 0
  },
  "history": [
-  {
-   "d": "2026-11-02",
-   "score": 80,
-   "ai": 0
-  },
   {
    "d": "2026-11-03",
    "score": 80,
@@ -2041,6 +2036,11 @@
   },
   {
    "d": "2027-01-01",
+   "score": 96,
+   "ai": 0
+  },
+  {
+   "d": "2027-01-02",
    "score": 96,
    "ai": 0
   }
